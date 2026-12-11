@@ -98,7 +98,7 @@ Every colour is a stock Tailwind v4 palette entry, used via `bg-`, `text-`, or `
 - **Action ladder** — `neutral-900` rest, `neutral-800` hover, `neutral-700` press. Press sits one step past hover because a press state that matches hover is invisible while the pointer is on the button.
 - **Ink / body / muted** — `neutral-900` headlines, `gray-700` running text, `gray-500` secondary text (usage rules below).
 - **Surfaces** — `white` canvas, `gray-50` soft bands and the nav pill group, `neutral-100` grey cards, `neutral-950` the two dark surfaces, `neutral-900` elevated-on-dark (the footer availability pill).
-- **Hairlines** — `gray-200` borders on light surfaces; `gray-300` for the secondary button's hover border and the browser-frame dots; `white/10` for dividers on dark surfaces (a solid grey line on near-black reads as a gap between panels, not a divider).
+- **Hairlines** — `gray-200` borders on light surfaces; `gray-300` for the secondary button's hover border, the browser-frame dots and the Services connector and filler lines; `gray-400`, dashed, for the Services sheets (decoration only — 2.49:1 on `gray-50`); `white/10` for dividers on dark surfaces (a solid grey line on near-black reads as a gap between panels, not a divider).
 - **Accent** — `emerald-500` on light (availability dot), `emerald-400` on dark (terminal status/glyphs). Nothing else is allowed to carry accent colour; the action layer stays monochrome.
 - **Avatar tones** — `orange-400`, `pink-500`, `violet-600`, `emerald-400` initial-chip fills, the only place pastels appear.
 
@@ -226,12 +226,18 @@ Inline links: `text-link` (via the `Link` primitive) for prose links; `contact-l
 
 Two card surfaces, one primitive (`Card`):
 
-- **muted** = `feature-card` — `neutral-100`, no border, `p-8`. Services capabilities, stack groups, testimonials, the contact CTA.
-- **outlined** = `feature-icon-card` — white, `gray-200` border, `p-6`. Project cards, experience rows.
+- **muted** = `feature-card` — `neutral-100`, no border, `p-8`. Stack groups, testimonials, the contact CTA.
+- **outlined** = `feature-icon-card` — white, `gray-200` border, `p-6`. Project cards, experience rows, the finished side of each Services row.
 
 Padding variants ride `className` and win via `twMerge`: **the testimonial card is the muted surface at `p-6`; the contact CTA card is the muted surface at `p-12`.** Grey cards signal editorial claims; white outlined cards signal artifacts (real screenshots, real dates).
 
 Meta text on cards follows the §Colour rule: `card-meta` (`gray-500`) only on white cards; on `neutral-100` use `body-sm` with its `gray-700` default.
+
+### Services rows
+
+Each service is one row: its title and one line, what the client hands over, and what they get back. The two sides never swap surfaces. What is handed over is a `rough-sheet` — a dashed outline with no fill, drawn straight on the band — filled with `wireframe-line`, `wireframe-box` and `wireframe-photo`, split by `rough-divider`, with `source-mark` on the words an answer is built from. What comes back is an outlined white card; a question inside it sits in a `chat-bubble`. `connector` is the thin line that leads from one side to the other: across from `md:`, down on phones.
+
+Every example is real — the resume, MokoBoko, the owner's own contact card — so a white card keeps meaning "artifact" here too. The wireframe and the finished card share one layout; change them together.
 
 ### Browser frame
 
@@ -239,7 +245,7 @@ Project screenshots sit inside `browser-frame` — fake, `aria-hidden` browser c
 
 ### Badges, avatars, logos, dates
 
-- `badge-pill` — section eyebrows and project stack chips.
+- `badge-pill` — section eyebrows, and stack chips on project cards and the Services product row.
 - `avatar-circle` — `size-9` circle: photo, or initials over one of the four measured `avatar-tone-*` fills.
 - `tech-logo*` — three height tiers (24/32/40px against the fixed 40px `tech-logo-slot`) assigned by aspect ratio, because a single height makes wide marks read ~85% larger than tall ones (apparent size ≈ √(width × height)). The tiers were measured together — **change one and re-measure all four.**
 - `company-logo` — experience wordmarks in a fixed 128×40 `object-contain object-left` box, so a 4.4:1 wordmark doesn't render at twice the width of its neighbours.
@@ -259,7 +265,7 @@ The spec documents focus states because keyboard users need them: `focus-ring` (
 
 ## Motion
 
-All motion is CSS — keyframes and utilities in `globals.css`, applied behind `motion-safe:`; a global reduced-motion kill switch zeroes durations (including the FAQ's `::details-content` slide).
+All motion is CSS — keyframes and utilities in `globals.css`, applied behind `motion-safe:`; a global reduced-motion kill switch zeroes durations (including the FAQ's `::details-content` slide). It cannot stop a scroll-driven animation, which has no duration — those must sit behind `motion-safe:` or a media query themselves.
 
 | Animation | Consumer | Notes |
 |---|---|---|
@@ -269,6 +275,7 @@ All motion is CSS — keyframes and utilities in `globals.css`, applied behind `
 | `icon-pop` | Copy button ✓ | Overshoots to 1.15 before settling; a plain scale-to-1 reads as a fade, not a confirmation |
 | `animate-ping` (built-in) | Availability dot | Only while available |
 | `::details-content` transition | FAQ accordion | `interpolate-size: allow-keywords`; Chromium animates, elsewhere it snaps — acceptable degradation |
+| `hand-back` | Finished cards in the Services rows, from `md:` | Scroll-driven by each card's own `view()`: slides 24px in from the left and is at rest once fully on screen; static where unsupported |
 | `nav-current` | Header labels | Scroll-driven view-timeline scroll-spy; `:target` fallback for Firefox / reduced motion |
 
 Reserve keyframes — defined in `@theme`, unreferenced by any TSX: `sheet-in`, `sheet-out`, `fade-out`, `marquee` (the mobile sheet uses discrete transitions instead; there is no marquee). `fade-in` looks unreferenced too but is consumed inside the typewriter utilities.
@@ -329,9 +336,9 @@ Tailwind's default breakpoints, unmodified.
 | Range | What changes |
 |---|---|
 | < `md` | Header collapses to the dialog sheet; hero stacks (content first, terminal below); all grids 1-up; footer single column |
-| ≥ `md` | Pill nav + CTA appear; `feature-grid-3` → 2-up, `feature-grid-2` → 2-up; hero still stacked; footer 2-col |
+| ≥ `md` | Pill nav + CTA appear; `feature-grid-3` → 2-up, `feature-grid-2` → 2-up; Services rows put their two sides next to each other; hero still stacked; footer 2-col |
 | ≥ `lg` | Hero 7/5 split; 3-up grids complete; resume link appears; footer 4-col |
-| ≥ `xl` | Only outer margin grows — content is capped at `max-w-7xl` |
+| ≥ `xl` | Services rows move the title beside the two sides (3/4/5 of 12 columns — any earlier and the titles take three lines); otherwise only the outer margin grows — content is capped at `max-w-7xl` |
 
 Display type never changes at call sites — the ladder lives inside `typographyResponsive`. Images are static imports; `ProjectCard` requires an explicit `sizes` (only the layout knows the slot); screenshots keep 16:9; avatars stay circles.
 
@@ -347,7 +354,7 @@ Display type never changes at call sites — the ladder lives inside `typography
 
 Purpose index for the keys outside the machine-checked maps. Class strings and their rationale comments live in `src/design/tokens.ts`.
 
-### `overrides` (70)
+### `overrides` (78)
 
 **Bands & shell** — `band-canvas` / `band-soft` / `band-dark` band surfaces · `band-padding` / `band-padding-compact` band rhythm · `container` the 1280px page column.
 
@@ -362,6 +369,8 @@ Purpose index for the keys outside the machine-checked maps. Class strings and t
 **Footer & availability** — `footer-divider` / `footer-heading` / `footer-link` footer internals · `availability-pill-dark` the footer pill · `availability-dot` / `availability-dot-muted` status dots.
 
 **Avatars & logos** — `avatar-tone-orange` / `-pink` / `-violet` / `-emerald` measured initial-chip fills · `tech-logo` / `tech-logo-wide` / `tech-logo-narrow` / `tech-logo-slot` the stack-logo calibration set · `client-logo` / `client-logo-sm` / `client-logo-lg` / `client-logo-slot` the trust-bar calibration set · `company-logo` experience wordmark box.
+
+**Services rows** — `rough-sheet` / `rough-divider` the dashed handed-over side · `wireframe-line` / `wireframe-box` / `wireframe-photo` the parts drawn on it · `connector` the line between the two sides · `source-mark` words an answer was built from · `chat-bubble` the question.
 
 **Terminal** — `terminal-frame` / `terminal-bar` / `terminal-dot` / `terminal-title` / `terminal-body` / `terminal-line-command` / `terminal-line-status` / `terminal-glyph` / `terminal-cursor` the hero terminal family.
 

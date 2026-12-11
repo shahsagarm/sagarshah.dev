@@ -178,18 +178,55 @@ export interface TrustBarContent {
   readonly marks: readonly TrustMark[];
 }
 
-export type CapabilityIconName = "bot" | "layers" | "pen-tool";
+export type CapabilityId = "ai" | "product" | "design";
 
 export interface Capability {
-  readonly id: string;
-  readonly icon: CapabilityIconName;
+  readonly id: CapabilityId;
   readonly title: string;
+  // The one line the page shows. `body` is the full paragraph, and only
+  // /llms.txt prints it.
+  readonly summary: string;
   readonly body: string;
+  readonly handLabel: string;
+  readonly backLabel: string;
+}
+
+// One wish and the part of the product it turns into. Paired in one record
+// because the page draws them level with each other.
+export interface ProductLayer {
+  readonly wish: string;
+  readonly name: string;
+  readonly detail: string;
+  readonly stack: readonly string[];
+}
+
+export interface CapabilityExamples {
+  readonly ai: {
+    readonly document: string;
+    // Words that appear in both the resume and the answer.
+    readonly found: readonly [string, string];
+    readonly questionLabel: string;
+    readonly question: string;
+    readonly step: string;
+    readonly answerLabel: string;
+    readonly answer: string;
+    readonly sourceLead: string;
+    readonly source: LinkItem;
+  };
+  readonly product: {
+    readonly layers: readonly ProductLayer[];
+    readonly liveLead: string;
+    readonly live: LinkItem;
+  };
+  readonly design: {
+    readonly wireframeAlt: string;
+  };
 }
 
 export interface CapabilitiesContent {
   readonly header: BandHeaderContent;
   readonly items: readonly Capability[];
+  readonly examples: CapabilityExamples;
 }
 
 export interface RichLink {

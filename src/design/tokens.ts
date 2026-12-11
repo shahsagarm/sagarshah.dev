@@ -220,6 +220,21 @@ export const overrides = {
   "terminal-line-status": "text-emerald-400",
   "terminal-glyph": "text-emerald-400",
   "terminal-cursor": "select-none text-white",
+  // Services rows: what a client hands over is a dashed sheet drawn straight
+  // on the band, what they get back is a white card. Never swap the two.
+  // The grey parts are decoration — gray-400 measures only 2.49:1 on gray-50 —
+  // so every sheet needs the text label above it to say what it is.
+  "rough-sheet": "border border-dashed border-gray-400 rounded-xl p-6",
+  "rough-divider": "border-t border-dashed border-gray-400",
+  "wireframe-line": "bg-gray-300 rounded-sm",
+  "wireframe-box": "border border-gray-400 rounded-lg",
+  "wireframe-photo": "size-14 text-gray-400",
+  connector: "bg-gray-300",
+  // Both measured with neutral-900 text: 14.48:1 on gray-200, 16.44:1 on
+  // neutral-100.
+  "source-mark": "bg-gray-200 text-neutral-900 rounded-sm",
+  "chat-bubble":
+    "bg-neutral-100 text-neutral-900 text-base font-normal leading-normal rounded-xl px-4 py-2",
 } as const;
 
 /** Only the six responsive collapses DESIGN.md itself names. Every other grid,

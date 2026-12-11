@@ -202,6 +202,28 @@
     calc(var(--typewriter-delay, 0ms) + var(--typewriter-duration, 0ms));
 }
 
+/* Services: each finished card slides out from the side of the thing it was
+   made from, scrubbed by its own place in the viewport and at rest once it is
+   fully on screen. Every card drives itself through an anonymous view(), so a
+   jump to #services never lands on a visible card that is still half-moved.
+   Call sites MUST write motion-safe: — the reduced-motion kill switch at the
+   end of this file only zeroes durations, and a scroll-driven animation has
+   none. animation-timeline and animation-range come AFTER the shorthand, which
+   resets them both. Engines without view() show every card at rest. */
+@keyframes hand-back {
+  from {
+    translate: calc(var(--spacing) * -6) 0;
+  }
+}
+
+@utility hand-back {
+  @supports (animation-timeline: view()) {
+    animation: hand-back linear backwards;
+    animation-timeline: view();
+    animation-range: entry;
+  }
+}
+
 :root {
   /* Lets `block-size: 0` -> `block-size: auto` animate, which is what makes the
      FAQ accordion open smoothly instead of snapping. Chromium-only; elsewhere it
