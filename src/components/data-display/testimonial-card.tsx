@@ -1,7 +1,8 @@
 import { Avatar } from "@/components/primitives/avatar";
-import { Card } from "@/components/primitives/card";
 import { Text } from "@/components/primitives/text";
 import type { Testimonial } from "@/content/types";
+import * as tokens from "@/design/tokens";
+import { cn } from "@/lib/cn";
 
 export type TestimonialCardProps = {
   testimonial: Testimonial;
@@ -11,12 +12,14 @@ export function TestimonialCard({ testimonial }: TestimonialCardProps) {
   const { name, title, quote, avatar } = testimonial;
 
   return (
-    // p-6 over the surface's p-8: DESIGN.md's testimonial card is the same
-    // surface at smaller padding, and twMerge lets the later class win.
-    <Card
-      surface="muted"
-      as="figure"
-      className="flex h-full flex-col gap-4 p-6"
+    // No card surface: a thin line, the person, then the quote. With no box
+    // around it, a quote can end at any height and leave no empty box space;
+    // the names still line up, because they come first.
+    <figure
+      className={cn(
+        "flex flex-col gap-6 pt-8",
+        tokens.overrides["hairline-top"],
+      )}
     >
       {/* figcaption may legally be the first or last child; first puts the
           name row on top. Sitting inside the <figure> is what ties the name
@@ -28,16 +31,23 @@ export function TestimonialCard({ testimonial }: TestimonialCardProps) {
           <Text as="span" variant="title-sm">
             {name}
           </Text>
-          {/* tone="body" (gray-700), never muted: muted's gray-500 measures
-              4.41:1 on this grey card — under the 4.5:1 minimum. */}
-          <Text as="span" variant="body-sm" tone="body">
+          {/* muted (gray-500) measures 4.84:1 on the white band, over the 4.5:1
+              minimum. Never on a grey surface, where it falls under it (see
+              card-meta in tokens.ts). */}
+          <Text as="span" variant="body-sm" tone="muted">
             {title}
           </Text>
         </span>
       </figcaption>
-      <Text as="blockquote" variant="body-md">
-        {quote}
+      {/* The curly marks come from the layout and never go into the content:
+          /llms.txt already puts its own marks around each quote. */}
+      <Text
+        as="blockquote"
+        variant="body-md"
+        className={tokens.overrides["testimonial-quote"]}
+      >
+        “{quote}”
       </Text>
-    </Card>
+    </figure>
   );
 }

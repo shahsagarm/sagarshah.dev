@@ -93,6 +93,12 @@ export const overrides = {
   // WHITE BACKGROUNDS ONLY: gray-500 is 4.83:1 on white (passes AA) but 4.43:1
   // on neutral-100 (fails). On grey cards use the default gray-700 instead.
   "card-meta": "text-sm font-normal leading-normal text-gray-500",
+  // The testimonials' quotes: a step above body text, and ink instead of
+  // gray-700, because the words are what that band is for. 20px from xl is the
+  // one size off DESIGN.md's ladder: 24px in a column a third of the page wide
+  // would leave about 30 characters to a line.
+  "testimonial-quote":
+    "text-lg font-normal leading-normal text-neutral-900 xl:text-xl",
   // DESIGN.md names text colours as roles. These five carry those roles so the
   // Text component never hard-codes a colour.
   "text-ink": "text-neutral-900",

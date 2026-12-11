@@ -140,7 +140,7 @@ At 30px the `opsz` axis has already widened the fitting and opened the counters;
 
 ### The ladder
 
-The 13 `typography` tokens in the front matter are the complete type system. Sizes: 60 · 48 · 36 · 30 · 24 · 18 · 16 · 14 · 12. Tailwind's `text-*` classes carry their own default line-height, so every token writes `leading-*` after `text-*` — keep that order when editing values. The boundary is strict: display headlines are always `font-display`; body, buttons, nav and captions are always `font-sans`; never blur it.
+The 13 `typography` tokens in the front matter are the complete type system. Sizes: 60 · 48 · 36 · 30 · 24 · 18 · 16 · 14 · 12. One override steps off this ladder: `testimonial-quote` is 18px, and 20px from `xl:` (see §Testimonials). Tailwind's `text-*` classes carry their own default line-height, so every token writes `leading-*` after `text-*` — keep that order when editing values. The boundary is strict: display headlines are always `font-display`; body, buttons, nav and captions are always `font-sans`; never blur it.
 
 Components consume `typographyResponsive`, not `typography` — same 13 keys (a hard gate in `check-tokens.mjs`), but the four display sizes carry their mobile-to-desktop steps inside the class string, so **no call site ever writes a breakpoint prefix for type size**:
 
@@ -245,10 +245,10 @@ Inline links: `text-link` (via the `Link` primitive) for prose links; `contact-l
 
 Two card surfaces, one primitive (`Card`):
 
-- **muted** = `feature-card` — `neutral-100`, no border, `p-8`. Stack groups, testimonials, the contact CTA.
+- **muted** = `feature-card` — `neutral-100`, no border, `p-8`. Stack groups, the contact CTA.
 - **outlined** = `feature-icon-card` — white, `gray-200` border, `p-6`. Project cards, experience rows, the finished side of each Services row.
 
-Padding variants ride `className` and win via `twMerge`: **the testimonial card is the muted surface at `p-6`; the contact CTA card is the muted surface at `p-12`.** Grey cards signal editorial claims; white outlined cards signal artifacts (real screenshots, real dates).
+Padding variants ride `className` and win via `twMerge`: **the contact CTA card is the muted surface at `p-12`.** Grey cards signal editorial claims; white outlined cards signal artifacts (real screenshots, real dates).
 
 Meta text on cards follows the §Colour rule: `card-meta` (`gray-500`) only on white cards; on `neutral-100` use `body-sm` with its `gray-700` default.
 
@@ -265,6 +265,12 @@ One outlined card per role, newest first, in a `max-w-4xl` column. A card has th
 Above the dates sits the career line. `career-track` is the whole career, from the first role's first month to today; `career-fill` is this role, drawn to scale. All cards share that scale, so the ink parts step from right to left down the list. It is the header's `nav-track` / `nav-fill` pair, used for time. The three parts of the line get their widths from month counts set inline, because those counts change every month. **The line is only a picture** (`aria-hidden`): under it `date-range` gives the dates in words and `date-length` the length.
 
 Three columns from `lg:`; between `md:` and `lg:` the line and its dates sit under the words; on phones everything stacks. The band ends with one sentence that links to the resume, underlined like every link inside a sentence.
+
+### Testimonials
+
+**Not cards.** Each testimonial sits under a `hairline-top`: the person first (avatar, `title-sm` name, `body-sm` title in `gray-500`, which the white band allows), then the quote in `testimonial-quote`, a step above body text and in ink. The names line up across the top, so a quote can end at any height without leaving empty box space. The curly quote marks come from the layout; the content keeps the authors' exact words and nothing else.
+
+One column capped at `max-w-2xl` until `lg:` (across a tablet's full width a line runs past 100 characters), then three columns with `gap-x-12`, twice the card grids' gap, because no box separates them. There is no two-up step: it would leave one person alone on a row. On phones `gap-y-8` matches each item's `pt-8`, so every line has the same 32px above and below it.
 
 ### Browser frame
 
@@ -368,8 +374,8 @@ Tailwind's default breakpoints, plus `xs` (352px), which only the header's CTA u
 |---|---|
 | < `md` | Header links move into the phone menu; hero stacks (content first, terminal below) with half the top padding, its two facts stack and its social icons sit at the end of the availability line; trust-bar logos two to a row, three from `sm:`; all grids 1-up; footer single column |
 | ≥ `xs` | The header's CTA shows once the hero has passed; on narrower phones it stays in the menu only, because photo, wordmark, button and menu icon do not fit on one line |
-| ≥ `md` | Header links appear and the CTA is always there; `feature-grid-3` → 2-up, `feature-grid-2` → 2-up; Services rows put their two sides next to each other; experience cards put the logo beside the words; hero still stacked, but its social icons join the buttons and its two facts share a line; footer 2-col |
-| ≥ `lg` | Hero 7/5 split; trust-bar logos in one row; experience cards get their dates column; 3-up grids complete; resume link appears and the header links sit on the page's centre; footer 4-col |
+| ≥ `md` | Header links appear and the CTA is always there; `feature-grid-2` → 2-up; testimonials stay one column, capped at `max-w-2xl`; Services rows put their two sides next to each other; experience cards put the logo beside the words; hero still stacked, but its social icons join the buttons and its two facts share a line; footer 2-col |
+| ≥ `lg` | Hero 7/5 split; trust-bar logos in one row; experience cards get their dates column; testimonials go three-up; resume link appears and the header links sit on the page's centre; footer 4-col |
 | ≥ `xl` | Services rows move the title beside the two sides (3/4/5 of 12 columns — any earlier and the titles take three lines); the trust bar's label moves beside its logos; header links get more space; otherwise only the outer margin grows — content is capped at `max-w-7xl` |
 
 Display type never changes at call sites — the ladder lives inside `typographyResponsive`. Images are static imports; `ProjectCard` requires an explicit `sizes` (only the layout knows the slot); screenshots keep 16:9; avatars stay circles.
@@ -386,11 +392,11 @@ Display type never changes at call sites — the ladder lives inside `typography
 
 Purpose index for the keys outside the machine-checked maps. Class strings and their rationale comments live in `src/design/tokens.ts`.
 
-### `overrides` (84)
+### `overrides` (85)
 
 **Bands & shell** — `band-canvas` / `band-soft` / `band-dark` band surfaces · `band-padding` / `band-padding-compact` band rhythm · `container` the 1280px page column.
 
-**Text roles** — `text-ink` / `text-body` / `text-muted` / `text-on-dark` / `text-on-dark-soft` the colour roles as classes (so `Text` never hard-codes one) · `wordmark` / `wordmark-dark` header/footer brand marks · `caption-muted` 12px meta at the `gray-700` floor · `trust-wordmark` the trust bar's stand-in for a mark without a logo file · `hero-subhead` the 18px muted subhead · `card-meta` white-card meta (see §Colour) · `date-range` / `date-length` tenure dates and the length beside them · `contact-link` permanently underlined contact links.
+**Text roles** — `text-ink` / `text-body` / `text-muted` / `text-on-dark` / `text-on-dark-soft` the colour roles as classes (so `Text` never hard-codes one) · `wordmark` / `wordmark-dark` header/footer brand marks · `caption-muted` 12px meta at the `gray-700` floor · `trust-wordmark` the trust bar's stand-in for a mark without a logo file · `hero-subhead` the 18px muted subhead · `card-meta` white-card meta (see §Colour) · `testimonial-quote` the testimonials' quotes, a step above body text and in ink · `date-range` / `date-length` tenure dates and the length beside them · `contact-link` permanently underlined contact links.
 
 **Interaction deltas** — `button-primary-hover` / `button-primary-press` / `button-secondary-hover` / `button-disabled` button states · `link-hover` / `category-tab-hover` / `footer-link-hover` / `wordmark-hover` / `client-logo-hover` link states · `control-radius` the control radius as a standalone key (FAQ summary outline).
 
@@ -412,4 +418,4 @@ Purpose index for the keys outside the machine-checked maps. Class strings and t
 
 ### `layout` (6)
 
-`hero-grid` + `hero-col-content` + `hero-col-mockup` — the hero's 12-column 7/5 split · `feature-grid-3` / `feature-grid-2` — the card grids · `footer-grid` — the footer's 1→2→4 columns.
+`hero-grid` + `hero-col-content` + `hero-col-mockup` — the hero's 12-column 7/5 split · `feature-grid-2` — the Work and Stack card grids · `feature-grid-3` — the same collapse to three columns, used today only by the `/tokens` gallery · `footer-grid` — the footer's 1→2→4 columns.
