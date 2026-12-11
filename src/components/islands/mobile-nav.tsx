@@ -1,17 +1,19 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
-import { useRef } from "react";
+import { type ReactNode, useRef } from "react";
 
+import { Container } from "@/components/primitives/container";
 import { Icon } from "@/components/primitives/icon";
-import { Link } from "@/components/primitives/link";
 import { VisuallyHidden } from "@/components/primitives/visually-hidden";
 import type { LinkItem } from "@/content/types";
 import * as tokens from "@/design/tokens";
 import { cn } from "@/lib/cn";
 
 type MobileNavProps = {
-  wordmark: LinkItem;
+  // The header's own name and photo, rendered on the server and passed in, so
+  // the copy in the menu can never differ from the one it covers.
+  brand: ReactNode;
   links: readonly LinkItem[];
   resume: LinkItem;
   cta: LinkItem;
@@ -22,7 +24,7 @@ type MobileNavProps = {
 };
 
 export function MobileNav({
-  wordmark,
+  brand,
   links,
   resume,
   cta,
@@ -34,8 +36,6 @@ export function MobileNav({
   // No React open/closed state: the dialog's own `open` attribute is the
   // source of truth, and body:has(dialog[open]) reads it for the scroll lock.
   const dialogRef = useRef<HTMLDialogElement>(null);
-
-  const close = () => dialogRef.current?.close();
 
   return (
     <>
@@ -53,29 +53,31 @@ export function MobileNav({
       </button>
 
       {/* showModal() supplies the focus trap, Escape, top-layer paint, inert
-          background and focus restore — nothing to hand-write. transition-all
-          plus transition-discrete is what lets `display` and `overlay`
-          animate; without both the sheet snaps instead of sliding. */}
+          background and focus restore — nothing to hand-write. `transition`
+          covers `display` and `overlay`, and transition-discrete lets those two
+          animate; without both the menu disappears at once instead of fading.
+          It only fades and never moves, so the name and photo at the top stay
+          exactly where the header under it has them. */}
       <dialog
         ref={dialogRef}
         aria-labelledby="mobile-nav-title"
-        // A click on the backdrop reports the <dialog> itself as the target;
-        // a click inside the sheet reports a child. That one check is
-        // click-outside-to-close with no document listener.
+        // One handler closes the menu for every link in it, including the one
+        // inside `brand`. Safe to close here: it runs before the browser follows
+        // the link, and closing does not remove the target.
         onClick={(event) => {
-          if (event.target === dialogRef.current) close();
+          if ((event.target as Element).closest("a"))
+            dialogRef.current?.close();
         }}
         className={cn(
-          // left-auto matters: the browser's built-in dialog styles set
-          // left:0, which fights right-0 plus a fixed width and wins.
-          "fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-xs p-0",
-          "translate-x-full opacity-0 transition-all transition-discrete duration-200 ease-out",
-          "open:translate-x-0 open:opacity-100",
-          "starting:open:translate-x-full starting:open:opacity-0",
-          "backdrop:opacity-0 backdrop:transition-opacity backdrop:duration-200",
-          "open:backdrop:opacity-100 starting:open:backdrop:opacity-0",
+          // The max-* pair matters: the browser's built-in dialog styles cap
+          // both sizes a little short of the screen.
+          "fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none p-0",
+          "opacity-0 transition transition-discrete duration-200 ease-out",
+          "open:opacity-100 starting:open:opacity-0",
+          // The menu covers the whole screen. Without this the browser's own
+          // backdrop would darken the page for the length of the fade.
+          "backdrop:hidden",
           tokens.overrides["band-canvas"],
-          tokens.overrides["sheet-backdrop"],
         )}
       >
         <VisuallyHidden as="h2" id="mobile-nav-title">
@@ -83,29 +85,17 @@ export function MobileNav({
         </VisuallyHidden>
 
         <div className="flex h-full flex-col">
-          <div
+          {/* Container and h-16, as in the header, keep the brand in place. */}
+          <Container
             className={cn(
-              "flex h-16 items-center justify-between px-4",
+              "flex h-16 shrink-0 items-center justify-between",
               tokens.overrides["hairline-bottom"],
             )}
           >
-            {/* Same wordmark as the header the sheet slides over: h-16 + px-4
-                keep it at the header's position. Closing first is safe for the
-                same reason as the nav links below. */}
-            <Link
-              href={wordmark.href}
-              variant="unstyled"
-              onClick={close}
-              className={cn(
-                tokens.overrides["wordmark"],
-                tokens.overrides["wordmark-hover"],
-              )}
-            >
-              {wordmark.label}
-            </Link>
+            {brand}
 
             {/* method="dialog" closes the containing dialog natively. */}
-            <form method="dialog">
+            <form method="dialog" className="-mr-3">
               <button
                 type="submit"
                 aria-label={closeLabel}
@@ -117,64 +107,62 @@ export function MobileNav({
                 <Icon icon={X} size="md" />
               </button>
             </form>
-          </div>
+          </Container>
 
-          {/* overscroll-contain is the iOS fallback if page scroll leaks past
-              body:has(dialog[open]). */}
-          <ul className="flex flex-1 flex-col gap-2 overflow-y-auto overscroll-contain p-4">
-            {links.map((link) => (
-              <li key={link.href}>
-                {/* Safe to close here: the handler runs before the browser
-                    follows the link, and closing does not remove the target. */}
+          {/* Links and buttons scroll together, so on a short screen the links
+              come first and are never squeezed. overscroll-contain is the iOS
+              fallback if page scroll leaks past body:has(dialog[open]). */}
+          <div className="flex-1 overflow-y-auto overscroll-contain">
+            {/* justify-end: everything to tap sits near the thumb. */}
+            <Container className="flex min-h-full flex-col justify-end gap-6 py-6">
+              <ul>
+                {links.map((link) => (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      className={cn(
+                        tokens.typographyResponsive["title-lg"],
+                        tokens.overrides["text-muted"],
+                        tokens.overrides["focus-ring-inline"],
+                        "flex min-h-14 items-center",
+                      )}
+                    >
+                      {/* Same .nav-label hook as the desktop nav: globals.css
+                          highlights the label of the section in view. That
+                          reaches into the dialog because it is still a child of
+                          <body> even while painting in the top layer, and the
+                          scroll lock freezes the highlight on the right
+                          section. */}
+                      <span className="nav-label">{link.label}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="flex flex-col gap-3">
                 <a
-                  href={link.href}
-                  onClick={close}
+                  href={resume.href}
+                  download
                   className={cn(
-                    tokens.components["category-tab"],
+                    tokens.components["button-secondary"],
                     tokens.overrides["focus-ring"],
-                    "flex min-h-11 items-center",
+                    "inline-flex items-center justify-center",
                   )}
                 >
-                  {/* Same .nav-label hook as the desktop nav: globals.css
-                      highlights the label of the section in view. That reaches
-                      into the dialog because it is still a child of <body>
-                      even while painting in the top layer, and the scroll lock
-                      freezes the highlight on the right section. */}
-                  <span className="nav-label">{link.label}</span>
+                  {resume.label}
                 </a>
-              </li>
-            ))}
-          </ul>
-
-          <div
-            className={cn(
-              "flex flex-col gap-3 p-4",
-              tokens.overrides["hairline-top"],
-            )}
-          >
-            <a
-              href={resume.href}
-              download
-              onClick={close}
-              className={cn(
-                tokens.components["button-secondary"],
-                tokens.overrides["focus-ring"],
-                "inline-flex items-center justify-center",
-              )}
-            >
-              {resume.label}
-            </a>
-            <a
-              href={cta.href}
-              onClick={close}
-              className={cn(
-                tokens.components["button-primary"],
-                tokens.overrides["focus-ring"],
-                "inline-flex items-center justify-center",
-              )}
-            >
-              {cta.label}
-            </a>
+                <a
+                  href={cta.href}
+                  className={cn(
+                    tokens.components["button-primary"],
+                    tokens.overrides["focus-ring"],
+                    "inline-flex items-center justify-center",
+                  )}
+                >
+                  {cta.label}
+                </a>
+              </div>
+            </Container>
           </div>
         </div>
       </dialog>

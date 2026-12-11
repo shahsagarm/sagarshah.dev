@@ -30,11 +30,12 @@ const eslintConfig = defineConfig([
     },
   },
   {
-    // Backdrop light-dismiss puts an onClick on <dialog>, whose ARIA role
-    // descends from `window`, so jsx-a11y classifies it non-interactive. Neither
-    // rule takes a per-element allowlist, so a scoped files block is the tightest
-    // exemption available. showModal() already supplies Escape and the focus
-    // trap, so no keyboard equivalent is actually missing.
+    // The phone menu closes itself when one of its links is followed, with one
+    // onClick on the <dialog>. Its ARIA role descends from `window`, so jsx-a11y
+    // classifies it non-interactive. Neither rule takes a per-element allowlist,
+    // so a scoped files block is the tightest exemption available. Enter on a
+    // link fires the same click, and showModal() already supplies Escape and the
+    // focus trap, so no keyboard equivalent is actually missing.
     name: "sagarshah/islands-dialog",
     files: ["src/components/islands/**/*.tsx"],
     rules: {

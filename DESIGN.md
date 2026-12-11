@@ -72,7 +72,6 @@ components:
   button-text-link: "bg-transparent text-neutral-900 text-sm font-semibold leading-none"
   text-link: "bg-transparent text-neutral-900 text-base font-normal leading-normal"
   top-nav: "bg-white text-neutral-900 text-sm font-medium leading-snug h-16"
-  nav-pill-group: "bg-gray-50 text-neutral-900 text-sm font-medium leading-snug p-1.5 rounded-full"
   feature-card: "bg-neutral-100 text-neutral-900 rounded-xl p-8"
   feature-icon-card: "bg-white text-neutral-900 border border-gray-200 rounded-xl p-6"
   category-tab: "bg-transparent text-gray-500 text-sm font-medium leading-snug px-3.5 py-2 rounded-lg"
@@ -85,7 +84,7 @@ components:
 
 sagarshah.dev is one page: nine in-page bands composed in fixed order in `src/app/page.tsx`, a sticky white header above them, and a dark footer that closes the scroll. The system is near-monochrome — near-black actions and ink on a white canvas, grey support text, light-grey cards — with **emerald as the only accent** (availability signals and the terminal's status lines). Display type is **Bricolage Grotesque** at `font-bold`; everything else is **Geist**; the hero terminal and browser-frame chrome are **Geist Mono**.
 
-The page is light-only: `colorScheme` is hard-set to light, there is no dark mode and no `dark:` utility anywhere in `src/`. Exactly **two dark surfaces** exist — the footer and the hero terminal card — plus the transient mobile-menu backdrop. Both dark surfaces are deliberate, scarce signals; adding a third needs a reason as strong as theirs.
+The page is light-only: `colorScheme` is hard-set to light, there is no dark mode and no `dark:` utility anywhere in `src/`. Exactly **two dark surfaces** exist — the footer and the hero terminal card. Both dark surfaces are deliberate, scarce signals; adding a third needs a reason as strong as theirs.
 
 This file is the spec; the executable copy is `src/design/tokens.ts`. The `typography:` and `components:` maps in the front matter are mirrored key-for-key against that file by `scripts/check-tokens.mjs`, which fails `npm run verify` on any added, missing or renamed key. The rationale comments inside `tokens.ts` (contrast measurements, calibration notes) are part of this spec, not decoration.
 
@@ -97,9 +96,9 @@ Every colour is a stock Tailwind v4 palette entry, used via `bg-`, `text-`, or `
 
 - **Action ladder** — `neutral-900` rest, `neutral-800` hover, `neutral-700` press. Press sits one step past hover because a press state that matches hover is invisible while the pointer is on the button.
 - **Ink / body / muted** — `neutral-900` headlines, `gray-700` running text, `gray-500` secondary text (usage rules below).
-- **Surfaces** — `white` canvas, `gray-50` soft bands and the nav pill group, `neutral-100` grey cards, `neutral-950` the two dark surfaces, `neutral-900` elevated-on-dark (the footer availability pill).
-- **Hairlines** — `gray-200` borders on light surfaces; `gray-300` for the secondary button's hover border, the browser-frame dots and the Services connector and filler lines; `gray-400`, dashed, for the Services sheets (decoration only — 2.49:1 on `gray-50`); `white/10` for dividers on dark surfaces (a solid grey line on near-black reads as a gap between panels, not a divider).
-- **Accent** — `emerald-500` on light (availability dot), `emerald-400` on dark (terminal status/glyphs). Nothing else is allowed to carry accent colour; the action layer stays monochrome.
+- **Surfaces** — `white` canvas, `gray-50` soft bands, `neutral-100` grey cards, `neutral-950` the two dark surfaces, `neutral-900` elevated-on-dark (the footer availability pill).
+- **Hairlines** — `gray-200` borders on light surfaces; `gray-300` for the secondary button's hover border, the browser-frame dots, the header's section line and the Services connector and filler lines; `gray-400`, dashed, for the Services sheets (decoration only — 2.49:1 on `gray-50`); `white/10` for dividers on dark surfaces (a solid grey line on near-black reads as a gap between panels, not a divider).
+- **Accent** — `emerald-500` on light (availability dot, in the hero and on the header photo), `emerald-400` on dark (terminal status/glyphs). Nothing else is allowed to carry accent colour; the action layer stays monochrome.
 - **Avatar tones** — `orange-400`, `pink-500`, `violet-600`, `emerald-400` initial-chip fills, the only place pastels appear.
 
 ### Measured contrast rules (hard rules, not guidance)
@@ -189,7 +188,7 @@ Only the responsive collapses this spec names are tokenised, in the `layout` exp
 | Control | `rounded-lg` | Buttons, browser frame, FAQ summary outline (`control-radius`) |
 | Card | `rounded-xl` | All cards |
 | Frame | `rounded-2xl` | Terminal frame, about-photo frame |
-| Pill / avatar | `rounded-full` | Nav pill group, badges, avatars, dots, icon buttons |
+| Pill / avatar | `rounded-full` | Badges, avatars, dots, icon buttons |
 
 Elevation is nearly flat: hairline borders on white cards, no shadow on grey cards, and a single `shadow-md` on the terminal frame. Never go above `shadow-md`; no neumorphism, no glassmorphism. Two structural rules:
 
@@ -202,9 +201,20 @@ Class strings live in the front matter above and in `src/design/tokens.ts` — t
 
 ### Header
 
-Sticky `top-nav` (white, `h-16`) with a `hairline-bottom`. Left: the wordmark (`wordmark` — display face at `font-semibold`, the one non-bold display use, because at 18px bold Bricolage reads clenched). Center, from `md:`: `nav-pill-group` — a `gray-50` `rounded-full` wrapper holding `category-tab` links (Services, Work, About, Experience, Testimonials). Right: resume `button-text-link` (from `lg:`) and the primary CTA (from `md:`).
+Sticky `top-nav` (white, `h-16`). Left: the wordmark (`wordmark` — display face at `font-semibold`, the one non-bold display use, because at 18px bold Bricolage reads clenched). Middle, from `md:`: five `category-tab` links straight on white (Services, Work, About, Experience, Testimonials), each 44px tall. Right: resume `button-text-link` (from `lg:`) and the CTA (from `xs:`).
 
-The "current section" highlight is not a class: each band publishes a CSS view timeline and the matching label runs the `nav-current` colour animation in `globals.css` (with a `:target` fallback for engines without scroll timelines). Hover ink comes from `category-tab-hover`.
+**The header takes over what the hero leaves behind.** It never shows something the hero is still showing:
+
+| | While the hero is in view | Once it has scrolled behind the header |
+|---|---|---|
+| Edge | No line; header and hero are one white surface | `hairline-bottom` |
+| Photo | Not shown; the wordmark sits at the left edge | The hero's photo stays in the header, and the wordmark has moved aside for it |
+| Availability | Not shown | `presence-dot` on the photo, only while available |
+| CTA | Outlined (`header-cta`); not shown at all on phones | `button-primary` |
+
+So there is one dark button to press at a time: the hero's, then this one. Browsers without scroll timelines, reduced motion and the 404 page get the line and the dark button from the start, and no photo.
+
+The "current section" highlight is not a class: each band publishes a CSS view timeline and the matching label runs the `nav-current` colour animation in `globals.css` (with a `:target` fallback for engines without scroll timelines). Under the label, on the header's bottom edge, a 2px line shows how far through the section the page is: `nav-track` is the whole section, `nav-fill` the part already passed. The label's ink carries the meaning; the line only adds to it. Hover ink comes from `category-tab-hover`.
 
 ### Hero & terminal
 
@@ -255,9 +265,9 @@ Project screenshots sit inside `browser-frame` — fake, `aria-hidden` browser c
 
 `footer` is the page's full stop: `neutral-950`, `zinc-400` body, `py-16`, on the 4-column `footer-grid`. Inside it: `wordmark-dark`, `footer-heading` (white), `footer-link` + `footer-link-hover` (`zinc-100`), `footer-divider` (`white/10`) above the copyright line, and `availability-pill-dark` — a `neutral-900` pill that deliberately sets no text colour, inheriting the footer's `zinc-400` so its label can set its own tone.
 
-### Mobile sheet
+### Phone menu
 
-Below `md:` the nav is a native `<dialog>` bottom sheet (no React open state). Its backdrop is `sheet-backdrop` (`neutral-950/40` — a `::backdrop` inherits nothing, so its colour can only live here). The sheet reuses `category-tab` for links and the standard primary/secondary buttons for actions.
+Below `md:` the links live in a native `<dialog>` (no React open state) that covers the whole screen. Its top row repeats the header's wordmark and photo at exactly the same place, so they seem to stay while the rest changes — which is also why the menu only fades and never moves. Links are `title-lg` in `text-muted`, with the section in view in ink, in 56px rows; the standard secondary and primary buttons follow. Everything to tap sits at the bottom, near the thumb, and scrolls together on a short screen.
 
 ### Focus & skip
 
@@ -276,9 +286,11 @@ All motion is CSS — keyframes and utilities in `globals.css`, applied behind `
 | `animate-ping` (built-in) | Availability dot | Only while available |
 | `::details-content` transition | FAQ accordion | `interpolate-size: allow-keywords`; Chromium animates, elsewhere it snaps — acceptable degradation |
 | `hand-back` | Finished cards in the Services rows, from `md:` | Scroll-driven by each card's own `view()`: slides 24px in from the left and is at rest once fully on screen; static where unsupported |
-| `nav-current` | Header labels | Scroll-driven view-timeline scroll-spy; `:target` fallback for Firefox / reduced motion |
+| `nav-current`, `nav-track`, `nav-fill` | Header labels and the line under them | Scroll-driven view-timeline scroll-spy; `:target` fallback for Firefox / reduced motion |
+| `header-line`, `brand-name`, `brand-photo` | Header | Scroll-driven by the hero photo: the line fades in, the wordmark moves 48px aside, then the header's copy of the photo rises at exactly scroll speed, so it and the hero's copy look like one photo that stays |
+| `hero-in-view` | Header row | Moves nothing; it sets a flag. While the hero's "available" row is in view, the `hero-in-view:` variant keeps the CTA outlined and the dot hidden |
 
-Reserve keyframes — defined in `@theme`, unreferenced by any TSX: `sheet-in`, `sheet-out`, `fade-out`, `marquee` (the mobile sheet uses discrete transitions instead; there is no marquee). `fade-in` looks unreferenced too but is consumed inside the typewriter utilities.
+Reserve keyframes — defined in `@theme`, unreferenced by any TSX: `sheet-in`, `sheet-out`, `fade-out`, `marquee` (the phone menu uses a discrete transition instead; there is no marquee). `fade-in` looks unreferenced too but is consumed inside the typewriter utilities.
 
 ## Interaction states
 
@@ -293,7 +305,8 @@ Hover feedback follows three hard rules:
 | `button-primary-hover` | Primary buttons |
 | `button-secondary-hover` | Secondary + icon buttons |
 | `link-hover` | Nav/inline links, text-link buttons, social icons (light) |
-| `category-tab-hover` | Header nav pills |
+| `category-tab-hover` | Header nav links |
+| `header-cta` | Header CTA while it is outlined — the secondary button's hover; once dark it uses the primary ladder |
 | `footer-link-hover` | Footer links, social icons (dark) |
 | `wordmark-hover` | Header wordmark — opacity, not colour: it is already ink-black, and a grey step would read as a weight change |
 
@@ -331,14 +344,15 @@ The consolidated hard rules, each grounded in a measurement or WCAG criterion ab
 
 ## Responsive behavior
 
-Tailwind's default breakpoints, unmodified.
+Tailwind's default breakpoints, plus `xs` (352px), which only the header's CTA uses.
 
 | Range | What changes |
 |---|---|
-| < `md` | Header collapses to the dialog sheet; hero stacks (content first, terminal below); all grids 1-up; footer single column |
-| ≥ `md` | Pill nav + CTA appear; `feature-grid-3` → 2-up, `feature-grid-2` → 2-up; Services rows put their two sides next to each other; hero still stacked; footer 2-col |
-| ≥ `lg` | Hero 7/5 split; 3-up grids complete; resume link appears; footer 4-col |
-| ≥ `xl` | Services rows move the title beside the two sides (3/4/5 of 12 columns — any earlier and the titles take three lines); otherwise only the outer margin grows — content is capped at `max-w-7xl` |
+| < `md` | Header links move into the phone menu; hero stacks (content first, terminal below); all grids 1-up; footer single column |
+| ≥ `xs` | The header's CTA shows once the hero has passed; on narrower phones it stays in the menu only, because photo, wordmark, button and menu icon do not fit on one line |
+| ≥ `md` | Header links appear and the CTA is always there; `feature-grid-3` → 2-up, `feature-grid-2` → 2-up; Services rows put their two sides next to each other; hero still stacked; footer 2-col |
+| ≥ `lg` | Hero 7/5 split; 3-up grids complete; resume link appears and the header links sit on the page's centre; footer 4-col |
+| ≥ `xl` | Services rows move the title beside the two sides (3/4/5 of 12 columns — any earlier and the titles take three lines); header links get more space; otherwise only the outer margin grows — content is capped at `max-w-7xl` |
 
 Display type never changes at call sites — the ladder lives inside `typographyResponsive`. Images are static imports; `ProjectCard` requires an explicit `sizes` (only the layout knows the slot); screenshots keep 16:9; avatars stay circles.
 
@@ -354,7 +368,7 @@ Display type never changes at call sites — the ladder lives inside `typography
 
 Purpose index for the keys outside the machine-checked maps. Class strings and their rationale comments live in `src/design/tokens.ts`.
 
-### `overrides` (78)
+### `overrides` (81)
 
 **Bands & shell** — `band-canvas` / `band-soft` / `band-dark` band surfaces · `band-padding` / `band-padding-compact` band rhythm · `container` the 1280px page column.
 
@@ -364,7 +378,9 @@ Purpose index for the keys outside the machine-checked maps. Class strings and t
 
 **Focus & touch** — `focus-ring` / `focus-ring-dark` / `focus-ring-inline` visible focus · `skip-link` skip to content · `button-icon-touch` the 44px tappable icon button.
 
-**Hairlines & chrome** — `hairline-top` / `hairline-bottom` light dividers · `browser-frame` / `browser-frame-bar` / `browser-frame-dot` / `browser-frame-url` project-card chrome · `sheet-backdrop` mobile dialog backdrop · `photo-frame` rounded-2xl clip for the about photo.
+**Hairlines & chrome** — `hairline-top` / `hairline-bottom` light dividers · `browser-frame` / `browser-frame-bar` / `browser-frame-dot` / `browser-frame-url` project-card chrome · `photo-frame` rounded-2xl clip for the about photo.
+
+**Header** — `header-cta` the CTA's outlined look while the hero is in view · `nav-track` / `nav-fill` the line under the section in view · `presence-dot` the availability dot on the photo.
 
 **Footer & availability** — `footer-divider` / `footer-heading` / `footer-link` footer internals · `availability-pill-dark` the footer pill · `availability-dot` / `availability-dot-muted` status dots.
 

@@ -47,7 +47,15 @@ export function Hero() {
             )}
           >
             <div className="flex items-center gap-3">
-              <Avatar source={HERO.portrait} loading="eager" sizes="36px" />
+              {/* hero-photo here and hero-status below are hooks for globals.css:
+                  the header takes over the photo, the green dot and the dark
+                  button once each has scrolled behind it. */}
+              <Avatar
+                source={HERO.portrait}
+                loading="eager"
+                sizes="36px"
+                className="hero-photo"
+              />
               <Badge>{HERO.eyebrow}</Badge>
             </div>
 
@@ -107,7 +115,7 @@ export function Hero() {
                   {HERO.location}
                 </Text>
               </p>
-              <p className="flex items-center gap-2 ml-1">
+              <p className="hero-status ml-1 flex items-center gap-2">
                 <span className="relative flex size-2 shrink-0">
                   {SITE.availability.available ? (
                     <span

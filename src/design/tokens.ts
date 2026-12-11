@@ -61,8 +61,6 @@ export const components = {
   "text-link":
     "bg-transparent text-neutral-900 text-base font-normal leading-normal",
   "top-nav": "bg-white text-neutral-900 text-sm font-medium leading-snug h-16",
-  "nav-pill-group":
-    "bg-gray-50 text-neutral-900 text-sm font-medium leading-snug p-1.5 rounded-full",
   "feature-card": "bg-neutral-100 text-neutral-900 rounded-xl p-8",
   "feature-icon-card":
     "bg-white text-neutral-900 border border-gray-200 rounded-xl p-6",
@@ -148,11 +146,20 @@ export const overrides = {
   "browser-frame-dot": "size-2.5 rounded-full bg-gray-300",
   "browser-frame-url":
     "h-5 rounded-md bg-white border border-gray-200 font-mono text-xs text-gray-700",
+  // The header's button on top of button-primary. While the hero still shows
+  // its own dark button this one is only outlined, so the first screen has one
+  // dark button, not two with the same target. hero-in-view is defined in
+  // globals.css. The border is always there, transparent when dark, so the
+  // button keeps its width when it changes.
+  "header-cta":
+    "border border-transparent hero-in-view:bg-white hero-in-view:text-neutral-900 hero-in-view:border-gray-200 hero-in-view:hover:bg-gray-50 hero-in-view:hover:border-gray-300 hero-in-view:active:bg-gray-100",
+  // The line under the nav label of the section in view. The grey part is the
+  // whole section, the ink part is how far through it the page is. Without the
+  // grey, a half-filled line looks like an underline in the wrong place.
+  "nav-track": "bg-gray-300",
+  "nav-fill": "bg-neutral-900",
   "hairline-top": "border-t border-gray-200",
   "hairline-bottom": "border-b border-gray-200",
-  // A dialog's ::backdrop inherits nothing from the page, so its colour can
-  // only be set here. neutral-950 is DESIGN.md's dark surface.
-  "sheet-backdrop": "backdrop:bg-neutral-950/40",
   // 10% white, never solid grey: a grey line on near-black looks like a gap
   // between two panels instead of a divider.
   "footer-divider": "border-t border-white/10",
@@ -170,6 +177,9 @@ export const overrides = {
   "avatar-tone-emerald": "bg-emerald-400 text-neutral-900",
   "availability-dot": "size-2 rounded-full bg-emerald-500",
   "availability-dot-muted": "size-2 rounded-full bg-gray-400",
+  // The same green on the header photo. One step bigger than availability-dot
+  // and ringed in white, or it disappears into the picture behind it.
+  "presence-dot": "size-2.5 rounded-full bg-emerald-500 ring-2 ring-white",
   // The clip and the radius must travel together: without overflow-hidden the
   // image's square corners sit on top of the rounded frame.
   "photo-frame": "overflow-hidden rounded-2xl",

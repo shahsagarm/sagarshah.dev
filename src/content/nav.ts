@@ -6,9 +6,10 @@ export const NAV = {
   // working from the 404 page.
   wordmark: { label: "sagarshah.dev", href: "/#hero" },
   landmarkLabel: "Main",
-  // Five links is the ceiling — six start wrapping on tablet widths. Stack,
-  // FAQ and Contact are left out here but stay in the footer, which keeps
-  // every section linked (check-anchors verifies this).
+  // Five links is the ceiling — at 768px a sixth leaves only 15px on each
+  // side, so name, links and button run together. Stack, FAQ and Contact are
+  // left out here but stay in the footer, which keeps every section linked
+  // (check-anchors verifies this).
   links: [
     { label: "Services", href: "#services" },
     { label: "Work", href: "#work" },

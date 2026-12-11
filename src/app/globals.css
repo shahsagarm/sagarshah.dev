@@ -7,6 +7,10 @@
 }
 
 @theme {
+  /* The one breakpoint beyond Tailwind's own, used only by the header: below
+     352px the photo, the name, the button and the menu icon do not fit on one
+     line, so the button is left out. */
+  --breakpoint-xs: 22rem;
   --animate-wave: wave 2s linear 3;
   --animate-sheet-in: sheet-in 300ms cubic-bezier(0.32, 0.72, 0, 1);
   --animate-sheet-out: sheet-out 200ms ease-in;
@@ -224,6 +228,18 @@
   }
 }
 
+/* hero-in-view: applies while the hero's own button and "available" row are on
+   screen or still to come. The header's row sets --hero-in-view from a scroll
+   timeline (search for it below), and everything inside the row can read it.
+   A style query and not an animation of the colours themselves, because
+   animated colours would override the button's hover and press states and skip
+   its transition. Never true without scroll timelines. */
+@custom-variant hero-in-view {
+  @container style(--hero-in-view: 1) {
+    @slot;
+  }
+}
+
 :root {
   /* Lets `block-size: 0` -> `block-size: auto` animate, which is what makes the
      FAQ accordion open smoothly instead of snapping. Chromium-only; elsewhere it
@@ -246,7 +262,8 @@ body:has(dialog[open]) {
 /* Scroll-spy nav highlight with no scroll listener and no fourth island: each
    nav section publishes a named view timeline, timeline-scope lifts the names
    to <body>, and the matching link's label runs a colour animation against
-   them. view-timeline-inset 50% 50% collapses the detection window to the
+   them. In the header a line under the label fills up on the same timeline.
+   view-timeline-inset 50% 50% collapses the detection window to the
    viewport's vertical midline, so a timeline is in range exactly while its
    band straddles the middle of the screen. Bands stack flush, so at most one
    link is ever lit — and none is while hero, stack, faq or contact hold the
@@ -263,14 +280,15 @@ body:has(dialog[open]) {
      inherit colour from its anchor — that is what keeps category-tab-hover's
      ink reaching it — and a `both` fill would pin a keyframe forever once a
      band scrolled past.
-   - animation-timeline comes AFTER the `animation` shorthand, which resets it
-     to `auto` — the same shorthand trap terminal-stagger-* documents for
-     animation-delay.
+   - animation-timeline sits in the per-link rule, which outranks the rule with
+     the `animation` shorthand that resets it to `auto` — the same shorthand
+     trap terminal-stagger-* documents for animation-delay.
 
-   Keyframes are constant on purpose: scroll position gates WHETHER the ink
-   applies, never a blend. A ramp would leave both labels half-grey around
-   every band boundary; the half-open animation phases are what hand off
-   exactly-one-lit at a flush edge.
+   Label and track keyframes are constant on purpose: scroll position gates
+   WHETHER the ink applies, never a blend. A ramp would leave both labels
+   half-grey around every band boundary; the half-open animation phases are
+   what hand off exactly-one-lit at a flush edge. Only nav-fill is scrubbed: it
+   grows from the left as the band passes the midline.
 
    Guard shape per PHASE-13 step 11: everything, base declarations included,
    sits inside the media + supports pair. timeline-scope is the feature tested
@@ -291,8 +309,12 @@ body:has(dialog[open]) {
    inherited, so the two can never drift. */
 @media not (prefers-reduced-motion: reduce) {
   @supports (timeline-scope: --nav-services) {
+    /* One declaration for every name on the page: a second timeline-scope on
+       body would replace this one, not add to it. */
     body {
       timeline-scope:
+        --hero-photo,
+        --hero-status,
         --nav-services,
         --nav-work,
         --nav-about,
@@ -334,55 +356,165 @@ body:has(dialog[open]) {
       }
     }
 
-    a[href="#services"] .nav-label {
+    @keyframes nav-track {
+      from,
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes nav-fill {
+      from {
+        scale: 0 1;
+      }
+    }
+
+    .nav-label {
       animation: nav-current linear;
+    }
+    .nav-track {
+      animation: nav-track linear;
+    }
+    .nav-fill {
+      animation: nav-fill linear;
+    }
+
+    a[href="#services"] :is(.nav-label, .nav-track, .nav-fill) {
       animation-timeline: --nav-services;
     }
-    a[href="#work"] .nav-label {
-      animation: nav-current linear;
+    a[href="#work"] :is(.nav-label, .nav-track, .nav-fill) {
       animation-timeline: --nav-work;
     }
-    a[href="#about"] .nav-label {
-      animation: nav-current linear;
+    a[href="#about"] :is(.nav-label, .nav-track, .nav-fill) {
       animation-timeline: --nav-about;
     }
-    a[href="#experience"] .nav-label {
-      animation: nav-current linear;
+    a[href="#experience"] :is(.nav-label, .nav-track, .nav-fill) {
       animation-timeline: --nav-experience;
     }
-    a[href="#testimonials"] .nav-label {
-      animation: nav-current linear;
+    a[href="#testimonials"] :is(.nav-label, .nav-track, .nav-fill) {
       animation-timeline: --nav-testimonials;
+    }
+
+    /* The header takes over what the hero leaves behind. At the top of the page
+       it is a name, the links and an outlined button on plain white. As the
+       hero scrolls behind it, it gains its line, then the photo, and last the
+       green dot and the dark button.
+
+       The photo is two copies at the same place, the hero's and the header's.
+       The header's copy starts just below the header's edge, where it is
+       clipped, and rises 50px over 50px of scroll. That is exactly the speed of
+       the page, so the two copies meet at the edge and look like one photo that
+       stays. The name moves aside first, so the photo rises into a free space.
+       These numbers belong together with the classes on Brand in
+       site-header.tsx:
+       - 12.5 steps = 50px = the header's 64px minus the photo's 14px (top-3.5)
+       - 12 steps = 48px = the photo's 36px plus a 12px gap (pr-12)
+
+       view-timeline-inset: 4rem is the header's height, so "gone" means gone
+       behind the header, not off the top of the screen.
+
+       Nothing here runs without scroll timelines, with reduced motion, or on
+       the 404 page, which has no hero. The header then has its line and its
+       dark button from the start, and no photo. */
+    .hero-photo {
+      view-timeline: --hero-photo;
+      view-timeline-inset: 4rem 0;
+    }
+    .hero-status {
+      view-timeline: --hero-status;
+      view-timeline-inset: 4rem 0;
+    }
+
+    @keyframes header-line {
+      from {
+        border-color: transparent;
+      }
+    }
+    .site-header {
+      animation: header-line linear backwards;
+      animation-timeline: --hero-photo;
+      animation-range: exit calc(var(--spacing) * -12) exit 0%;
+    }
+
+    /* Not on .site-header: Safari 26 drops the line's fade when the same
+       element also animates a custom property. */
+    @keyframes hero-in-view {
+      from,
+      to {
+        --hero-in-view: 1;
+      }
+    }
+    .site-header-row {
+      animation: hero-in-view linear backwards;
+      animation-timeline: --hero-status;
+    }
+
+    @keyframes brand-name {
+      to {
+        translate: calc(var(--spacing) * 12) 0;
+      }
+    }
+    .brand-name {
+      animation: brand-name linear both;
+      animation-timeline: --hero-photo;
+      animation-range: exit calc(var(--spacing) * -12) exit 0%;
+    }
+
+    @keyframes brand-photo {
+      from {
+        visibility: visible;
+        translate: 0 calc(var(--spacing) * 12.5);
+      }
+      to {
+        visibility: visible;
+        translate: 0 0;
+      }
+    }
+    .brand-photo {
+      animation: brand-photo linear both;
+      animation-timeline: --hero-photo;
+      animation-range: exit 0% exit calc(var(--spacing) * 12.5);
     }
   }
 }
 
-/* Fallback: the :target mechanism the scroll-spy replaced, ink-only. It lights
-   on click and on a shared deep link (/#work), not on free scroll — a nav link
-   cannot see its own section without :has() on a common ancestor, which is why
-   this stays one rule per id. It must apply when scroll timelines are missing
-   (Firefox) OR motion is reduced; CSS cannot OR a @supports with a @media, so
-   the same selector list appears twice — keep both copies identical. It must
-   NOT leak into the scroll-spy path: :target is sticky, and after clicking
-   Work then free-scrolling to About a live :target rule would hold Work lit
-   against the spy. */
+/* Fallback: the :target mechanism the scroll-spy replaced, ink plus a full line.
+   The colour is for the label and the opacity for the track; neither property
+   does anything to the other. It lights on click and on a shared deep link
+   (/#work), not on free scroll — a nav link cannot see its own section without
+   :has() on a common ancestor, which is why this stays one rule per id. It must
+   apply when scroll timelines are missing (Firefox) OR motion is reduced; CSS
+   cannot OR a @supports with a @media, so the same selector list appears twice
+   — keep both copies identical. It must NOT leak into the scroll-spy path:
+   :target is sticky, and after clicking Work then free-scrolling to About a
+   live :target rule would hold Work lit against the spy. */
 @supports not (timeline-scope: --nav-services) {
-  body:has(#services:target) a[href="#services"] .nav-label,
-  body:has(#work:target) a[href="#work"] .nav-label,
-  body:has(#about:target) a[href="#about"] .nav-label,
-  body:has(#experience:target) a[href="#experience"] .nav-label,
-  body:has(#testimonials:target) a[href="#testimonials"] .nav-label {
+  body:has(#services:target) a[href="#services"] :is(.nav-label, .nav-track),
+  body:has(#work:target) a[href="#work"] :is(.nav-label, .nav-track),
+  body:has(#about:target) a[href="#about"] :is(.nav-label, .nav-track),
+  body:has(#experience:target)
+    a[href="#experience"]
+    :is(.nav-label, .nav-track),
+  body:has(#testimonials:target)
+    a[href="#testimonials"]
+    :is(.nav-label, .nav-track) {
     color: var(--color-neutral-900);
+    opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body:has(#services:target) a[href="#services"] .nav-label,
-  body:has(#work:target) a[href="#work"] .nav-label,
-  body:has(#about:target) a[href="#about"] .nav-label,
-  body:has(#experience:target) a[href="#experience"] .nav-label,
-  body:has(#testimonials:target) a[href="#testimonials"] .nav-label {
+  body:has(#services:target) a[href="#services"] :is(.nav-label, .nav-track),
+  body:has(#work:target) a[href="#work"] :is(.nav-label, .nav-track),
+  body:has(#about:target) a[href="#about"] :is(.nav-label, .nav-track),
+  body:has(#experience:target)
+    a[href="#experience"]
+    :is(.nav-label, .nav-track),
+  body:has(#testimonials:target)
+    a[href="#testimonials"]
+    :is(.nav-label, .nav-track) {
     color: var(--color-neutral-900);
+    opacity: 1;
   }
 }
 

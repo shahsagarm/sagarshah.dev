@@ -52,7 +52,7 @@ export const SITE = {
     label: "Download resume",
     href: "/files/sagar-shah-full-stack-ai-engineer.pdf",
   },
-  // One record read by both hero and footer, so they can never disagree. If
+  // One record read by hero, header and footer, so they can never disagree. If
   // this flips to false: label becomes "Booked until <Month>" and the green
   // dot is not rendered at all. The wording is also hand-written in places
   // this record does not drive — update them too: hero.ts terminal status
