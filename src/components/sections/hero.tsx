@@ -37,7 +37,13 @@ export function Hero() {
   }));
 
   return (
-    <Section id="hero" surface="canvas" labelledBy={headingId("hero")}>
+    // Half the top padding on phones, so the first screen reaches the terminal.
+    <Section
+      id="hero"
+      surface="canvas"
+      labelledBy={headingId("hero")}
+      className="pt-12 md:pt-24"
+    >
       <Container>
         <div className={tokens.layout["hero-grid"]}>
           <div
@@ -89,7 +95,7 @@ export function Hero() {
               variant="body-md"
               className={cn(
                 tokens.overrides["hero-subhead"],
-                "max-w-xl text-pretty",
+                "max-w-xl text-balance",
               )}
             >
               {HERO.subhead}
@@ -106,43 +112,56 @@ export function Hero() {
                   {HERO.secondary.label}
                 </Link>
               </Button>
+              {/* The icons sit with the buttons from md. On phones there is no
+                  room here, so a second copy sits at the end of the status line
+                  below. Only one of the two is ever displayed. */}
+              <SocialList items={socials} className="hidden md:flex" />
             </div>
 
-            <div className="flex flex-col gap-2">
+            {/* Keep this column to five rows. It is then short enough that the
+                terminal, centred beside it, starts level with the headline. */}
+            <div className="flex w-full flex-col gap-2 md:flex-row md:gap-6">
+              <div className="flex items-center justify-between">
+                <p className="hero-status flex items-center gap-2">
+                  {/* A box as wide as the pin below: the dot sits above the pin
+                      and the two labels start at the same place. */}
+                  <span className="flex size-4 shrink-0 items-center justify-center">
+                    <span className="relative flex size-2">
+                      {SITE.availability.available ? (
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            tokens.overrides["availability-dot"],
+                            "absolute inset-0 opacity-75 motion-safe:animate-ping",
+                          )}
+                        />
+                      ) : null}
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          SITE.availability.available
+                            ? tokens.overrides["availability-dot"]
+                            : tokens.overrides["availability-dot-muted"],
+                          "relative",
+                        )}
+                      />
+                    </span>
+                  </span>
+                  <Text as="span" variant="body-sm">
+                    {SITE.availability.label}
+                  </Text>
+                </p>
+                {/* -my-3: the 44px icons must not make this 20px line taller.
+                    -mr-3: the last glyph ends at the content's right edge. */}
+                <SocialList items={socials} className="-my-3 -mr-3 md:hidden" />
+              </div>
               <p className="flex items-center gap-2">
                 <Icon icon={MapPin} />
                 <Text as="span" variant="body-sm">
                   {HERO.location}
                 </Text>
               </p>
-              <p className="hero-status ml-1 flex items-center gap-2">
-                <span className="relative flex size-2 shrink-0">
-                  {SITE.availability.available ? (
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        tokens.overrides["availability-dot"],
-                        "absolute inset-0 opacity-75 motion-safe:animate-ping",
-                      )}
-                    />
-                  ) : null}
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      SITE.availability.available
-                        ? tokens.overrides["availability-dot"]
-                        : tokens.overrides["availability-dot-muted"],
-                      "relative",
-                    )}
-                  />
-                </span>
-                <Text as="span" variant="body-sm">
-                  {SITE.availability.label}
-                </Text>
-              </p>
             </div>
-
-            <SocialList items={socials} />
           </div>
 
           <div

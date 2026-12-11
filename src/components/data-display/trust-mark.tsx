@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Link } from "@/components/primitives/link";
 import type { TrustMark, TrustMarkSize } from "@/content/types";
 import * as tokens from "@/design/tokens";
+import { cn } from "@/lib/cn";
 
 const SIZE = {
   sm: tokens.overrides["client-logo-sm"],
@@ -36,7 +37,10 @@ export function TrustMarkItem({ mark }: TrustMarkItemProps) {
         <Link
           href={mark.href}
           variant="unstyled"
-          className="inline-flex h-11 items-center"
+          className={cn(
+            "inline-flex h-11 items-center",
+            tokens.overrides["client-logo-hover"],
+          )}
         >
           {body}
         </Link>

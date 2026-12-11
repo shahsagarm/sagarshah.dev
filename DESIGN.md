@@ -106,7 +106,7 @@ Every colour is a stock Tailwind v4 palette entry, used via `bg-`, `text-`, or `
 `gray-500` is the tightest tone in the system and carries three bans, all from measurement:
 
 1. **White surfaces only.** `gray-500` measures 4.83:1 on `white` (passes WCAG AA's 4.5:1 with almost no margin) but **4.43:1 on `neutral-100` — fail**. On grey cards, meta text takes `gray-700` (9.45:1 there) instead. `card-meta` is therefore a white-surface key.
-2. **Never below `text-sm`.** At 12px, 4.84:1 is the difference between readable and strained — `caption-muted` and `trust-caption` use `gray-700` (10.3:1 on white). The `Text` primitive makes `caption` + `tone="muted"` a compile error.
+2. **Never below `text-sm`.** At 12px, 4.84:1 is the difference between readable and strained — `caption-muted` uses `gray-700` (10.3:1 on white). The `Text` primitive makes `caption` + `tone="muted"` a compile error.
 3. **Never on dark surfaces.** On `neutral-950`, `gray-500` measures **4.1:1 — fail**. Muted tones inside the terminal or footer come from `zinc-400`.
 
 On `neutral-950`, measured: `zinc-400` **7.5:1** (AA and AAA at any size), `white` **19.8:1**, `emerald-400` **11.4:1**, `emerald-500` only 8.0:1 — which is why the accent steps from 500 (light surfaces) to 400 (dark) for margin at `text-sm`.
@@ -155,7 +155,7 @@ Components consume `typographyResponsive`, not `typography` — same 13 keys (a 
 
 - **Container:** `max-w-7xl` (1280px) with `px-4 sm:px-6 lg:px-8`, via the `container` override. 7xl was chosen over 6xl so the hero terminal and project cards render larger; inner text caps (`max-w-xl`–`max-w-4xl`) keep line lengths readable.
 - **Base unit:** Tailwind's 4px. Steps in use: 1 · 1.5 · 2 · 3 · 4 · 6 · 8 · 10 · 12 · 16 · 24.
-- **Band padding:** `py-24` (`band-padding`); `py-12` (`band-padding-compact`) where a band needs to sit tighter.
+- **Band padding:** `py-24` (`band-padding`); `py-12` (`band-padding-compact`) where a band needs to sit tighter. The hero alone halves its top padding below `md:` (`pt-12`), so a phone's first screen reaches the terminal.
 
 ### Band order and surfaces
 
@@ -218,11 +218,19 @@ The "current section" highlight is not a class: each band publishes a CSS view t
 
 ### Hero & terminal
 
-7/5 split (`hero-grid`). Content column: avatar + `badge-pill` eyebrow, the `display-xl` h1 (with the waving 👋, see Motion), `hero-subhead` (the only 18px-normal-muted text in the system — no ladder token is 18px + normal + muted), primary + secondary buttons, location row, availability row (`availability-dot` emerald with an `animate-ping` ring while available, `availability-dot-muted` grey otherwise), social icons.
+7/5 split (`hero-grid`). The content column is five rows on one left edge:
+
+1. Avatar + `badge-pill` eyebrow.
+2. The `display-xl` h1 (with the waving 👋, see Motion).
+3. `hero-subhead` (the only 18px-normal-muted text in the system — no ladder token is 18px + normal + muted), balanced so no line ends on one or two words. It never repeats the role or the city: the eyebrow and the location row already say them.
+4. Actions: primary + secondary buttons and, from `md:`, the two social icons.
+5. Facts: availability (`availability-dot` emerald with an `animate-ping` ring while available, `availability-dot-muted` grey otherwise) and location — on one line from `md:`, stacked below it. The dot sits in a box as wide as the location pin, so the two labels start at the same place when stacked.
+
+On phones the social icons sit at the end of the availability line instead, because next to the buttons there is no room. **Keep the column to five rows:** it is then short enough that the terminal, centred beside it, starts level with the headline. A sixth row pushes the terminal down and the trust bar out of the first screen.
 
 The mockup column is `terminal-frame` — the site's second dark surface and the hero's brand artifact: a CLI transcript typed out character by character. It reuses the footer's surface family: `neutral-950` ground, `zinc-400` soft text, `white/10` hairline bar, borderless. Line tones: commands `white`, status/glyphs `emerald-400`. The three bar dots are monochrome `white/15`, not traffic-light colours — decoration must not compete with the page's single accent. The §Colour dark-surface rules apply verbatim: no `gray-500`-based token may appear inside it.
 
-The trust bar closes the hero band under a `hairline-top`: `trust-caption` (12px uppercase, `gray-700` per the contrast floor) over six client logos. The three `client-logo*` heights (20/24/28px) were set by rendering every mark at a common height, measuring its wordmark ink, and scaling to a shared 70% cap — the step is stored per mark in `TRUST_BAR.marks`, not derived at render time. **Change one height and re-measure all three.**
+The trust bar closes the hero band under a `hairline-top` that ends where the content ends — it sits on an inner box, because on the container it would run on through the side padding. A muted `body-sm` label, in sentence case like every other label on the page, sits beside the six client logos from `xl:` and above them below that. From `lg:` the logos are one row across the full width, so the last one ends on the terminal's right edge; below `lg:` they are an even grid, three columns from `sm:` and two on phones. `client-logo-hover` takes a mark from grey to near-ink, the way the header links behave. From `xl:` the whole bar is inside the first screen of a 768px-tall window. The three `client-logo*` heights (20/24/28px) were set by rendering every mark at a common height, measuring its wordmark ink, and scaling to a shared 70% cap — the step is stored per mark in `TRUST_BAR.marks`, not derived at render time. **Change one height and re-measure all three.**
 
 ### Buttons & links
 
@@ -297,7 +305,7 @@ Reserve keyframes — defined in `@theme`, unreferenced by any TSX: `sheet-in`, 
 Hover feedback follows three hard rules:
 
 1. **Colour (or opacity) shifts only.** No `hover:scale-*`, no `hover:-translate-*`, no `hover:shadow-*`. Nothing moves, lifts, or grows.
-2. **Every hover token carries its own `transition-colors`.** The reduced-motion kill switch zeroes the transition; Tailwind v4 gates `hover:` behind `@media (hover: hover)`, so touch devices never see a stuck state.
+2. **Every hover token carries its own transition** — `transition-colors`, or the matching one where the shift is not a colour property (`wordmark-hover`, `client-logo-hover`). The reduced-motion kill switch zeroes the transition; Tailwind v4 gates `hover:` behind `@media (hover: hover)`, so touch devices never see a stuck state.
 3. **Hover never carries meaning alone.** Underlines that distinguish links stay permanent; hover only reinforces.
 
 | Key | Consumers |
@@ -309,6 +317,7 @@ Hover feedback follows three hard rules:
 | `header-cta` | Header CTA while it is outlined — the secondary button's hover; once dark it uses the primary ladder |
 | `footer-link-hover` | Footer links, social icons (dark) |
 | `wordmark-hover` | Header wordmark — opacity, not colour: it is already ink-black, and a grey step would read as a weight change |
+| `client-logo-hover` | Trust-bar logos — a brightness filter, not a text colour, because the marks are image files: `gray-500` to near-ink, like `category-tab-hover` |
 
 Because hover took `neutral-800`, press moved one step further down the ladder: rest `900` → hover `800` → press `700`. The copy button's `icon-pop` is a state-change confirmation, not a hover — same feedback budget, different trigger.
 
@@ -348,11 +357,11 @@ Tailwind's default breakpoints, plus `xs` (352px), which only the header's CTA u
 
 | Range | What changes |
 |---|---|
-| < `md` | Header links move into the phone menu; hero stacks (content first, terminal below); all grids 1-up; footer single column |
+| < `md` | Header links move into the phone menu; hero stacks (content first, terminal below) with half the top padding, its two facts stack and its social icons sit at the end of the availability line; trust-bar logos 2-up, 3-up from `sm:`; all grids 1-up; footer single column |
 | ≥ `xs` | The header's CTA shows once the hero has passed; on narrower phones it stays in the menu only, because photo, wordmark, button and menu icon do not fit on one line |
-| ≥ `md` | Header links appear and the CTA is always there; `feature-grid-3` → 2-up, `feature-grid-2` → 2-up; Services rows put their two sides next to each other; hero still stacked; footer 2-col |
-| ≥ `lg` | Hero 7/5 split; 3-up grids complete; resume link appears and the header links sit on the page's centre; footer 4-col |
-| ≥ `xl` | Services rows move the title beside the two sides (3/4/5 of 12 columns — any earlier and the titles take three lines); header links get more space; otherwise only the outer margin grows — content is capped at `max-w-7xl` |
+| ≥ `md` | Header links appear and the CTA is always there; `feature-grid-3` → 2-up, `feature-grid-2` → 2-up; Services rows put their two sides next to each other; hero still stacked, but its social icons join the buttons and its two facts share a line; footer 2-col |
+| ≥ `lg` | Hero 7/5 split; trust-bar logos in one row across the full width; 3-up grids complete; resume link appears and the header links sit on the page's centre; footer 4-col |
+| ≥ `xl` | Services rows move the title beside the two sides (3/4/5 of 12 columns — any earlier and the titles take three lines); the trust-bar label moves beside the logos; header links get more space; otherwise only the outer margin grows — content is capped at `max-w-7xl` |
 
 Display type never changes at call sites — the ladder lives inside `typographyResponsive`. Images are static imports; `ProjectCard` requires an explicit `sizes` (only the layout knows the slot); screenshots keep 16:9; avatars stay circles.
 
@@ -372,9 +381,9 @@ Purpose index for the keys outside the machine-checked maps. Class strings and t
 
 **Bands & shell** — `band-canvas` / `band-soft` / `band-dark` band surfaces · `band-padding` / `band-padding-compact` band rhythm · `container` the 1280px page column.
 
-**Text roles** — `text-ink` / `text-body` / `text-muted` / `text-on-dark` / `text-on-dark-soft` the colour roles as classes (so `Text` never hard-codes one) · `wordmark` / `wordmark-dark` header/footer brand marks · `caption-muted` 12px meta at the `gray-700` floor · `trust-wordmark` / `trust-caption` trust-bar text · `hero-subhead` the 18px muted subhead · `card-meta` white-card meta (see §Colour) · `date-range` tabular-nums tenure columns · `contact-link` permanently underlined contact links.
+**Text roles** — `text-ink` / `text-body` / `text-muted` / `text-on-dark` / `text-on-dark-soft` the colour roles as classes (so `Text` never hard-codes one) · `wordmark` / `wordmark-dark` header/footer brand marks · `caption-muted` 12px meta at the `gray-700` floor · `trust-wordmark` the trust bar's stand-in for a mark without a logo file · `hero-subhead` the 18px muted subhead · `card-meta` white-card meta (see §Colour) · `date-range` tabular-nums tenure columns · `contact-link` permanently underlined contact links.
 
-**Interaction deltas** — `button-primary-hover` / `button-primary-press` / `button-secondary-hover` / `button-disabled` button states · `link-hover` / `category-tab-hover` / `footer-link-hover` / `wordmark-hover` link states · `control-radius` the control radius as a standalone key (FAQ summary outline).
+**Interaction deltas** — `button-primary-hover` / `button-primary-press` / `button-secondary-hover` / `button-disabled` button states · `link-hover` / `category-tab-hover` / `footer-link-hover` / `wordmark-hover` / `client-logo-hover` link states · `control-radius` the control radius as a standalone key (FAQ summary outline).
 
 **Focus & touch** — `focus-ring` / `focus-ring-dark` / `focus-ring-inline` visible focus · `skip-link` skip to content · `button-icon-touch` the 44px tappable icon button.
 

@@ -86,10 +86,6 @@ export const overrides = {
   "caption-muted": "text-xs font-medium leading-snug text-gray-700",
   "trust-wordmark":
     "font-display text-lg font-semibold tracking-tight text-gray-500",
-  // gray-700, never gray-500: this renders at 12px, where the 4.84:1
-  // measurement above is not enough.
-  "trust-caption":
-    "text-xs font-medium leading-snug tracking-wide uppercase text-gray-700",
   // No other token is 18px + normal weight + muted (title-md is 18px but bold).
   "hero-subhead": "text-lg font-normal leading-normal text-gray-500",
   // WHITE BACKGROUNDS ONLY: gray-500 is 4.83:1 on white (passes AA) but 4.43:1
@@ -197,6 +193,10 @@ export const overrides = {
   "client-logo-sm": "h-5 w-auto object-contain",
   "client-logo-lg": "h-7 w-auto object-contain",
   "client-logo-slot": "flex h-8 items-center",
+  // Grey at rest, near-ink on hover, like category-tab-hover. A filter and not
+  // a text colour, because the marks are image files. 25% takes the gray-500
+  // they are drawn in to about neutral-900.
+  "client-logo-hover": "transition hover:brightness-25",
   // These are wide wordmarks, so height alone is not enough — greenapex would
   // render 142px wide next to a 91px dotnpixel. object-left keeps each one
   // flush with the card edge.

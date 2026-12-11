@@ -10,8 +10,10 @@ export const HERO = {
   // CSS, hidden from screen readers.
   wave: "👋",
   headlineClaim: "I build web products end to end.",
+  // Neither the role nor the city belongs in here: the pill above the headline
+  // already says the first, and the location row below says the second.
   subhead:
-    "Full Stack AI Engineer. React on top, Node underneath, and a decade of caring about both. One person with AI in the loop, moving at the speed of a team. Ahmedabad, India — working with teams worldwide.",
+    "React on top, Node underneath, and a decade of caring about both. One person with AI in the loop, moving at the speed of a team.",
   primary: { label: "Start a project", href: "#contact" },
   secondary: { label: "See my work", href: "#work" },
   location: "Ahmedabad, India · IST (UTC+5:30)",
