@@ -24,10 +24,12 @@ const INTERACTIVE_OVERRIDES = new Set([
   "button-icon-touch",
 ]);
 
-// These carry a light foreground because they live on the dark footer. Rendering
-// them on the white canvas would measure a pairing the site never ships.
+// These carry a light foreground because they live on the dark footer or the
+// client logo band. Rendering them on the white canvas would measure a pairing
+// the site never ships.
 const DARK_SURFACE_OVERRIDES = new Set([
   "wordmark-dark",
+  "trust-wordmark",
   "footer-heading",
   "footer-link",
 ]);

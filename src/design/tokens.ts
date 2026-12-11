@@ -84,8 +84,10 @@ export const overrides = {
   // gray-500 on white measures 4.84:1 — it only just passes the WCAG AA
   // contrast minimum (4.5:1). For text smaller than 14px use gray-700 (10.3:1).
   "caption-muted": "text-xs font-medium leading-snug text-gray-700",
+  // Stands in for a client logo that has no file. White like the logos next
+  // to it: the band it sits on is black, where gray-500 is 4.1:1 and fails.
   "trust-wordmark":
-    "font-display text-lg font-semibold tracking-tight text-gray-500",
+    "font-display text-lg font-semibold tracking-tight text-white",
   // No other token is 18px + normal weight + muted (title-md is 18px but bold).
   "hero-subhead": "text-lg font-normal leading-normal text-gray-500",
   // WHITE BACKGROUNDS ONLY: gray-500 is 4.83:1 on white (passes AA) but 4.43:1
@@ -114,12 +116,6 @@ export const overrides = {
   // hard rectangle. A caller can pass its own radius; twMerge keeps the last.
   "focus-ring-inline":
     "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900",
-  // For a link that fills a cell of a box that clips its content. An outline
-  // outside the link would be cut off there, so this one is drawn inside it.
-  // The radius is the box's own: with a smaller one the outline would lose its
-  // corner in each of the box's four corner cells.
-  "focus-ring-inset":
-    "rounded-xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-neutral-900",
   // The control radius as its own key, because section files are banned from
   // writing rounded classes directly.
   "control-radius": "rounded-lg",
@@ -198,21 +194,20 @@ export const overrides = {
   "client-logo": "h-6 w-auto object-contain",
   "client-logo-sm": "h-5 w-auto object-contain",
   "client-logo-lg": "h-7 w-auto object-contain",
-  // One outlined box cut into cells. The lines between the cells are this grey
-  // showing through the grid's 1px gaps, so the cells need no borders of their
-  // own. The clip keeps the square cells inside the rounded corners.
-  "client-logo-grid":
-    "overflow-hidden rounded-xl border border-gray-200 bg-gray-200",
-  // 72px, not more: with it the whole box is inside the first screen of a
-  // 768px-tall window, and three rows of it still fit a phone screen.
-  "client-logo-cell": "h-18 bg-white",
-  // On the cell and not on the link inside it: the link carries the filter
-  // below, and a filter would darken a background of its own as well.
-  "client-logo-cell-hover": "transition-colors hover:bg-gray-50",
-  // Grey at rest, near-ink on hover, like category-tab-hover. A filter and not
-  // a text colour, because the marks are image files. 25% takes the gray-500
-  // they are drawn in to about neutral-900.
-  "client-logo-hover": "transition hover:brightness-25",
+  // Turns the logo files white for the black band they sit on. The files are
+  // drawn in one grey (106,114,130), and Pepehousing also has solid white and
+  // light grey parts inside its icon. brightness and contrast stretch that
+  // grey down to black while white stays white, grayscale drops the blue
+  // tint, and invert swaps the two ends: the grey comes out white, the white
+  // parts black. Measured on the band: the grey lands at 252 of 255, which is
+  // 19.3:1 against neutral-950. brightness-0 invert would be shorter, but it
+  // paints the white parts white as well and Pepehousing's icon becomes one
+  // solid shape. Tailwind applies the four in this order whatever order they
+  // are written.
+  "client-logo-on-dark": "brightness-70 contrast-265 grayscale invert",
+  // White at rest, dimmed on hover, the same step as wordmark-hover. Opacity
+  // and not a second filter: the filter above already ends at white.
+  "client-logo-hover": "transition-opacity hover:opacity-75",
   // These are wide wordmarks, so height alone is not enough — greenapex would
   // render 142px wide next to a 91px dotnpixel. object-left keeps each one
   // flush with the card edge.

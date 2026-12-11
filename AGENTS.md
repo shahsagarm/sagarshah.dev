@@ -36,7 +36,7 @@ Every colour, type-size, radius, shadow, and border class string lives **only** 
 - **Content layer:** all copy lives in `src/content/*.ts`, typed via `as const satisfies` against `src/content/types.ts`. `SECTION_IDS` plus the `Href` template type make a dead anchor a compile error. `src/content/` **never imports from `src/components/`** — content stores plain strings (`icon: "github"`); a lookup map in the consuming component turns the string into a component — `GLYPHS` (`sections/hero.tsx`), `BRAND_GLYPHS` (`sections/site-footer.tsx`; keyed by the footer link's *label*, so renaming a label silently drops its icon). Content files do import images (static imports → `StaticImageData`). `check-anchors.mjs` closes the runtime gap in three passes: every `#hash` in content resolves to a rendered id, every `SECTION_ID` actually renders, **and** every `SECTION_ID` is linked from somewhere in `src/content/` (orphan check — `hero` is the sole allowlisted exception).
 - **`src/lib/`:** `cn.ts` (clsx+twMerge), `now.ts` (`NOW` — the only permitted `new Date()`, prevents hydration mismatch), `duration.ts` (kept import-free so the check script can load it), `json-ld.ts`, `llms.ts` (builds `/llms.txt` from content).
 - **Images:** always static imports from `src/assets/`; `sizes` is required on `ProjectCard` (no default — only the layout knows the slot). `public/` holds only PWA icons and the resume PDF.
-- **No dark mode.** `colorScheme` is hard-set to light; "dark" is two dark surfaces (footer band, hero terminal) with their own measured-contrast token sets.
+- **No dark mode.** `colorScheme` is hard-set to light; "dark" is three dark surfaces (footer band, hero terminal, client logo band under the hero) with their own measured-contrast token sets.
 
 ## Gotchas
 

@@ -2,7 +2,7 @@
 version: "1.0"
 name: sagarshah.dev
 target: Tailwind CSS v4
-description: The as-built design system of sagarshah.dev — a single-page portfolio on a white canvas with near-black actions, Bricolage Grotesque display type, an emerald-only accent, and exactly two dark surfaces (hero terminal, footer). Every value is a stock Tailwind v4 class; the executable copy is src/design/tokens.ts, and the typography/components key sets below are machine-checked against it by scripts/check-tokens.mjs.
+description: The as-built design system of sagarshah.dev — a single-page portfolio on a white canvas with near-black actions, Bricolage Grotesque display type, an emerald-only accent, and exactly three dark surfaces (hero terminal, client logo band, footer). Every value is a stock Tailwind v4 class; the executable copy is src/design/tokens.ts, and the typography/components key sets below are machine-checked against it by scripts/check-tokens.mjs.
 
 colors:
   primary: neutral-900
@@ -82,9 +82,9 @@ components:
 
 ## Overview
 
-sagarshah.dev is one page: nine in-page bands composed in fixed order in `src/app/page.tsx`, a sticky white header above them, and a dark footer that closes the scroll. The system is near-monochrome — near-black actions and ink on a white canvas, grey support text, light-grey cards — with **emerald as the only accent** (availability signals and the terminal's status lines). Display type is **Bricolage Grotesque** at `font-bold`; everything else is **Geist**; the hero terminal and browser-frame chrome are **Geist Mono**.
+sagarshah.dev is one page: nine in-page bands composed in fixed order in `src/app/page.tsx`, a black band of client logos between the first two, a sticky white header above them, and a dark footer that closes the scroll. The system is near-monochrome — near-black actions and ink on a white canvas, grey support text, light-grey cards — with **emerald as the only accent** (availability signals and the terminal's status lines). Display type is **Bricolage Grotesque** at `font-bold`; everything else is **Geist**; the hero terminal and browser-frame chrome are **Geist Mono**.
 
-The page is light-only: `colorScheme` is hard-set to light, there is no dark mode and no `dark:` utility anywhere in `src/`. Exactly **two dark surfaces** exist — the footer and the hero terminal card. Both dark surfaces are deliberate, scarce signals; adding a third needs a reason as strong as theirs.
+The page is light-only: `colorScheme` is hard-set to light, there is no dark mode and no `dark:` utility anywhere in `src/`. Exactly **three dark surfaces** exist — the footer, the hero terminal card and the client logo band under the hero. All three are deliberate, scarce signals; adding a fourth needs a reason as strong as theirs.
 
 This file is the spec; the executable copy is `src/design/tokens.ts`. The `typography:` and `components:` maps in the front matter are mirrored key-for-key against that file by `scripts/check-tokens.mjs`, which fails `npm run verify` on any added, missing or renamed key. The rationale comments inside `tokens.ts` (contrast measurements, calibration notes) are part of this spec, not decoration.
 
@@ -96,7 +96,7 @@ Every colour is a stock Tailwind v4 palette entry, used via `bg-`, `text-`, or `
 
 - **Action ladder** — `neutral-900` rest, `neutral-800` hover, `neutral-700` press. Press sits one step past hover because a press state that matches hover is invisible while the pointer is on the button.
 - **Ink / body / muted** — `neutral-900` headlines, `gray-700` running text, `gray-500` secondary text (usage rules below).
-- **Surfaces** — `white` canvas, `gray-50` soft bands, `neutral-100` grey cards, `neutral-950` the two dark surfaces, `neutral-900` elevated-on-dark (the footer availability pill).
+- **Surfaces** — `white` canvas, `gray-50` soft bands, `neutral-100` grey cards, `neutral-950` the three dark surfaces, `neutral-900` elevated-on-dark (the footer availability pill).
 - **Hairlines** — `gray-200` borders on light surfaces; `gray-300` for the secondary button's hover border, the browser-frame dots, the header's section line, the Services connector and filler lines and the career line in the experience cards; `gray-400`, dashed, for the Services sheets (decoration only — 2.49:1 on `gray-50`); `white/10` for dividers on dark surfaces (a solid grey line on near-black reads as a gap between panels, not a divider).
 - **Accent** — `emerald-500` on light (availability dot, in the hero and on the header photo), `emerald-400` on dark (terminal status/glyphs). Nothing else is allowed to carry accent colour; the action layer stays monochrome.
 - **Avatar tones** — `orange-400`, `pink-500`, `violet-600`, `emerald-400` initial-chip fills, the only place pastels appear.
@@ -107,7 +107,7 @@ Every colour is a stock Tailwind v4 palette entry, used via `bg-`, `text-`, or `
 
 1. **White surfaces only.** `gray-500` measures 4.83:1 on `white` (passes WCAG AA's 4.5:1 with almost no margin) but **4.43:1 on `neutral-100` — fail**. On grey cards, meta text takes `gray-700` (9.45:1 there) instead. `card-meta` is therefore a white-surface key.
 2. **Never below `text-sm`.** At 12px, 4.84:1 is the difference between readable and strained — `caption-muted` uses `gray-700` (10.3:1 on white). The `Text` primitive makes `caption` + `tone="muted"` a compile error.
-3. **Never on dark surfaces.** On `neutral-950`, `gray-500` measures **4.1:1 — fail**. Muted tones inside the terminal or footer come from `zinc-400`.
+3. **Never on dark surfaces.** On `neutral-950`, `gray-500` measures **4.1:1 — fail**. Muted tones inside the terminal, the logo band or the footer come from `zinc-400`.
 
 On `neutral-950`, measured: `zinc-400` **7.5:1** (AA and AAA at any size), `white` **19.8:1**, `emerald-400` **11.4:1**, `emerald-500` only 8.0:1 — which is why the accent steps from 500 (light surfaces) to 400 (dark) for margin at `text-sm`.
 
@@ -162,7 +162,8 @@ Components consume `typographyResponsive`, not `typography` — same 13 keys (a 
 | # | Band | id | Surface |
 |---|---|---|---|
 | — | Header | — | white, sticky, `h-16` |
-| 1 | Hero (+ trust bar) | `hero` | canvas |
+| 1 | Hero | `hero` | canvas |
+| — | Trust bar | — | dark (`neutral-950`) |
 | 2 | Services | `services` | soft |
 | 3 | Work | `work` | canvas |
 | 4 | About | `about` | soft |
@@ -173,7 +174,7 @@ Components consume `typographyResponsive`, not `typography` — same 13 keys (a 
 | 9 | Contact | `contact` | canvas |
 | — | Footer | — | dark (`neutral-950`) |
 
-**Rule: never two consecutive bands with the same surface colour.** The strict canvas/soft alternation is the page's pacing, and the dark footer is its full stop. This is why the trust bar renders *inside* the hero band (set apart by its own outlined box) rather than as its own band — a second consecutive canvas band would break the rhythm.
+**Rule: never two consecutive bands with the same surface colour.** The strict canvas/soft alternation is the page's pacing, and the dark footer is its full stop. The trust bar is the one extra band: the client logos on `neutral-950`, between the white hero and the grey Services. It is not a `Section` and has no id or nav link, so it takes no part in the alternation — and because it is dark, it never puts two bands of one colour next to each other.
 
 ### The six layout tokens
 
@@ -186,7 +187,7 @@ Only the responsive collapses this spec names are tokenised, in the `layout` exp
 | Focus inline | `rounded-sm` | Default radius on `focus-ring-inline` so inline-link outlines aren't hard rectangles |
 | Inline | `rounded-md` | Browser-frame URL pill |
 | Control | `rounded-lg` | Buttons, browser frame, FAQ summary outline (`control-radius`) |
-| Card | `rounded-xl` | All cards, the trust-bar box |
+| Card | `rounded-xl` | All cards |
 | Frame | `rounded-2xl` | Terminal frame, about-photo frame |
 | Pill / avatar | `rounded-full` | Badges, avatars, dots, icon buttons |
 
@@ -230,7 +231,7 @@ On phones the social icons sit at the end of the availability line instead, beca
 
 The mockup column is `terminal-frame` — the site's second dark surface and the hero's brand artifact: a CLI transcript typed out character by character. It reuses the footer's surface family: `neutral-950` ground, `zinc-400` soft text, `white/10` hairline bar, borderless. Line tones: commands `white`, status/glyphs `emerald-400`. The three bar dots are monochrome `white/15`, not traffic-light colours — decoration must not compete with the page's single accent. The §Colour dark-surface rules apply verbatim: no `gray-500`-based token may appear inside it.
 
-The trust bar closes the hero band: a muted `body-sm` label, in sentence case like every other label on the page, above one outlined box (`client-logo-grid`) that holds the six client logos. `gray-200` lines cut the box into equal cells — one row from `lg:`, three columns from `sm:`, two on phones — so the box always runs from the content's left edge to its right one and every mark sits centred in its cell. Each cell (`client-logo-cell`) is one link, 72px tall. On hover the cell tints (`client-logo-cell-hover`) and its mark goes from grey to near-ink (`client-logo-hover`), the way the header links behave; on focus the outline is drawn inside the cell (`focus-ring-inset`), because the box clips whatever is outside one. There is no `hairline-top` above the label: the box's own outline sets the bar apart. From `xl:` the whole bar is inside the first screen of a 768px-tall window — the 72px cells and the 48px above the label are sized for that. **The column counts must divide the number of marks**, or the last row ends in empty grey cells. The three `client-logo*` heights (20/24/28px) were set by rendering every mark at a common height, measuring its wordmark ink, and scaling to a shared 70% cap — the step is stored per mark in `TRUST_BAR.marks`, not derived at render time. **Change one height and re-measure all three.**
+The trust bar follows the hero as a band of its own (`band-dark`) — the site's third dark surface, on the same `neutral-950` as the footer and the terminal. It holds a `body-sm` label in `zinc-400`, in sentence case like every other label on the page, and the six client logos in white. From `xl:` the label sits left of one row of logos; from `lg:` the logos are one row with the label above them; below that they wrap, three to a row from `sm:` and two on phones, centred in their columns. **The band has no margin of its own: the hero's bottom padding above it and Services' top padding below it are the same 96px (`band-padding`), so the white space over the band and the grey space under it always match.** Never give the band a margin, and never shorten one of those two paddings without the other. Inside the band the space above the first line and under the last logo also measure the same; below `xl:` that takes `pb-6`, because the last row of links is 44px tall and the logos in it are only 20–28px. Each logo is one link in a 44px-tall box: on hover it dims (`client-logo-hover`), on focus it gets the white ring (`focus-ring-dark`). The logo files are drawn in grey; `client-logo-on-dark` turns them white with a filter that keeps the white parts inside the Pepehousing icon dark — read its comment in `tokens.ts` before changing it, and check any new logo file that has more than one tone. From `xl:` the logos are inside the first screen of a 768px-tall window; between `lg:` and `xl:` they need about 820px. The three `client-logo*` heights (20/24/28px) were set by rendering every mark at a common height, measuring its wordmark ink, and scaling to a shared 70% cap — the step is stored per mark in `TRUST_BAR.marks`, not derived at render time. **Change one height and re-measure all three.**
 
 ### Buttons & links
 
@@ -287,7 +288,7 @@ Below `md:` the links live in a native `<dialog>` (no React open state) that cov
 
 ### Focus & skip
 
-The spec documents focus states because keyboard users need them: `focus-ring` (2px `neutral-900` outline, offset 2) on light surfaces, `focus-ring-dark` (white) on dark, `focus-ring-inline` (adds `rounded-sm`; a caller's own radius wins via `twMerge`) on inline links, `focus-ring-inset` (the outline drawn inside the element, at the card radius) on a link that fills a cell of a box that clips — the trust-bar cells. `skip-link` is the sr-only-until-focused jump to `#main`.
+The spec documents focus states because keyboard users need them: `focus-ring` (2px `neutral-900` outline, offset 2) on light surfaces, `focus-ring-dark` (white) on dark, `focus-ring-inline` (adds `rounded-sm`; a caller's own radius wins via `twMerge`) on inline links. `skip-link` is the sr-only-until-focused jump to `#main`.
 
 ## Motion
 
@@ -325,8 +326,7 @@ Hover feedback follows three hard rules:
 | `header-cta` | Header CTA while it is outlined — the secondary button's hover; once dark it uses the primary ladder |
 | `footer-link-hover` | Footer links, social icons (dark) |
 | `wordmark-hover` | Header wordmark — opacity, not colour: it is already ink-black, and a grey step would read as a weight change |
-| `client-logo-hover` | Trust-bar logos — a brightness filter, not a text colour, because the marks are image files: `gray-500` to near-ink, like `category-tab-hover` |
-| `client-logo-cell-hover` | Trust-bar cells that are links — the secondary button's tint. On the cell, not on the link inside it: the link carries the filter above, which would darken a background of its own too |
+| `client-logo-hover` | Trust-bar logos — opacity, the same step as `wordmark-hover`: the marks are image files that a filter has already turned white, so there is no colour left to step |
 
 Because hover took `neutral-800`, press moved one step further down the ladder: rest `900` → hover `800` → press `700`. The copy button's `icon-pop` is a state-change confirmation, not a hover — same feedback budget, different trigger.
 
@@ -339,7 +339,7 @@ The consolidated hard rules, each grounded in a measurement or WCAG criterion ab
 - Tappable targets are ≥ 44px (`button-icon-touch`, social links, trust-bar links); the 36px `button-icon-circular` is for non-tappable/compact contexts only.
 - Links inside body copy carry a permanent underline (WCAG 1.4.1).
 - Every focusable element gets a visible `focus-visible` outline from the `focus-ring` family; the page starts with `skip-link`.
-- `colorScheme` stays `light` — the two dark surfaces are content, not a theme.
+- `colorScheme` stays `light` — the three dark surfaces are content, not a theme.
 
 ## Do / Don't
 
@@ -353,7 +353,7 @@ The consolidated hard rules, each grounded in a measurement or WCAG criterion ab
 
 **Don't**
 
-- Don't add a third dark surface, or accent colour on any CTA.
+- Don't add a fourth dark surface, or accent colour on any CTA.
 - Don't use `font-extrabold`/`font-black` or `tracking-tighter` anywhere.
 - Don't exceed `rounded-2xl` or `shadow-md`.
 - Don't put two same-surface bands in a row.
@@ -366,11 +366,11 @@ Tailwind's default breakpoints, plus `xs` (352px), which only the header's CTA u
 
 | Range | What changes |
 |---|---|
-| < `md` | Header links move into the phone menu; hero stacks (content first, terminal below) with half the top padding, its two facts stack and its social icons sit at the end of the availability line; trust-bar box two cells wide, three from `sm:`; all grids 1-up; footer single column |
+| < `md` | Header links move into the phone menu; hero stacks (content first, terminal below) with half the top padding, its two facts stack and its social icons sit at the end of the availability line; trust-bar logos two to a row, three from `sm:`; all grids 1-up; footer single column |
 | ≥ `xs` | The header's CTA shows once the hero has passed; on narrower phones it stays in the menu only, because photo, wordmark, button and menu icon do not fit on one line |
 | ≥ `md` | Header links appear and the CTA is always there; `feature-grid-3` → 2-up, `feature-grid-2` → 2-up; Services rows put their two sides next to each other; experience cards put the logo beside the words; hero still stacked, but its social icons join the buttons and its two facts share a line; footer 2-col |
-| ≥ `lg` | Hero 7/5 split; trust-bar box one row of six cells; experience cards get their dates column; 3-up grids complete; resume link appears and the header links sit on the page's centre; footer 4-col |
-| ≥ `xl` | Services rows move the title beside the two sides (3/4/5 of 12 columns — any earlier and the titles take three lines); header links get more space; otherwise only the outer margin grows — content is capped at `max-w-7xl` |
+| ≥ `lg` | Hero 7/5 split; trust-bar logos in one row; experience cards get their dates column; 3-up grids complete; resume link appears and the header links sit on the page's centre; footer 4-col |
+| ≥ `xl` | Services rows move the title beside the two sides (3/4/5 of 12 columns — any earlier and the titles take three lines); the trust bar's label moves beside its logos; header links get more space; otherwise only the outer margin grows — content is capped at `max-w-7xl` |
 
 Display type never changes at call sites — the ladder lives inside `typographyResponsive`. Images are static imports; `ProjectCard` requires an explicit `sizes` (only the layout knows the slot); screenshots keep 16:9; avatars stay circles.
 
@@ -386,15 +386,15 @@ Display type never changes at call sites — the ladder lives inside `typography
 
 Purpose index for the keys outside the machine-checked maps. Class strings and their rationale comments live in `src/design/tokens.ts`.
 
-### `overrides` (87)
+### `overrides` (84)
 
 **Bands & shell** — `band-canvas` / `band-soft` / `band-dark` band surfaces · `band-padding` / `band-padding-compact` band rhythm · `container` the 1280px page column.
 
 **Text roles** — `text-ink` / `text-body` / `text-muted` / `text-on-dark` / `text-on-dark-soft` the colour roles as classes (so `Text` never hard-codes one) · `wordmark` / `wordmark-dark` header/footer brand marks · `caption-muted` 12px meta at the `gray-700` floor · `trust-wordmark` the trust bar's stand-in for a mark without a logo file · `hero-subhead` the 18px muted subhead · `card-meta` white-card meta (see §Colour) · `date-range` / `date-length` tenure dates and the length beside them · `contact-link` permanently underlined contact links.
 
-**Interaction deltas** — `button-primary-hover` / `button-primary-press` / `button-secondary-hover` / `button-disabled` button states · `link-hover` / `category-tab-hover` / `footer-link-hover` / `wordmark-hover` / `client-logo-hover` link states · `client-logo-cell-hover` the trust-bar cell's tint · `control-radius` the control radius as a standalone key (FAQ summary outline).
+**Interaction deltas** — `button-primary-hover` / `button-primary-press` / `button-secondary-hover` / `button-disabled` button states · `link-hover` / `category-tab-hover` / `footer-link-hover` / `wordmark-hover` / `client-logo-hover` link states · `control-radius` the control radius as a standalone key (FAQ summary outline).
 
-**Focus & touch** — `focus-ring` / `focus-ring-dark` / `focus-ring-inline` / `focus-ring-inset` visible focus · `skip-link` skip to content · `button-icon-touch` the 44px tappable icon button.
+**Focus & touch** — `focus-ring` / `focus-ring-dark` / `focus-ring-inline` visible focus · `skip-link` skip to content · `button-icon-touch` the 44px tappable icon button.
 
 **Hairlines & chrome** — `hairline-top` / `hairline-bottom` light dividers · `browser-frame` / `browser-frame-bar` / `browser-frame-dot` / `browser-frame-url` project-card chrome · `photo-frame` rounded-2xl clip for the about photo.
 
@@ -402,7 +402,7 @@ Purpose index for the keys outside the machine-checked maps. Class strings and t
 
 **Footer & availability** — `footer-divider` / `footer-heading` / `footer-link` footer internals · `availability-pill-dark` the footer pill · `availability-dot` / `availability-dot-muted` status dots.
 
-**Avatars & logos** — `avatar-tone-orange` / `-pink` / `-violet` / `-emerald` measured initial-chip fills · `tech-logo` / `tech-logo-wide` / `tech-logo-narrow` / `tech-logo-slot` the stack-logo calibration set · `client-logo` / `client-logo-sm` / `client-logo-lg` the trust-bar calibration set · `client-logo-grid` / `client-logo-cell` the outlined box they sit in and its cells · `company-logo` experience wordmark box.
+**Avatars & logos** — `avatar-tone-orange` / `-pink` / `-violet` / `-emerald` measured initial-chip fills · `tech-logo` / `tech-logo-wide` / `tech-logo-narrow` / `tech-logo-slot` the stack-logo calibration set · `client-logo` / `client-logo-sm` / `client-logo-lg` the trust-bar calibration set · `client-logo-on-dark` the filter that turns the grey logo files white on the band · `company-logo` experience wordmark box.
 
 **Experience cards** — `career-track` / `career-fill` a role's place in the whole career, to scale.
 

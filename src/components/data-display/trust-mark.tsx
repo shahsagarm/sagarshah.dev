@@ -11,10 +11,9 @@ const SIZE = {
   lg: tokens.overrides["client-logo-lg"],
 } as const satisfies Record<TrustMarkSize, string>;
 
-// How a mark sits in its cell, with a link around it or not. px-4 keeps a wide
-// logo off the cell's lines on the narrowest phones: preflight already caps an
-// img at its container's width, and object-contain scales the mark to fit.
-const FILL = "flex size-full items-center justify-center px-4";
+// How a mark sits in the band, with a link around it or not. h-11 makes every
+// link a 44px touch target; the marks themselves are only 20 to 28px tall.
+const BOX = "inline-flex h-11 items-center";
 
 type TrustMarkItemProps = {
   mark: TrustMark;
@@ -28,37 +27,33 @@ export function TrustMarkItem({ mark }: TrustMarkItemProps) {
       src={mark.logo}
       alt={mark.name}
       sizes="160px"
-      className={SIZE[mark.size ?? "md"]}
+      className={cn(
+        SIZE[mark.size ?? "md"],
+        tokens.overrides["client-logo-on-dark"],
+      )}
     />
   ) : (
     <span className={tokens.overrides["trust-wordmark"]}>{mark.name}</span>
   );
 
   return (
-    <li
-      className={cn(
-        tokens.overrides["client-logo-cell"],
-        // Only a cell that is a link reacts to the pointer.
-        mark.href && tokens.overrides["client-logo-cell-hover"],
-      )}
-    >
+    <li>
       {mark.href ? (
-        // The link fills its cell, so the target is the whole 72px box and not
-        // only a mark drawn at 20-28px. Link supplies target and rel itself.
-        // The ring is the inset one: the box clips anything outside a cell.
+        // Link supplies target and rel itself. Its own focus ring is ink, which
+        // would not show on the black band, so the white one replaces it.
         <Link
           href={mark.href}
           variant="unstyled"
           className={cn(
-            FILL,
+            BOX,
             tokens.overrides["client-logo-hover"],
-            tokens.overrides["focus-ring-inset"],
+            tokens.overrides["focus-ring-dark"],
           )}
         >
           {body}
         </Link>
       ) : (
-        <span className={FILL}>{body}</span>
+        <span className={BOX}>{body}</span>
       )}
     </li>
   );

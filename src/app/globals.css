@@ -266,8 +266,9 @@ body:has(dialog[open]) {
    view-timeline-inset 50% 50% collapses the detection window to the
    viewport's vertical midline, so a timeline is in range exactly while its
    band straddles the middle of the screen. Bands stack flush, so at most one
-   link is ever lit — and none is while hero, stack, faq or contact hold the
-   midline: those sections have no nav link, and all-grey there is correct.
+   link is ever lit — and none is while hero, the client logo band, stack, faq
+   or contact hold the midline: those have no nav link, and all-grey there is
+   correct.
 
    timeline-scope sits on body because the sections live in <main> and the
    labels in <header> — including inside the mobile dialog, which paints in

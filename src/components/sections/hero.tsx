@@ -13,7 +13,6 @@ import { Section } from "@/components/primitives/section";
 import { SocialList } from "@/components/primitives/social-list";
 import { TerminalFrame } from "@/components/primitives/terminal-frame";
 import { Text } from "@/components/primitives/text";
-import { TrustBar } from "@/components/sections/trust-bar";
 import { HERO } from "@/content/hero";
 import { SITE } from "@/content/site";
 import * as tokens from "@/design/tokens";
@@ -176,8 +175,6 @@ export function Hero() {
           </div>
         </div>
       </Container>
-
-      <TrustBar />
     </Section>
   );
 }
