@@ -63,3 +63,25 @@ export function formatRange(
   const duration = formatDuration(monthsBetween(startISO, endISO, now));
   return `${formatMonth(startISO)} – ${end} · ${duration}`;
 }
+
+// Where a role sits in a span that starts at spanStartISO and runs to `now`:
+// the months before it, the months it lasted, the months since. The three add
+// up to the whole span, so they can be the three parts of one line drawn to
+// scale.
+export function placeInSpan(
+  spanStartISO: IsoMonth,
+  startISO: IsoMonth,
+  endISO: IsoMonthOrPresent,
+  now: Date,
+): {
+  readonly before: number;
+  readonly during: number;
+  readonly after: number;
+} {
+  // monthsBetween counts both end months, so up to startISO it is one too
+  // many: that last month belongs to the role itself.
+  const before = monthsBetween(spanStartISO, startISO, now) - 1;
+  const during = monthsBetween(startISO, endISO, now);
+  const after = monthsBetween(spanStartISO, "present", now) - before - during;
+  return { before, during, after };
+}

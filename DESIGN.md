@@ -97,7 +97,7 @@ Every colour is a stock Tailwind v4 palette entry, used via `bg-`, `text-`, or `
 - **Action ladder** — `neutral-900` rest, `neutral-800` hover, `neutral-700` press. Press sits one step past hover because a press state that matches hover is invisible while the pointer is on the button.
 - **Ink / body / muted** — `neutral-900` headlines, `gray-700` running text, `gray-500` secondary text (usage rules below).
 - **Surfaces** — `white` canvas, `gray-50` soft bands, `neutral-100` grey cards, `neutral-950` the two dark surfaces, `neutral-900` elevated-on-dark (the footer availability pill).
-- **Hairlines** — `gray-200` borders on light surfaces; `gray-300` for the secondary button's hover border, the browser-frame dots, the header's section line and the Services connector and filler lines; `gray-400`, dashed, for the Services sheets (decoration only — 2.49:1 on `gray-50`); `white/10` for dividers on dark surfaces (a solid grey line on near-black reads as a gap between panels, not a divider).
+- **Hairlines** — `gray-200` borders on light surfaces; `gray-300` for the secondary button's hover border, the browser-frame dots, the header's section line, the Services connector and filler lines and the career line in the experience cards; `gray-400`, dashed, for the Services sheets (decoration only — 2.49:1 on `gray-50`); `white/10` for dividers on dark surfaces (a solid grey line on near-black reads as a gap between panels, not a divider).
 - **Accent** — `emerald-500` on light (availability dot, in the hero and on the header photo), `emerald-400` on dark (terminal status/glyphs). Nothing else is allowed to carry accent colour; the action layer stays monochrome.
 - **Avatar tones** — `orange-400`, `pink-500`, `violet-600`, `emerald-400` initial-chip fills, the only place pastels appear.
 
@@ -257,6 +257,14 @@ Each service is one row: its title and one line, what the client hands over, and
 
 Every example is real — the resume, MokoBoko, the owner's own contact card — so a white card keeps meaning "artifact" here too. The wireframe and the finished card share one layout; change them together.
 
+### Experience cards
+
+One outlined card per role, newest first, in a `max-w-4xl` column. A card has three parts: the company logo, the role with **one line** about it, and the dates. The logo is the only place the company is named, so the name is its alt text. The long version of each role is not on the page: it is in the resume and in `/llms.txt`.
+
+Above the dates sits the career line. `career-track` is the whole career, from the first role's first month to today; `career-fill` is this role, drawn to scale. All cards share that scale, so the ink parts step from right to left down the list. It is the header's `nav-track` / `nav-fill` pair, used for time. The three parts of the line get their widths from month counts set inline, because those counts change every month. **The line is only a picture** (`aria-hidden`): under it `date-range` gives the dates in words and `date-length` the length.
+
+Three columns from `lg:`; between `md:` and `lg:` the line and its dates sit under the words; on phones everything stacks. The band ends with one sentence that links to the resume, underlined like every link inside a sentence.
+
 ### Browser frame
 
 Project screenshots sit inside `browser-frame` — fake, `aria-hidden` browser chrome: `rounded-lg` `gray-200` border, `h-9` `gray-50` bar with three `gray-300` dots, and a mono URL pill (`browser-frame-url`, `gray-700` per the 12px floor). The frame is the "this is a real shipped product" signal; screenshots stay 16:9.
@@ -267,7 +275,7 @@ Project screenshots sit inside `browser-frame` — fake, `aria-hidden` browser c
 - `avatar-circle` — `size-9` circle: photo, or initials over one of the four measured `avatar-tone-*` fills.
 - `tech-logo*` — three height tiers (24/32/40px against the fixed 40px `tech-logo-slot`) assigned by aspect ratio, because a single height makes wide marks read ~85% larger than tall ones (apparent size ≈ √(width × height)). The tiers were measured together — **change one and re-measure all four.**
 - `company-logo` — experience wordmarks in a fixed 128×40 `object-contain object-left` box, so a 4.4:1 wordmark doesn't render at twice the width of its neighbours.
-- `date-range` — `tabular-nums` so the three right-aligned experience date columns align digit-for-digit; `gray-700` because a tenure is information, not fine print.
+- `date-range` — the dates under each experience card's line: `tabular-nums` so the three line up digit-for-digit; `gray-700` because a tenure is information, not fine print. `date-length` lifts the length beside them to ink and semibold.
 
 ### Footer family
 
@@ -360,8 +368,8 @@ Tailwind's default breakpoints, plus `xs` (352px), which only the header's CTA u
 |---|---|
 | < `md` | Header links move into the phone menu; hero stacks (content first, terminal below) with half the top padding, its two facts stack and its social icons sit at the end of the availability line; trust-bar box two cells wide, three from `sm:`; all grids 1-up; footer single column |
 | ≥ `xs` | The header's CTA shows once the hero has passed; on narrower phones it stays in the menu only, because photo, wordmark, button and menu icon do not fit on one line |
-| ≥ `md` | Header links appear and the CTA is always there; `feature-grid-3` → 2-up, `feature-grid-2` → 2-up; Services rows put their two sides next to each other; hero still stacked, but its social icons join the buttons and its two facts share a line; footer 2-col |
-| ≥ `lg` | Hero 7/5 split; trust-bar box one row of six cells; 3-up grids complete; resume link appears and the header links sit on the page's centre; footer 4-col |
+| ≥ `md` | Header links appear and the CTA is always there; `feature-grid-3` → 2-up, `feature-grid-2` → 2-up; Services rows put their two sides next to each other; experience cards put the logo beside the words; hero still stacked, but its social icons join the buttons and its two facts share a line; footer 2-col |
+| ≥ `lg` | Hero 7/5 split; trust-bar box one row of six cells; experience cards get their dates column; 3-up grids complete; resume link appears and the header links sit on the page's centre; footer 4-col |
 | ≥ `xl` | Services rows move the title beside the two sides (3/4/5 of 12 columns — any earlier and the titles take three lines); header links get more space; otherwise only the outer margin grows — content is capped at `max-w-7xl` |
 
 Display type never changes at call sites — the ladder lives inside `typographyResponsive`. Images are static imports; `ProjectCard` requires an explicit `sizes` (only the layout knows the slot); screenshots keep 16:9; avatars stay circles.
@@ -378,11 +386,11 @@ Display type never changes at call sites — the ladder lives inside `typography
 
 Purpose index for the keys outside the machine-checked maps. Class strings and their rationale comments live in `src/design/tokens.ts`.
 
-### `overrides` (84)
+### `overrides` (87)
 
 **Bands & shell** — `band-canvas` / `band-soft` / `band-dark` band surfaces · `band-padding` / `band-padding-compact` band rhythm · `container` the 1280px page column.
 
-**Text roles** — `text-ink` / `text-body` / `text-muted` / `text-on-dark` / `text-on-dark-soft` the colour roles as classes (so `Text` never hard-codes one) · `wordmark` / `wordmark-dark` header/footer brand marks · `caption-muted` 12px meta at the `gray-700` floor · `trust-wordmark` the trust bar's stand-in for a mark without a logo file · `hero-subhead` the 18px muted subhead · `card-meta` white-card meta (see §Colour) · `date-range` tabular-nums tenure columns · `contact-link` permanently underlined contact links.
+**Text roles** — `text-ink` / `text-body` / `text-muted` / `text-on-dark` / `text-on-dark-soft` the colour roles as classes (so `Text` never hard-codes one) · `wordmark` / `wordmark-dark` header/footer brand marks · `caption-muted` 12px meta at the `gray-700` floor · `trust-wordmark` the trust bar's stand-in for a mark without a logo file · `hero-subhead` the 18px muted subhead · `card-meta` white-card meta (see §Colour) · `date-range` / `date-length` tenure dates and the length beside them · `contact-link` permanently underlined contact links.
 
 **Interaction deltas** — `button-primary-hover` / `button-primary-press` / `button-secondary-hover` / `button-disabled` button states · `link-hover` / `category-tab-hover` / `footer-link-hover` / `wordmark-hover` / `client-logo-hover` link states · `client-logo-cell-hover` the trust-bar cell's tint · `control-radius` the control radius as a standalone key (FAQ summary outline).
 
@@ -395,6 +403,8 @@ Purpose index for the keys outside the machine-checked maps. Class strings and t
 **Footer & availability** — `footer-divider` / `footer-heading` / `footer-link` footer internals · `availability-pill-dark` the footer pill · `availability-dot` / `availability-dot-muted` status dots.
 
 **Avatars & logos** — `avatar-tone-orange` / `-pink` / `-violet` / `-emerald` measured initial-chip fills · `tech-logo` / `tech-logo-wide` / `tech-logo-narrow` / `tech-logo-slot` the stack-logo calibration set · `client-logo` / `client-logo-sm` / `client-logo-lg` the trust-bar calibration set · `client-logo-grid` / `client-logo-cell` the outlined box they sit in and its cells · `company-logo` experience wordmark box.
+
+**Experience cards** — `career-track` / `career-fill` a role's place in the whole career, to scale.
 
 **Services rows** — `rough-sheet` / `rough-divider` the dashed handed-over side · `wireframe-line` / `wireframe-box` / `wireframe-photo` the parts drawn on it · `connector` the line between the two sides · `source-mark` words an answer was built from · `chat-bubble` the question.
 

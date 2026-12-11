@@ -5,6 +5,7 @@ import {
   formatMonth,
   formatRange,
   monthsBetween,
+  placeInSpan,
 } from "../src/lib/duration.ts";
 
 const now = new Date();
@@ -47,6 +48,31 @@ assert.equal(
   "Jul 2017 – Oct 2021 · 4 yrs 4 mos",
 );
 assert.match(formatRange("2021-11", "present", now), /^Nov 2021 – Present · /);
+
+// Each role's place on the career line the Experience cards draw: the months
+// before it, the months it lasted, the months since. A fixed day, so the
+// numbers are counted by hand: Dec 2015 to Dec 2026 is 133 months.
+const dec2026 = new Date(Date.UTC(2026, 11, 11));
+// Starts with the career, so nothing comes before it; everything after it
+// runs to today, not to its own last month.
+assert.deepEqual(placeInSpan("2015-12", "2015-12", "2017-05", dec2026), {
+  before: 0,
+  during: 18,
+  after: 115,
+});
+// Dec 2015 to Jun 2017 is 19 months. One more would count Jul 2017, its own
+// first month, twice.
+assert.deepEqual(placeInSpan("2015-12", "2017-07", "2021-10", dec2026), {
+  before: 19,
+  during: 52,
+  after: 62,
+});
+// Still running: it ends today, and nothing comes after it.
+assert.deepEqual(placeInSpan("2015-12", "2021-11", "present", dec2026), {
+  before: 71,
+  during: 62,
+  after: 0,
+});
 
 console.log(`check-duration: OK (career = ${formatDuration(careerMonths)})`);
 console.log(`  freelance  ${formatRange("2021-11", "present", now)}`);

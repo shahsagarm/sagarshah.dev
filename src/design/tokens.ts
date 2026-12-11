@@ -220,6 +220,17 @@ export const overrides = {
   // tabular-nums gives every digit the same width, so the three date columns
   // line up. gray-700 because tenure is real information, not fine print.
   "date-range": "text-sm font-normal leading-normal tabular-nums text-gray-700",
+  // The length at the end of that line of dates. Ink and semibold, because it
+  // is the one figure the career line above it draws.
+  "date-length": "font-semibold text-neutral-900",
+  // A role's place in the whole career, to scale: the grey line is the career,
+  // the ink part is this role. The same pair as the header's nav-track and
+  // nav-fill. Measured on the white card: gray-300 is 1.47:1, so the grey is
+  // decoration and only has to be there; neutral-900 is 17.93:1, and 12.18:1
+  // against the grey. Never the only place a date is given: the dates and the
+  // length are written out right under the line.
+  "career-track": "rounded-full bg-gray-300",
+  "career-fill": "rounded-full bg-neutral-900",
   // Underlined on purpose: a link told apart from body text by colour alone
   // fails WCAG 1.4.1 — some people cannot see the colour difference.
   "contact-link":

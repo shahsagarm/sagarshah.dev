@@ -288,12 +288,23 @@ export interface Role {
   readonly logo: StaticImageData;
   readonly startISO: IsoMonth;
   readonly endISO: IsoMonthOrPresent;
+  // The one line the page shows.
+  readonly summary: string;
+  // The long version. Not on the page: /llms.txt lists these, and the resume
+  // says the same.
   readonly bullets: readonly string[];
 }
 
 export interface ExperienceContent {
   readonly header: BandHeaderContent;
   readonly roles: readonly Role[];
+  // The sentence under the list, in three parts: the words before the link,
+  // the link to the resume, the words after it.
+  readonly resumeLine: {
+    readonly before: string;
+    readonly link: LinkItem;
+    readonly after: string;
+  };
 }
 
 export interface Testimonial {
