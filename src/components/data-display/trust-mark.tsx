@@ -11,6 +11,11 @@ const SIZE = {
   lg: tokens.overrides["client-logo-lg"],
 } as const satisfies Record<TrustMarkSize, string>;
 
+// How a mark sits in its cell, with a link around it or not. px-4 keeps a wide
+// logo off the cell's lines on the narrowest phones: preflight already caps an
+// img at its container's width, and object-contain scales the mark to fit.
+const FILL = "flex size-full items-center justify-center px-4";
+
 type TrustMarkItemProps = {
   mark: TrustMark;
 };
@@ -30,22 +35,30 @@ export function TrustMarkItem({ mark }: TrustMarkItemProps) {
   );
 
   return (
-    <li className={tokens.overrides["client-logo-slot"]}>
+    <li
+      className={cn(
+        tokens.overrides["client-logo-cell"],
+        // Only a cell that is a link reacts to the pointer.
+        mark.href && tokens.overrides["client-logo-cell-hover"],
+      )}
+    >
       {mark.href ? (
-        // h-11 on the link, not the logo: a 44px touch target around a mark
-        // drawn at 20-28px. Link supplies target, rel and focus ring itself.
+        // The link fills its cell, so the target is the whole 72px box and not
+        // only a mark drawn at 20-28px. Link supplies target and rel itself.
+        // The ring is the inset one: the box clips anything outside a cell.
         <Link
           href={mark.href}
           variant="unstyled"
           className={cn(
-            "inline-flex h-11 items-center",
+            FILL,
             tokens.overrides["client-logo-hover"],
+            tokens.overrides["focus-ring-inset"],
           )}
         >
           {body}
         </Link>
       ) : (
-        body
+        <span className={FILL}>{body}</span>
       )}
     </li>
   );

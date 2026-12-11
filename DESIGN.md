@@ -173,7 +173,7 @@ Components consume `typographyResponsive`, not `typography` — same 13 keys (a 
 | 9 | Contact | `contact` | canvas |
 | — | Footer | — | dark (`neutral-950`) |
 
-**Rule: never two consecutive bands with the same surface colour.** The strict canvas/soft alternation is the page's pacing, and the dark footer is its full stop. This is why the trust bar renders *inside* the hero band (separated by a `hairline-top`) rather than as its own band — a second consecutive canvas band would break the rhythm.
+**Rule: never two consecutive bands with the same surface colour.** The strict canvas/soft alternation is the page's pacing, and the dark footer is its full stop. This is why the trust bar renders *inside* the hero band (set apart by its own outlined box) rather than as its own band — a second consecutive canvas band would break the rhythm.
 
 ### The six layout tokens
 
@@ -186,7 +186,7 @@ Only the responsive collapses this spec names are tokenised, in the `layout` exp
 | Focus inline | `rounded-sm` | Default radius on `focus-ring-inline` so inline-link outlines aren't hard rectangles |
 | Inline | `rounded-md` | Browser-frame URL pill |
 | Control | `rounded-lg` | Buttons, browser frame, FAQ summary outline (`control-radius`) |
-| Card | `rounded-xl` | All cards |
+| Card | `rounded-xl` | All cards, the trust-bar box |
 | Frame | `rounded-2xl` | Terminal frame, about-photo frame |
 | Pill / avatar | `rounded-full` | Badges, avatars, dots, icon buttons |
 
@@ -230,7 +230,7 @@ On phones the social icons sit at the end of the availability line instead, beca
 
 The mockup column is `terminal-frame` — the site's second dark surface and the hero's brand artifact: a CLI transcript typed out character by character. It reuses the footer's surface family: `neutral-950` ground, `zinc-400` soft text, `white/10` hairline bar, borderless. Line tones: commands `white`, status/glyphs `emerald-400`. The three bar dots are monochrome `white/15`, not traffic-light colours — decoration must not compete with the page's single accent. The §Colour dark-surface rules apply verbatim: no `gray-500`-based token may appear inside it.
 
-The trust bar closes the hero band under a `hairline-top` that ends where the content ends — it sits on an inner box, because on the container it would run on through the side padding. A muted `body-sm` label, in sentence case like every other label on the page, sits beside the six client logos from `xl:` and above them below that. From `lg:` the logos are one row across the full width, so the last one ends on the terminal's right edge; below `lg:` they are an even grid, three columns from `sm:` and two on phones. `client-logo-hover` takes a mark from grey to near-ink, the way the header links behave. From `xl:` the whole bar is inside the first screen of a 768px-tall window. The three `client-logo*` heights (20/24/28px) were set by rendering every mark at a common height, measuring its wordmark ink, and scaling to a shared 70% cap — the step is stored per mark in `TRUST_BAR.marks`, not derived at render time. **Change one height and re-measure all three.**
+The trust bar closes the hero band: a muted `body-sm` label, in sentence case like every other label on the page, above one outlined box (`client-logo-grid`) that holds the six client logos. `gray-200` lines cut the box into equal cells — one row from `lg:`, three columns from `sm:`, two on phones — so the box always runs from the content's left edge to its right one and every mark sits centred in its cell. Each cell (`client-logo-cell`) is one link, 72px tall. On hover the cell tints (`client-logo-cell-hover`) and its mark goes from grey to near-ink (`client-logo-hover`), the way the header links behave; on focus the outline is drawn inside the cell (`focus-ring-inset`), because the box clips whatever is outside one. There is no `hairline-top` above the label: the box's own outline sets the bar apart. From `xl:` the whole bar is inside the first screen of a 768px-tall window — the 72px cells and the 48px above the label are sized for that. **The column counts must divide the number of marks**, or the last row ends in empty grey cells. The three `client-logo*` heights (20/24/28px) were set by rendering every mark at a common height, measuring its wordmark ink, and scaling to a shared 70% cap — the step is stored per mark in `TRUST_BAR.marks`, not derived at render time. **Change one height and re-measure all three.**
 
 ### Buttons & links
 
@@ -279,7 +279,7 @@ Below `md:` the links live in a native `<dialog>` (no React open state) that cov
 
 ### Focus & skip
 
-The spec documents focus states because keyboard users need them: `focus-ring` (2px `neutral-900` outline, offset 2) on light surfaces, `focus-ring-dark` (white) on dark, `focus-ring-inline` (adds `rounded-sm`; a caller's own radius wins via `twMerge`) on inline links. `skip-link` is the sr-only-until-focused jump to `#main`.
+The spec documents focus states because keyboard users need them: `focus-ring` (2px `neutral-900` outline, offset 2) on light surfaces, `focus-ring-dark` (white) on dark, `focus-ring-inline` (adds `rounded-sm`; a caller's own radius wins via `twMerge`) on inline links, `focus-ring-inset` (the outline drawn inside the element, at the card radius) on a link that fills a cell of a box that clips — the trust-bar cells. `skip-link` is the sr-only-until-focused jump to `#main`.
 
 ## Motion
 
@@ -318,6 +318,7 @@ Hover feedback follows three hard rules:
 | `footer-link-hover` | Footer links, social icons (dark) |
 | `wordmark-hover` | Header wordmark — opacity, not colour: it is already ink-black, and a grey step would read as a weight change |
 | `client-logo-hover` | Trust-bar logos — a brightness filter, not a text colour, because the marks are image files: `gray-500` to near-ink, like `category-tab-hover` |
+| `client-logo-cell-hover` | Trust-bar cells that are links — the secondary button's tint. On the cell, not on the link inside it: the link carries the filter above, which would darken a background of its own too |
 
 Because hover took `neutral-800`, press moved one step further down the ladder: rest `900` → hover `800` → press `700`. The copy button's `icon-pop` is a state-change confirmation, not a hover — same feedback budget, different trigger.
 
@@ -357,11 +358,11 @@ Tailwind's default breakpoints, plus `xs` (352px), which only the header's CTA u
 
 | Range | What changes |
 |---|---|
-| < `md` | Header links move into the phone menu; hero stacks (content first, terminal below) with half the top padding, its two facts stack and its social icons sit at the end of the availability line; trust-bar logos 2-up, 3-up from `sm:`; all grids 1-up; footer single column |
+| < `md` | Header links move into the phone menu; hero stacks (content first, terminal below) with half the top padding, its two facts stack and its social icons sit at the end of the availability line; trust-bar box two cells wide, three from `sm:`; all grids 1-up; footer single column |
 | ≥ `xs` | The header's CTA shows once the hero has passed; on narrower phones it stays in the menu only, because photo, wordmark, button and menu icon do not fit on one line |
 | ≥ `md` | Header links appear and the CTA is always there; `feature-grid-3` → 2-up, `feature-grid-2` → 2-up; Services rows put their two sides next to each other; hero still stacked, but its social icons join the buttons and its two facts share a line; footer 2-col |
-| ≥ `lg` | Hero 7/5 split; trust-bar logos in one row across the full width; 3-up grids complete; resume link appears and the header links sit on the page's centre; footer 4-col |
-| ≥ `xl` | Services rows move the title beside the two sides (3/4/5 of 12 columns — any earlier and the titles take three lines); the trust-bar label moves beside the logos; header links get more space; otherwise only the outer margin grows — content is capped at `max-w-7xl` |
+| ≥ `lg` | Hero 7/5 split; trust-bar box one row of six cells; 3-up grids complete; resume link appears and the header links sit on the page's centre; footer 4-col |
+| ≥ `xl` | Services rows move the title beside the two sides (3/4/5 of 12 columns — any earlier and the titles take three lines); header links get more space; otherwise only the outer margin grows — content is capped at `max-w-7xl` |
 
 Display type never changes at call sites — the ladder lives inside `typographyResponsive`. Images are static imports; `ProjectCard` requires an explicit `sizes` (only the layout knows the slot); screenshots keep 16:9; avatars stay circles.
 
@@ -377,15 +378,15 @@ Display type never changes at call sites — the ladder lives inside `typography
 
 Purpose index for the keys outside the machine-checked maps. Class strings and their rationale comments live in `src/design/tokens.ts`.
 
-### `overrides` (81)
+### `overrides` (84)
 
 **Bands & shell** — `band-canvas` / `band-soft` / `band-dark` band surfaces · `band-padding` / `band-padding-compact` band rhythm · `container` the 1280px page column.
 
 **Text roles** — `text-ink` / `text-body` / `text-muted` / `text-on-dark` / `text-on-dark-soft` the colour roles as classes (so `Text` never hard-codes one) · `wordmark` / `wordmark-dark` header/footer brand marks · `caption-muted` 12px meta at the `gray-700` floor · `trust-wordmark` the trust bar's stand-in for a mark without a logo file · `hero-subhead` the 18px muted subhead · `card-meta` white-card meta (see §Colour) · `date-range` tabular-nums tenure columns · `contact-link` permanently underlined contact links.
 
-**Interaction deltas** — `button-primary-hover` / `button-primary-press` / `button-secondary-hover` / `button-disabled` button states · `link-hover` / `category-tab-hover` / `footer-link-hover` / `wordmark-hover` / `client-logo-hover` link states · `control-radius` the control radius as a standalone key (FAQ summary outline).
+**Interaction deltas** — `button-primary-hover` / `button-primary-press` / `button-secondary-hover` / `button-disabled` button states · `link-hover` / `category-tab-hover` / `footer-link-hover` / `wordmark-hover` / `client-logo-hover` link states · `client-logo-cell-hover` the trust-bar cell's tint · `control-radius` the control radius as a standalone key (FAQ summary outline).
 
-**Focus & touch** — `focus-ring` / `focus-ring-dark` / `focus-ring-inline` visible focus · `skip-link` skip to content · `button-icon-touch` the 44px tappable icon button.
+**Focus & touch** — `focus-ring` / `focus-ring-dark` / `focus-ring-inline` / `focus-ring-inset` visible focus · `skip-link` skip to content · `button-icon-touch` the 44px tappable icon button.
 
 **Hairlines & chrome** — `hairline-top` / `hairline-bottom` light dividers · `browser-frame` / `browser-frame-bar` / `browser-frame-dot` / `browser-frame-url` project-card chrome · `photo-frame` rounded-2xl clip for the about photo.
 
@@ -393,7 +394,7 @@ Purpose index for the keys outside the machine-checked maps. Class strings and t
 
 **Footer & availability** — `footer-divider` / `footer-heading` / `footer-link` footer internals · `availability-pill-dark` the footer pill · `availability-dot` / `availability-dot-muted` status dots.
 
-**Avatars & logos** — `avatar-tone-orange` / `-pink` / `-violet` / `-emerald` measured initial-chip fills · `tech-logo` / `tech-logo-wide` / `tech-logo-narrow` / `tech-logo-slot` the stack-logo calibration set · `client-logo` / `client-logo-sm` / `client-logo-lg` / `client-logo-slot` the trust-bar calibration set · `company-logo` experience wordmark box.
+**Avatars & logos** — `avatar-tone-orange` / `-pink` / `-violet` / `-emerald` measured initial-chip fills · `tech-logo` / `tech-logo-wide` / `tech-logo-narrow` / `tech-logo-slot` the stack-logo calibration set · `client-logo` / `client-logo-sm` / `client-logo-lg` the trust-bar calibration set · `client-logo-grid` / `client-logo-cell` the outlined box they sit in and its cells · `company-logo` experience wordmark box.
 
 **Services rows** — `rough-sheet` / `rough-divider` the dashed handed-over side · `wireframe-line` / `wireframe-box` / `wireframe-photo` the parts drawn on it · `connector` the line between the two sides · `source-mark` words an answer was built from · `chat-bubble` the question.
 

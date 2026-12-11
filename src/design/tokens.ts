@@ -114,6 +114,12 @@ export const overrides = {
   // hard rectangle. A caller can pass its own radius; twMerge keeps the last.
   "focus-ring-inline":
     "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900",
+  // For a link that fills a cell of a box that clips its content. An outline
+  // outside the link would be cut off there, so this one is drawn inside it.
+  // The radius is the box's own: with a smaller one the outline would lose its
+  // corner in each of the box's four corner cells.
+  "focus-ring-inset":
+    "rounded-xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-neutral-900",
   // The control radius as its own key, because section files are banned from
   // writing rounded classes directly.
   "control-radius": "rounded-lg",
@@ -192,7 +198,17 @@ export const overrides = {
   "client-logo": "h-6 w-auto object-contain",
   "client-logo-sm": "h-5 w-auto object-contain",
   "client-logo-lg": "h-7 w-auto object-contain",
-  "client-logo-slot": "flex h-8 items-center",
+  // One outlined box cut into cells. The lines between the cells are this grey
+  // showing through the grid's 1px gaps, so the cells need no borders of their
+  // own. The clip keeps the square cells inside the rounded corners.
+  "client-logo-grid":
+    "overflow-hidden rounded-xl border border-gray-200 bg-gray-200",
+  // 72px, not more: with it the whole box is inside the first screen of a
+  // 768px-tall window, and three rows of it still fit a phone screen.
+  "client-logo-cell": "h-18 bg-white",
+  // On the cell and not on the link inside it: the link carries the filter
+  // below, and a filter would darken a background of its own as well.
+  "client-logo-cell-hover": "transition-colors hover:bg-gray-50",
   // Grey at rest, near-ink on hover, like category-tab-hover. A filter and not
   // a text colour, because the marks are image files. 25% takes the gray-500
   // they are drawn in to about neutral-900.
