@@ -13,7 +13,7 @@ export const CTA = {
     href: "mailto:reachsagarshah@gmail.com",
   },
   secondary: {
-    label: "Download CV",
+    label: "Download resume",
     href: "/files/sagar-shah-full-stack-ai-engineer.pdf",
   },
   contactsLead: "You'll also find me here.",

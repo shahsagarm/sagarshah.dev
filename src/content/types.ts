@@ -108,7 +108,7 @@ export interface SiteContent {
   readonly emailHref: `mailto:${string}`;
   readonly phoneLabel: string;
   readonly phoneHref: `tel:${string}`;
-  readonly cv: LinkItem;
+  readonly resume: LinkItem;
   readonly availability: Availability;
   readonly social: readonly SocialLink[];
   readonly repoUrl: `https://${string}`;
@@ -123,7 +123,7 @@ export interface NavContent {
   readonly wordmark: LinkItem;
   readonly landmarkLabel: string;
   readonly links: readonly LinkItem[];
-  readonly cv: LinkItem;
+  readonly resume: LinkItem;
   readonly cta: LinkItem;
   readonly menuOpenLabel: string;
   readonly menuCloseLabel: string;

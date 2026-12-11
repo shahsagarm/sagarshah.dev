@@ -48,8 +48,8 @@ export const SITE = {
   // Written by hand, not derived from phoneLabel — a string replace only swaps
   // the first match and once left a space in the number.
   phoneHref: "tel:+918980500565",
-  cv: {
-    label: "Download CV",
+  resume: {
+    label: "Download resume",
     href: "/files/sagar-shah-full-stack-ai-engineer.pdf",
   },
   // One record read by both hero and footer, so they can never disagree. If

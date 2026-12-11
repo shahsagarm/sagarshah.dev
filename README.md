@@ -83,7 +83,7 @@ MIT-licensed, so fork away. The build catches most mistakes for you:
 
 1. **Content** — edit the files in [`src/content/`](src/content/). Dead links and stale
    dates fail the build on their own.
-2. **Images** — replace the files in `src/assets/`; the CV PDF lives in `public/`.
+2. **Images** — replace the files in `src/assets/`; the resume PDF lives in `public/`.
 3. **Restyle** — change [`src/design/tokens.ts`](src/design/tokens.ts) and the three font
    lines in `src/app/globals.css`. Nothing else to hunt down.
 4. **Verify** — `npm run verify`. If it passes, ship it.
@@ -99,5 +99,5 @@ agents on the house rules.
 
 ## License
 
-Code is [MIT](LICENSE). The content is personal — copy, images, CV, client logos and
+Code is [MIT](LICENSE). The content is personal — copy, images, resume, client logos and
 testimonials describe a real person and real work; please replace them with your own.

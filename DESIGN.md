@@ -202,7 +202,7 @@ Class strings live in the front matter above and in `src/design/tokens.ts` — t
 
 ### Header
 
-Sticky `top-nav` (white, `h-16`) with a `hairline-bottom`. Left: the wordmark (`wordmark` — display face at `font-semibold`, the one non-bold display use, because at 18px bold Bricolage reads clenched). Center, from `md:`: `nav-pill-group` — a `gray-50` `rounded-full` wrapper holding `category-tab` links (Services, Work, About, Experience, Testimonials). Right: CV `button-text-link` (from `lg:`) and the primary CTA (from `md:`).
+Sticky `top-nav` (white, `h-16`) with a `hairline-bottom`. Left: the wordmark (`wordmark` — display face at `font-semibold`, the one non-bold display use, because at 18px bold Bricolage reads clenched). Center, from `md:`: `nav-pill-group` — a `gray-50` `rounded-full` wrapper holding `category-tab` links (Services, Work, About, Experience, Testimonials). Right: resume `button-text-link` (from `lg:`) and the primary CTA (from `md:`).
 
 The "current section" highlight is not a class: each band publishes a CSS view timeline and the matching label runs the `nav-current` colour animation in `globals.css` (with a `:target` fallback for engines without scroll timelines). Hover ink comes from `category-tab-hover`.
 
@@ -330,7 +330,7 @@ Tailwind's default breakpoints, unmodified.
 |---|---|
 | < `md` | Header collapses to the dialog sheet; hero stacks (content first, terminal below); all grids 1-up; footer single column |
 | ≥ `md` | Pill nav + CTA appear; `feature-grid-3` → 2-up, `feature-grid-2` → 2-up; hero still stacked; footer 2-col |
-| ≥ `lg` | Hero 7/5 split; 3-up grids complete; CV link appears; footer 4-col |
+| ≥ `lg` | Hero 7/5 split; 3-up grids complete; resume link appears; footer 4-col |
 | ≥ `xl` | Only outer margin grows — content is capped at `max-w-7xl` |
 
 Display type never changes at call sites — the ladder lives inside `typographyResponsive`. Images are static imports; `ProjectCard` requires an explicit `sizes` (only the layout knows the slot); screenshots keep 16:9; avatars stay circles.

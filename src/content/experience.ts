@@ -21,7 +21,7 @@ export const EXPERIENCE = {
     eyebrow: "Experience",
     heading: "A decade, three chapters.",
     subhead:
-      "Agency developer, then team lead, then independent. Here's the honest summary — the full version is in the CV.",
+      "Agency developer, then team lead, then independent. Here's the honest summary — the full version is in my resume.",
   },
   roles: [
     {

@@ -42,7 +42,7 @@ export const FOOTER = {
       heading: "Resources",
       links: [
         {
-          label: "Download CV",
+          label: "Download resume",
           href: "/files/sagar-shah-full-stack-ai-engineer.pdf",
         },
         {

@@ -13,7 +13,7 @@ import { cn } from "@/lib/cn";
 type MobileNavProps = {
   wordmark: LinkItem;
   links: readonly LinkItem[];
-  cv: LinkItem;
+  resume: LinkItem;
   cta: LinkItem;
   openLabel: string;
   closeLabel: string;
@@ -24,7 +24,7 @@ type MobileNavProps = {
 export function MobileNav({
   wordmark,
   links,
-  cv,
+  resume,
   cta,
   openLabel,
   closeLabel,
@@ -153,7 +153,7 @@ export function MobileNav({
             )}
           >
             <a
-              href={cv.href}
+              href={resume.href}
               download
               onClick={close}
               className={cn(
@@ -162,7 +162,7 @@ export function MobileNav({
                 "inline-flex items-center justify-center",
               )}
             >
-              {cv.label}
+              {resume.label}
             </a>
             <a
               href={cta.href}

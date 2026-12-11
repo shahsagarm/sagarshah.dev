@@ -91,7 +91,7 @@ export function buildLlmsTxt(): string {
     "",
     "## Links",
     "",
-    `- [CV (PDF)](${absolute(SITE.cv.href)})`,
+    `- [Resume (PDF)](${absolute(SITE.resume.href)})`,
     ...SITE.social.map((link) => `- [${link.label}](${link.href})`),
     `- [Site source code](${SITE.repoUrl})`,
     `- [Sitemap](${absolute("/sitemap.xml")})`,

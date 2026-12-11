@@ -16,8 +16,8 @@ export const NAV = {
     { label: "Experience", href: "#experience" },
     { label: "Testimonials", href: "#testimonials" },
   ],
-  cv: {
-    label: "Download CV",
+  resume: {
+    label: "Download resume",
     href: "/files/sagar-shah-full-stack-ai-engineer.pdf",
   },
   cta: { label: "Let's talk", href: "#contact" },
