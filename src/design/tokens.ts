@@ -196,20 +196,19 @@ export const overrides = {
   "tech-logo-slot": "flex size-10 shrink-0 items-center justify-center",
   // Trust-bar logos are sized per logo, not by shape — see TrustMarkSize in
   // content/types.ts. 24px is the base; 20px pulls back the two tight crops,
-  // 28px lifts the two padded ones. Change one, re-measure all three.
+  // 28px lifts the padded one. Change one, re-measure all three.
   "client-logo": "h-6 w-auto object-contain",
   "client-logo-sm": "h-5 w-auto object-contain",
   "client-logo-lg": "h-7 w-auto object-contain",
   // Turns the logo files white for the black band they sit on. The files are
-  // drawn in one grey (106,114,130), and Pepehousing also has solid white and
-  // light grey parts inside its icon. brightness and contrast stretch that
-  // grey down to black while white stays white, grayscale drops the blue
-  // tint, and invert swaps the two ends: the grey comes out white, the white
-  // parts black. Measured on the band: the grey lands at 252 of 255, which is
-  // 19.3:1 against neutral-950. brightness-0 invert would be shorter, but it
-  // paints the white parts white as well and Pepehousing's icon becomes one
-  // solid shape. Tailwind applies the four in this order whatever order they
-  // are written.
+  // drawn in one grey (106,114,130). brightness and contrast stretch that grey
+  // down to black while white stays white, grayscale drops the blue tint, and
+  // invert swaps the two ends: the grey comes out white, and any white or
+  // light grey part inside a logo comes out black. Measured on the band: the
+  // grey lands at 252 of 255, which is 19.3:1 against neutral-950.
+  // brightness-0 invert would be shorter, but it paints those inner white
+  // parts white as well, so a two-tone icon would become one solid shape.
+  // Tailwind applies the four in this order whatever order they are written.
   "client-logo-on-dark": "brightness-70 contrast-265 grayscale invert",
   // White at rest, dimmed on hover, the same step as wordmark-hover. Opacity
   // and not a second filter: the filter above already ends at white.

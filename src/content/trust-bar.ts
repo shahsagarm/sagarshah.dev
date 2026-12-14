@@ -1,7 +1,6 @@
 import type { StaticImageData } from "next/image";
 
 import mokobokoLogo from "@/assets/images/clients/mokoboko.png";
-import pepehousingLogo from "@/assets/images/clients/pepehousing.png";
 
 import fiskilLogo from "@/assets/images/clients/fiskil.svg";
 import lanternLogo from "@/assets/images/clients/lantern.svg";
@@ -10,7 +9,7 @@ import wingieLogo from "@/assets/images/clients/wingie.svg";
 
 import type { TrustBarContent } from "./types";
 
-// Same "*.svg" typing fix as tech.ts. The two .png imports are already typed.
+// Same "*.svg" typing fix as tech.ts. The .png import is already typed.
 const LOGOS: Readonly<Record<string, StaticImageData>> = {
   fiskil: fiskilLogo,
   lantern: lanternLogo,
@@ -38,12 +37,6 @@ export const TRUST_BAR = {
       href: "https://www.wingie.com",
       logo: LOGOS.wingie,
       size: "sm",
-    },
-    {
-      name: "Pepehousing",
-      href: "https://pepehousing.com",
-      logo: pepehousingLogo,
-      size: "lg",
     },
     {
       name: "Shosho",

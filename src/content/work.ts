@@ -1,7 +1,6 @@
 import fiskilShot from "@/assets/images/work/fiskil.png";
 import lanternShot from "@/assets/images/work/lantern.png";
 import mokobokoShot from "@/assets/images/work/mokoboko.png";
-import pepehousingShot from "@/assets/images/work/pepehousing.png";
 import wingieShot from "@/assets/images/work/wingie.png";
 
 import type { WorkContent } from "./types";
@@ -14,7 +13,7 @@ export const WORK = {
     eyebrow: "Work",
     heading: "Products I helped build.",
     subhead:
-      "All five are live, in production, with real users. Click through and poke around.",
+      "All four are live, in production, with real users. Click through and poke around.",
   },
   // MokoBoko is first and featured: true, so the band renders it full-width
   // without sorting. The rest are newest first.
@@ -132,29 +131,6 @@ export const WORK = {
         alt: "Flight search homepage with a 'Find Cheap Flights' form over a beach photo, above a grid of popular route cards with fares.",
       },
       linkLabel: "Visit wingie.com",
-    },
-    {
-      id: "pepehousing",
-      name: "Pepehousing",
-      domain: "pepehousing.com",
-      href: "https://pepehousing.com",
-      featured: false,
-      description:
-        "Rent a flat or a room in Poland. Browse verified listings, message the landlord directly, and pay online — securely, start to finish.",
-      role: "Front end — a Next.js application with a typed data layer on Redux Toolkit, and every component documented in Storybook.",
-      stack: [
-        "React",
-        "Next.js",
-        "TypeScript",
-        "Tailwind CSS",
-        "Redux Toolkit",
-        "Storybook",
-      ],
-      screenshot: {
-        src: pepehousingShot,
-        alt: "Rental homepage hero headlined 'Accommodation for students and expats', with a search-by-city bar and stat cards for tenants and properties.",
-      },
-      linkLabel: "Visit pepehousing.com",
     },
   ],
 } as const satisfies WorkContent;

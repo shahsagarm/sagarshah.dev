@@ -35,11 +35,22 @@ export function Work() {
           <li className="md:col-span-2">
             <ProjectCard project={flagship} sizes={FLAGSHIP_SIZES} />
           </li>
-          {rest.map((project) => (
-            <li key={project.id}>
-              <ProjectCard project={project} sizes={TWO_UP_SIZES} />
-            </li>
-          ))}
+          {rest.map((project, index) => {
+            // With an odd count the last card would sit alone on half a row,
+            // so it takes the full row like the flagship.
+            const fullRow = rest.length % 2 === 1 && index === rest.length - 1;
+            return (
+              <li
+                key={project.id}
+                className={fullRow ? "md:col-span-2" : undefined}
+              >
+                <ProjectCard
+                  project={project}
+                  sizes={fullRow ? FLAGSHIP_SIZES : TWO_UP_SIZES}
+                />
+              </li>
+            );
+          })}
         </ul>
       </Container>
     </Section>

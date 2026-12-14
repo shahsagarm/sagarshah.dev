@@ -23,17 +23,15 @@ export function TrustBar() {
           {TRUST_BAR.intro}
         </Text>
         {/* Two to a row on phones, three from sm, one row from lg. While they
-            wrap they are centred in their columns: two of the files have empty
-            space on their left, and on a shared left edge those two look
-            pushed in.
-            shortcut: rows of two and three both divide the six marks; with
-            another count the last row is not centred, so change the columns
-            together with the list.
+            wrap, each mark takes an equal share of the row and sits centred in
+            it, so they still line up in columns, and a short last row is
+            centred whatever the count. No gap-x: the widest mark (134px) fits
+            in half of a 320px row.
             role="list" is not redundant: Tailwind's preflight strips list
             markers and Safari/VoiceOver then drops list semantics without it. */}
         <ul
           role="list"
-          className="grid grid-cols-2 justify-items-center gap-x-4 gap-y-2 sm:grid-cols-3 lg:flex lg:items-center lg:justify-between xl:flex-1"
+          className="flex flex-wrap justify-center gap-y-2 *:flex *:basis-1/2 *:justify-center sm:*:basis-1/3 lg:flex-nowrap lg:items-center lg:justify-between lg:*:basis-auto xl:flex-1"
         >
           {TRUST_BAR.marks.map((mark) => (
             <TrustMarkItem key={mark.name} mark={mark} />
