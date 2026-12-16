@@ -7,8 +7,9 @@ import * as tokens from "@/design/tokens";
 // A band of its own between the hero and Services, and the page's third dark
 // surface. Not a Section: that needs a SectionId, and nothing links here.
 // It has no margin of its own on purpose. The hero's bottom padding above it
-// and Services' top padding below it are the same 96px, so the white space
-// over the band and the grey space under it always match.
+// and Services' top padding below it are the same 96px (48px each on a short
+// laptop window, see short: in globals.css), so the white space over the band
+// and the grey space under it always match.
 export function TrustBar() {
   return (
     <div className={tokens.overrides["band-dark"]}>

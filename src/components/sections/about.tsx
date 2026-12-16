@@ -46,7 +46,13 @@ export function About() {
         />
 
         <div className="mt-16 grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-16">
-          <div className="md:col-span-5">
+          {/* Sticky from md: there the text column runs far below the photo
+              (about 700px at 768 wide), so the photo stays beside the text
+              while it is read and stops at the end of the band. top-24 clears
+              the h-16 header. Only on windows tall enough to show all of it
+              (photo-fits: in globals.css), or it would stay cut off at the
+              bottom. */}
+          <div className="md:col-span-5 md:self-start md:photo-fits:sticky md:photo-fits:top-24">
             {/* No fill prop: fill throws away the image's own width/height,
                 leaving only the CSS aspect box to reserve space. With a plain
                 static import both reserve it, so the layout cannot shift even
@@ -78,14 +84,20 @@ export function About() {
               {ABOUT.quickBitsLead}
             </Text>
 
-            {/* list-inside: an outside marker would hang into the previous
-                grid column once the <ul> itself is a grid. */}
+            {/* Markers outside the text, so a wrapped line starts under the
+                first word, not under the bullet. Each item's ml-5 holds its
+                own marker, so it never hangs into the column beside it. */}
             <ul
               role="list"
-              className="grid list-inside list-disc grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-x-8"
+              className="grid list-outside list-disc grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-x-8"
             >
               {ABOUT.quickBits.map((bit) => (
-                <Text as="li" key={bit} variant="body-md">
+                <Text
+                  as="li"
+                  key={bit}
+                  variant="body-md"
+                  className="ml-5 text-pretty"
+                >
                   {bit}
                 </Text>
               ))}

@@ -37,11 +37,14 @@ export function Hero() {
 
   return (
     // Half the top padding on phones, so the first screen reaches the terminal.
+    // Half the padding above and below on a short laptop or tablet window too
+    // (short: in globals.css, which says which heights), so the whole logo
+    // row fits on the first screen; Services halves its top padding with it.
     <Section
       id="hero"
       surface="canvas"
       labelledBy={headingId("hero")}
-      className="pt-12 md:pt-24"
+      className="pt-12 md:pt-24 lg:short:pt-12 lg:short:pb-12"
     >
       <Container>
         <div className={tokens.layout["hero-grid"]}>
@@ -58,10 +61,13 @@ export function Hero() {
               <Avatar
                 source={HERO.portrait}
                 loading="eager"
-                sizes="36px"
                 className="hero-photo"
               />
-              <Badge>{HERO.eyebrow}</Badge>
+              {/* On phones under 341px the pill takes two lines. text-balance
+                  keeps them even ("… Engineer · / 10+ years shipping"), and
+                  text-center splits the width the pill does not need evenly on
+                  both sides instead of leaving it empty on the right. */}
+              <Badge className="text-center text-balance">{HERO.eyebrow}</Badge>
             </div>
 
             <Text
@@ -111,15 +117,15 @@ export function Hero() {
                   {HERO.secondary.label}
                 </Link>
               </Button>
-              {/* The icons sit with the buttons from md. On phones there is no
-                  room here, so a second copy sits at the end of the status line
-                  below. Only one of the two is ever displayed. */}
-              <SocialList items={socials} className="hidden md:flex" />
+              {/* The icons sit with the buttons from sm (640px). On phones there
+                  is no room here, so a second copy sits at the end of the status
+                  line below. Only one of the two is ever displayed. */}
+              <SocialList items={socials} className="hidden sm:flex" />
             </div>
 
             {/* Keep this column to five rows. It is then short enough that the
                 terminal, centred beside it, starts level with the headline. */}
-            <div className="flex w-full flex-col gap-2 md:flex-row md:gap-6">
+            <div className="flex w-full flex-col gap-2 sm:flex-row sm:gap-6">
               <div className="flex items-center justify-between">
                 <p className="hero-status flex items-center gap-2">
                   {/* A box as wide as the pin below: the dot sits above the pin
@@ -152,7 +158,7 @@ export function Hero() {
                 </p>
                 {/* -my-3: the 44px icons must not make this 20px line taller.
                     -mr-3: the last glyph ends at the content's right edge. */}
-                <SocialList items={socials} className="-my-3 -mr-3 md:hidden" />
+                <SocialList items={socials} className="-my-3 -mr-3 sm:hidden" />
               </div>
               <p className="flex items-center gap-2">
                 <Icon icon={MapPin} />

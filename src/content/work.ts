@@ -11,7 +11,9 @@ export const WORK = {
   header: {
     id: "work",
     eyebrow: "Work",
-    heading: "Products I helped build.",
+    // No-break space after "I": on phones under 351px the heading takes two
+    // lines, and "I" must not end the first one alone.
+    heading: "Products I\u00A0helped build.",
     subhead:
       "All four are live, in production, with real users. Click through and poke around.",
   },

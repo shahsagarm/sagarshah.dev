@@ -46,9 +46,11 @@ export function SiteFooter() {
     >
       <Container>
         <div className={tokens.layout["footer-grid"]}>
-          {/* Full width on phones, so the three link columns pair up below it
-              instead of stacking into one long column. */}
-          <div className="col-span-2 flex flex-col items-start gap-4 md:col-span-1">
+          {/* Full width below lg, on top of the three link columns: they pair
+              up below it on phones and sit side by side from md. Beside them
+              on a tablet it left a tall hole under itself. One column of four
+              from lg. */}
+          <div className="col-span-2 flex flex-col items-start gap-4 md:col-span-3 lg:col-span-1">
             <p className={tokens.overrides["wordmark-dark"]}>
               {FOOTER.brand.wordmark}
             </p>

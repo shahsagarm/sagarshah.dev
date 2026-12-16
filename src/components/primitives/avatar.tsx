@@ -21,7 +21,9 @@ const TONE = {
 export function Avatar({
   source,
   loading = "lazy",
-  sizes = "36px",
+  // size-9 is 36px, and from 1280px wide it grows with the root font size in
+  // globals.css, up to 54px; ask for a file that covers that.
+  sizes = "(min-width: 1280px) 54px, 36px",
   className,
 }: AvatarProps) {
   if ("src" in source) {

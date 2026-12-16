@@ -33,7 +33,7 @@ function Brand() {
           aria-hidden="true"
           className="brand-photo invisible absolute top-3.5 left-0"
         >
-          <Avatar source={HERO.portrait} loading="eager" sizes="36px" />
+          <Avatar source={HERO.portrait} loading="eager" />
           {SITE.availability.available ? (
             <span
               className={cn(
@@ -109,11 +109,17 @@ export function SiteHeader() {
 
         <div className="flex items-center justify-end lg:flex-1">
           {/* Raw <a download>, not Link: the resume must download, not
-              navigate, and Link has no download prop. */}
+              navigate, and Link has no download prop. h-11 makes it a 44px
+              touch target like the links beside it; px-2 plus mr-4 keep the
+              text 24px from the button, and control-radius rounds its focus
+              ring like the buttons'. */}
           <Button
             variant="text-link"
             asChild
-            className="mr-6 hidden lg:inline-flex"
+            className={cn(
+              tokens.overrides["control-radius"],
+              "mr-4 hidden h-11 px-2 lg:inline-flex",
+            )}
           >
             <a href={NAV.resume.href} download>
               {NAV.resume.label}

@@ -4,7 +4,9 @@ import type { HeroContent } from "./types";
 
 export const HERO = {
   id: "hero",
-  eyebrow: "Full Stack AI Engineer · 10+ years shipping",
+  // The no-break space keeps the dot with "Engineer" when the pill takes two
+  // lines on a narrow phone, so the second line does not start with it.
+  eyebrow: "Full Stack AI Engineer\u00A0· 10+ years shipping",
   headlineLead: "Hi, I'm Sagar",
   // Separate from headlineLead so it can sit in its own span — animated by
   // CSS, hidden from screen readers.
@@ -20,11 +22,12 @@ export const HERO = {
   // Empty alt on purpose: the photo sits right beside the name in the <h1>,
   // and describing it would make a screen reader say the name twice.
   portrait: { src: headshot, alt: "" },
-  // Hard limit per visible line, measured on a 375px phone: 32 characters for
-  // prompt, result and status lines, 30 for branch lines, which are indented.
-  // The typewriter clip is text-length × 1ch and never wraps (white-space:
-  // pre), so a longer line clips at the card edge. One code point per terminal
-  // cell: no emoji or wide glyphs here.
+  // Hard limit per visible line, measured from a 320px phone up: 32 characters
+  // for prompt, result and status lines, 30 for branch lines, which are
+  // indented. It holds because the terminal's text is 12px below 352px (see
+  // terminal-body in tokens.ts). The typewriter clip is text-length × 1ch and
+  // never wraps (white-space: pre), so a longer line clips at the card edge.
+  // One code point per terminal cell: no emoji or wide glyphs here.
   terminal: {
     title: "sagar@dev",
     lines: [

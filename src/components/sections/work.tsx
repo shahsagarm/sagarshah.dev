@@ -6,7 +6,10 @@ import { WORK } from "@/content/work";
 import * as tokens from "@/design/tokens";
 import { cn } from "@/lib/cn";
 
-const FLAGSHIP_SIZES = "(min-width: 1280px) 1232px, 100vw";
+// From 1280px wide the card grows with the root font size in globals.css. Its
+// picture is 73rem minus 4px of borders, and the root there is 12px + 0.3125vw,
+// so 872px + 22.8vw. The height limit and the 24px cap only make it smaller.
+const FLAGSHIP_SIZES = "(min-width: 1280px) calc(872px + 22.8vw), 100vw";
 const TWO_UP_SIZES = "(min-width: 768px) 50vw, 100vw";
 
 export function Work() {

@@ -27,8 +27,10 @@ export const typography = {
  *  display sizes already include their mobile-to-desktop steps, so components
  *  never write breakpoint prefixes like `md:text-5xl` themselves. */
 export const typographyResponsive = {
+  // sm:text-4xl because the hero takes its tablet layout from 640px wide. At
+  // 30px the headline there was narrower than its own 18px subhead.
   "display-xl":
-    "font-display text-3xl md:text-5xl lg:text-6xl font-bold leading-none tracking-tight",
+    "font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-none tracking-tight",
   "display-lg":
     "font-display text-3xl md:text-4xl lg:text-5xl font-bold leading-none tracking-tight",
   "display-md":
@@ -238,8 +240,11 @@ export const overrides = {
   "career-fill": "rounded-full bg-neutral-900",
   // Underlined on purpose: a link told apart from body text by colour alone
   // fails WCAG 1.4.1 — some people cannot see the colour difference.
+  // wrap-anywhere: with a bigger default font in the browser, an email address
+  // on a 320px phone is wider than the screen and pushed the page sideways.
+  // Now it breaks instead. Nothing changes while it fits.
   "contact-link":
-    "bg-transparent text-neutral-900 text-base font-normal leading-normal underline underline-offset-4",
+    "bg-transparent text-neutral-900 text-base font-normal leading-normal underline underline-offset-4 wrap-anywhere",
   // Carries no text colour on purpose — it inherits the footer's zinc-400.
   "availability-pill-dark":
     "inline-flex items-center gap-2 rounded-full bg-neutral-900 px-3 py-1",
@@ -249,15 +254,21 @@ export const overrides = {
   // gray-500 measures 4.1:1 and FAILS — never use text-muted or card-meta
   // tones inside the terminal. No border: on near-black it reads as a seam.
   "terminal-frame": "bg-neutral-950 rounded-2xl shadow-md",
-  // px-6 so the dots line up with the body text below. 10% white line for the
-  // same reason as footer-divider.
-  "terminal-bar": "h-9 border-b border-white/10 px-6",
+  // The same sides as terminal-body (px-4 sm:px-6), so the dots line up with
+  // the text below at every width. 10% white line for the same reason as
+  // footer-divider.
+  "terminal-bar": "h-9 border-b border-white/10 px-4 sm:px-6",
   // Monochrome on purpose, not red/yellow/green traffic lights — emerald is
   // the page's only accent and decoration must not compete with it.
   "terminal-dot": "size-2.5 rounded-full bg-white/15",
   "terminal-title": "font-mono text-xs font-medium leading-snug text-zinc-400",
+  // The typing animation cuts a line off rather than wrap it, and at 360px wide
+  // the longest line lost its last letter. So the sides are 16px below 640px
+  // and the text is 12px below 352px (xs): every line fits from 320px up.
+  // wrap-anywhere only matters when the lines do wrap (reduced motion) and the
+  // browser's default font is bigger than usual.
   "terminal-body":
-    "p-6 font-mono text-sm font-normal leading-normal text-zinc-400",
+    "px-4 py-6 sm:px-6 font-mono text-xs xs:text-sm font-normal leading-normal text-zinc-400 wrap-anywhere",
   "terminal-line-command": "text-white",
   "terminal-line-status": "text-emerald-400",
   "terminal-glyph": "text-emerald-400",
@@ -287,5 +298,5 @@ export const layout = {
   "hero-col-mockup": "lg:col-span-5",
   "feature-grid-3": "grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3",
   "feature-grid-2": "grid grid-cols-1 gap-6 md:grid-cols-2",
-  "footer-grid": "grid grid-cols-2 gap-10 lg:grid-cols-4",
+  "footer-grid": "grid grid-cols-2 gap-10 md:grid-cols-3 lg:grid-cols-4",
 } as const;

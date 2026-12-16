@@ -49,7 +49,9 @@ export const FOOTER = {
           label: "Source code",
           href: "https://github.com/shahsagarm/sagarshah.dev",
         },
-        { label: "llms.txt (for AI tools)", href: "/llms.txt" },
+        // No-break spaces: on phones under 330px the label takes two lines,
+        // and "tools)" must not sit alone on the second.
+        { label: "llms.txt (for\u00A0AI\u00A0tools)", href: "/llms.txt" },
       ],
     },
   ],

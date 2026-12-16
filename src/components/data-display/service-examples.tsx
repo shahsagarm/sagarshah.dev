@@ -85,7 +85,11 @@ function ChatAnswer() {
       surface="outlined"
       className={cn("flex flex-col gap-4 md:flex-1", SLIDE)}
     >
-      <p className={cn("self-end", tokens.overrides["chat-bubble"])}>
+      {/* text-balance: on phones under 344px the question takes two even
+          lines instead of leaving "features?" alone on the second. */}
+      <p
+        className={cn("self-end text-balance", tokens.overrides["chat-bubble"])}
+      >
         <VisuallyHidden>{ai.questionLabel} </VisuallyHidden>
         {ai.question}
       </p>
@@ -257,7 +261,13 @@ function FinishedCard() {
   return (
     <Card surface="outlined" className={cn("flex flex-col gap-5", SLIDE)}>
       <div className="flex items-center gap-4">
-        <Avatar source={HERO.portrait} sizes="56px" className="size-14" />
+        {/* size-14 grows with the root font size from 1280px wide, up to
+            84px (see globals.css), so it asks for a file that big there. */}
+        <Avatar
+          source={HERO.portrait}
+          sizes="(min-width: 1280px) 84px, 56px"
+          className="size-14"
+        />
         <div>
           <Text as="p" variant="title-md">
             {SITE.name}

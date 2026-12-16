@@ -23,7 +23,7 @@ export function Faq() {
         <ul
           role="list"
           className={cn(
-            "mx-auto mt-12 max-w-3xl",
+            "mx-auto mt-16 max-w-3xl",
             tokens.overrides["hairline-top"],
           )}
         >

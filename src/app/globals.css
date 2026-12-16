@@ -7,9 +7,10 @@
 }
 
 @theme {
-  /* The one breakpoint beyond Tailwind's own, used only by the header: below
-     352px the photo, the name, the button and the menu icon do not fit on one
-     line, so the button is left out. */
+  /* The one breakpoint beyond Tailwind's own. Below 352px the header's photo,
+     name, button and menu icon do not fit on one line, so the button is left
+     out; and the hero terminal's text steps down to 12px, so every line still
+     fits (its typing animation cuts a line off rather than wrap it). */
   --breakpoint-xs: 22rem;
   --animate-wave: wave 2s linear 3;
   --animate-sheet-in: sheet-in 300ms cubic-bezier(0.32, 0.72, 0, 1);
@@ -242,6 +243,39 @@
   }
 }
 
+/* short: a laptop or tablet window where the normal 96px spacing would leave
+   48px of grey or less under the black logo band on the first screen, but
+   where 48px spacing shows the whole logo row. The hero then uses 48px above
+   and below and Services 48px on top, so the white above the band still
+   equals the grey below it. Always used as lg:short: (from 1024px wide).
+   Measured at the 16px base:
+   - from 1280 wide: 672px to 843px tall;
+   - 1052 to 1279 wide: 704px to 872px. The band is taller here, because its
+     label sits above the logos;
+   - 1024 to 1051 wide: 736px to 899px. The hero is taller too, because its
+     subhead takes a third line, so these limits move if that copy changes.
+   Below these heights the hero keeps 96px, so the band starts under the first
+   screen instead of being cut through. Block form on purpose: written on one
+   line with a comma, Tailwind 4.3 builds a broken selector. */
+@custom-variant short {
+  @media (width >= 80rem) and (42rem <= height < 52.75rem),
+    (65.75rem <= width < 80rem) and (44rem <= height < 54.5625rem),
+    (width < 65.75rem) and (46rem <= height < 56.25rem) {
+    @slot;
+  }
+}
+
+/* photo-fits: a window tall enough for the About photo to stick whole: 96px
+   from the top (top-24) plus the photo at its tallest, 587px at the 16px base.
+   On a shorter window a stuck photo would stay cut off at the bottom edge, so
+   there it scrolls past like any other picture. Where the page grows, the
+   1.8vh limit on the root size keeps it fitting. */
+@custom-variant photo-fits {
+  @media (height >= 42.75rem) {
+    @slot;
+  }
+}
+
 :root {
   /* Lets `block-size: 0` -> `block-size: auto` animate, which is what makes the
      FAQ accordion open smoothly instead of snapping. Chromium-only; elsewhere it
@@ -255,6 +289,28 @@ html {
      per-element scroll margin. */
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+  /* Big screens: from a 1280px-wide window up, the whole page grows with the
+     window instead of sitting in a 1280px strip between wide empty margins.
+     Every Tailwind size, space and max-width is in rem, so this one root size
+     scales type, spacing, the page column and the header together: 16px up to
+     1280px wide (phones, tablets and laptops do not change), 18px at 1920,
+     20px at 2560, and at most 24px (3840 and up).
+     - % and not px, so a larger default font size in the browser still wins.
+     - 1.8vh is the height limit. The header, hero and logo band measure
+       49.7rem and the grey space under the band 6rem, 55.7rem in all, and
+       100vh / 55.7 is about 1.8vh. So on a wide but short window the page
+       grows less, and wherever it grows (from about 890px tall) the first
+       screen still shows the band with as much grey under it as white above
+       it. Re-measure if the hero gets taller.
+     - rem in a media query always means the browser's default size, so no
+       breakpoint moves.
+     - Smooth on purpose, not steps: steps at 1920 and 2560 sit on the usual
+       full-screen widths, and a 40px resize there moved the reader about
+       875px. Even so, resizing the window halfway down the page moves the
+       reader a little, because every rem space changes at once.
+     - Every px value in comments across src/ and in DESIGN.md is at the 16px
+       base size. */
+  font-size: clamp(100%, min(75% + 0.3125vw, 1.8vh), 150%);
 }
 
 body:has(dialog[open]) {
