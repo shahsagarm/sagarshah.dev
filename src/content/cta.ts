@@ -9,14 +9,10 @@ export const CTA = {
   subhead:
     "Tell me what you're working on. I'll tell you honestly whether I'm the right person for it — and what it would take.",
   primary: {
-    label: "Start a project",
-    href: "mailto:reachsagarshah@gmail.com",
+    label: "Email me",
+    href: "mailto:reachsagarshah@gmail.com?subject=Project%20enquiry",
   },
-  secondary: {
-    label: "Download resume",
-    href: "/files/sagar-shah-full-stack-ai-engineer.pdf",
-  },
-  contactsLead: "You'll also find me here.",
+  contactsLead: "No mail app? Copy my email or phone below.",
   contacts: [
     {
       id: "email",

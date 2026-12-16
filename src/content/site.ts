@@ -37,7 +37,7 @@ export const SITE = {
   twitterHandle: "@shahsagarm",
   locale: "en_US",
   themeColor: "white",
-  locationLabel: "Ahmedabad, India · IST (UTC+5:30)",
+  locationLabel: "Ahmedabad, India · IST\u00A0(UTC+5:30)",
   locality: "Ahmedabad",
   region: "Gujarat",
   countryCode: "IN",
@@ -55,17 +55,15 @@ export const SITE = {
   // One record read by hero, header and footer, so they can never disagree. If
   // this flips to false: label becomes "Booked until <Month>" and the green
   // dot is not rendered at all. The wording is also hand-written in places
-  // this record does not drive — update them too: hero.ts terminal status
-  // line, faq.ts "getting-started" answer, about.ts closing, and the
-  // description/ogDescription/twitterDescription strings above.
+  // this record does not drive — update them too: faq.ts "getting-started"
+  // answer, about.ts closing, and the description/ogDescription/
+  // twitterDescription strings above.
   availability: { available: true, label: "Available for new projects" },
   social: [
     { label: "GitHub", href: "https://github.com/shahsagarm", icon: "github" },
     { label: "X", href: "https://x.com/shahsagarm", icon: "x" },
   ],
   repoUrl: "https://github.com/shahsagarm/sagarshah.dev",
-  figmaTemplateUrl:
-    "https://www.figma.com/community/file/1262992249991763120/Personal-Portfolio-Website-Template-%7C-Mobile-%26-Desktop",
   skipLinkLabel: "Skip to main content",
   mainLandmarkLabel: "Main content",
   notFound: {

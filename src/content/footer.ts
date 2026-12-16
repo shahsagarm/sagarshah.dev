@@ -5,22 +5,22 @@ export const FOOTER = {
   brand: {
     wordmark: "sagarshah.dev",
     tagline: "Full Stack AI Engineer. React on top, Node underneath.",
-    location: "Ahmedabad, India · IST (UTC+5:30)",
+    location: "Ahmedabad, India · IST\u00A0(UTC+5:30)",
   },
   columns: [
     {
       id: "sections",
       heading: "Sections",
-      // This column holds the only links to #services and #stack anywhere on
+      // This column holds the only links to #stack and #faq anywhere on
       // the site — remove a row and that section becomes unreachable
       // (check-anchors fails).
       links: [
         { label: "Services", href: "#services" },
         { label: "Work", href: "#work" },
         { label: "About", href: "#about" },
-        { label: "Stack", href: "#stack" },
-        { label: "Experience", href: "#experience" },
         { label: "Testimonials", href: "#testimonials" },
+        { label: "Experience", href: "#experience" },
+        { label: "Stack", href: "#stack" },
         { label: "FAQ", href: "#faq" },
         { label: "Contact", href: "#contact" },
       ],
@@ -49,11 +49,7 @@ export const FOOTER = {
           label: "Source code",
           href: "https://github.com/shahsagarm/sagarshah.dev",
         },
-        { label: "llms.txt", href: "/llms.txt" },
-        {
-          label: "Figma template (v1)",
-          href: "https://www.figma.com/community/file/1262992249991763120/Personal-Portfolio-Website-Template-%7C-Mobile-%26-Desktop",
-        },
+        { label: "llms.txt (for AI tools)", href: "/llms.txt" },
       ],
     },
   ],

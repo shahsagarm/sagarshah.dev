@@ -84,7 +84,12 @@ export function buildLlmsTxt(): string {
 
   lines.push("", "## FAQ");
   for (const item of FAQ.items) {
-    lines.push("", `### ${item.question}`, "", item.answer);
+    lines.push(
+      "",
+      `### ${item.question}`,
+      "",
+      typeof item.answer === "string" ? item.answer : flattenRich(item.answer),
+    );
   }
 
   lines.push(

@@ -1,6 +1,5 @@
 import { TechItem } from "@/components/data-display/tech-item";
 import { BandHeader, headingId } from "@/components/primitives/band-header";
-import { Card } from "@/components/primitives/card";
 import { Container } from "@/components/primitives/container";
 import { Section } from "@/components/primitives/section";
 import { Text } from "@/components/primitives/text";
@@ -25,17 +24,23 @@ export function TechStack() {
           subhead={TECH.header.subhead}
         />
 
+        {/* No boxes: each group sits under a hairline, like Testimonials.
+            gap-y-8 matches each group's pt-8, so every line has the same 32px
+            above and below it; gap-x-12 because no box separates the two
+            columns. */}
         <ul
           role="list"
-          className={cn(tokens.layout["feature-grid-2"], "mt-16")}
+          className={cn(
+            tokens.layout["feature-grid-2"],
+            "mt-16 gap-x-12 gap-y-8",
+          )}
         >
           {TECH.groups.map((group, index) => (
-            <Card
+            <li
               key={group.id}
-              as="li"
-              surface="muted"
               className={cn(
-                "flex flex-col gap-5",
+                "flex flex-col gap-5 pt-8",
+                tokens.overrides["hairline-top"],
                 leadSpansFullRow && index === 0 && "md:col-span-2",
               )}
             >
@@ -43,10 +48,10 @@ export function TechStack() {
                 <Text as="h3" variant="title-sm">
                   {group.title}
                 </Text>
-                {/* No tone prop: the default gray-700 measures 9.45:1 on this
-                    grey card. card-meta's gray-500 would be 4.43:1 — a
-                    contrast failure; that key is for white surfaces only. */}
-                <Text variant="body-sm">{group.descriptor}</Text>
+                {/* No tone prop: the default gray-700 on the white band. */}
+                <Text variant="body-sm" className="text-pretty">
+                  {group.descriptor}
+                </Text>
               </div>
 
               <ul role="list" className="flex flex-wrap gap-x-6 gap-y-4">
@@ -54,7 +59,7 @@ export function TechStack() {
                   <TechItem key={item.name} item={item} />
                 ))}
               </ul>
-            </Card>
+            </li>
           ))}
         </ul>
       </Container>

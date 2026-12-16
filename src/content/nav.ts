@@ -14,8 +14,8 @@ export const NAV = {
     { label: "Services", href: "#services" },
     { label: "Work", href: "#work" },
     { label: "About", href: "#about" },
-    { label: "Experience", href: "#experience" },
     { label: "Testimonials", href: "#testimonials" },
+    { label: "Experience", href: "#experience" },
   ],
   resume: {
     label: "Download resume",

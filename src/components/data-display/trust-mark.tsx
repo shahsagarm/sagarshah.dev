@@ -39,8 +39,9 @@ export function TrustMarkItem({ mark }: TrustMarkItemProps) {
   return (
     <li>
       {mark.href ? (
-        // Link supplies target and rel itself. Its own focus ring is ink, which
-        // would not show on the black band, so the white one replaces it.
+        // An in-page link, so Link renders a plain <a> with no target. Its own
+        // focus ring is ink, which would not show on the black band, so the
+        // white one replaces it.
         <Link
           href={mark.href}
           variant="unstyled"

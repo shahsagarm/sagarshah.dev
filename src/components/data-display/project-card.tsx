@@ -24,7 +24,7 @@ export function ProjectCard({ project, sizes, className }: ProjectCardProps) {
   return (
     <Card
       surface="outlined"
-      className={cn("flex h-full flex-col gap-6", className)}
+      className={cn("flex h-full flex-col gap-6 p-4 md:p-6", className)}
     >
       <BrowserFrame domain={project.domain}>
         {/* Below the fold, so the lazy default is right — no eager-load prop
@@ -46,10 +46,12 @@ export function ProjectCard({ project, sizes, className }: ProjectCardProps) {
         <Text variant="body-md" className="text-pretty">
           {project.description}
         </Text>
-        {/* Plain <p> with one token: Text would stack its own size and colour
+        {/* Plain <p> with the card-meta token: Text would stack its own size and colour
             classes on top of card-meta and leave twMerge to pick between
             them. */}
-        <p className={tokens.overrides["card-meta"]}>{project.role}</p>
+        <p className={cn(tokens.overrides["card-meta"], "text-pretty")}>
+          {project.role}
+        </p>
       </div>
 
       <ul role="list" className="flex flex-wrap gap-2">

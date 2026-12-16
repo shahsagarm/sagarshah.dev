@@ -51,9 +51,9 @@ export const typographyResponsive = {
  *  prefixed delta keys in `overrides` (hover/press/disabled). */
 export const components = {
   "button-primary":
-    "bg-neutral-900 text-white text-sm font-semibold leading-none px-5 py-3 h-10 rounded-lg",
+    "bg-neutral-900 text-white text-sm font-semibold leading-none px-5 py-3 h-11 rounded-lg",
   "button-secondary":
-    "bg-white text-neutral-900 border border-gray-200 text-sm font-semibold leading-none px-5 py-3 h-10 rounded-lg",
+    "bg-white text-neutral-900 border border-gray-200 text-sm font-semibold leading-none px-5 py-3 h-11 rounded-lg",
   "button-icon-circular":
     "bg-white text-neutral-900 border border-gray-200 size-9 rounded-full",
   "button-text-link":
@@ -88,8 +88,9 @@ export const overrides = {
   // to it: the band it sits on is black, where gray-500 is 4.1:1 and fails.
   "trust-wordmark":
     "font-display text-lg font-semibold tracking-tight text-white",
-  // No other token is 18px + normal weight + muted (title-md is 18px but bold).
-  "hero-subhead": "text-lg font-normal leading-normal text-gray-500",
+  // No other token is 18px + normal weight (title-md is 18px but bold). Body
+  // tone, like every other subhead: it is the sentence that says what I do.
+  "hero-subhead": "text-lg font-normal leading-normal text-gray-700",
   // WHITE BACKGROUNDS ONLY: gray-500 is 4.83:1 on white (passes AA) but 4.43:1
   // on neutral-100 (fails). On grey cards use the default gray-700 instead.
   "card-meta": "text-sm font-normal leading-normal text-gray-500",
@@ -141,8 +142,8 @@ export const overrides = {
   // disabled <button> already ignores clicks.
   "button-disabled":
     "disabled:bg-gray-200 disabled:text-gray-500 disabled:pointer-events-none",
-  // DESIGN.md's circular icon button is 36px — under the 44px touch-target
-  // minimum (WCAG). Anything tappable uses this 44px version instead.
+  // DESIGN.md's circular icon button is 36px — under the house 44px
+  // touch-target rule (WCAG 2.5.5). Anything tappable uses this 44px version.
   "button-icon-touch":
     "inline-flex items-center justify-center size-11 rounded-full text-neutral-900",
   "browser-frame": "rounded-lg border border-gray-200 overflow-hidden",
@@ -169,6 +170,10 @@ export const overrides = {
   "footer-divider": "border-t border-white/10",
   "footer-heading": "text-sm font-semibold leading-snug text-white",
   "footer-link": "text-sm font-normal leading-normal text-zinc-400",
+  // <main> takes focus from the skip link (tabIndex -1) but is not a control,
+  // so it draws no ring. Without this the browser's blue outline frames the
+  // whole page — the only blue anywhere on it.
+  "skip-target": "focus:outline-none",
   "skip-link":
     "sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-3 focus:rounded-lg focus:bg-neutral-900 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white",
   // Text colour picked by measurement, not taste: dark ink beats white on
@@ -282,5 +287,5 @@ export const layout = {
   "hero-col-mockup": "lg:col-span-5",
   "feature-grid-3": "grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3",
   "feature-grid-2": "grid grid-cols-1 gap-6 md:grid-cols-2",
-  "footer-grid": "grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4",
+  "footer-grid": "grid grid-cols-2 gap-10 lg:grid-cols-4",
 } as const;

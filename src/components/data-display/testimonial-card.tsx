@@ -44,7 +44,7 @@ export function TestimonialCard({ testimonial }: TestimonialCardProps) {
       <Text
         as="blockquote"
         variant="body-md"
-        className={tokens.overrides["testimonial-quote"]}
+        className={cn(tokens.overrides["testimonial-quote"], "text-pretty")}
       >
         “{quote}”
       </Text>

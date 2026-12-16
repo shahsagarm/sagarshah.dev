@@ -21,6 +21,9 @@ const BRAND_GLYPHS: Record<
 const ROW_CLASS = cn(
   tokens.overrides["footer-link"],
   tokens.overrides["footer-link-hover"],
+  // focus-ring-inline first, for its rounded corners; focus-ring-dark's white
+  // outline then wins the colour via twMerge.
+  tokens.overrides["focus-ring-inline"],
   tokens.overrides["focus-ring-dark"],
 );
 
@@ -43,7 +46,9 @@ export function SiteFooter() {
     >
       <Container>
         <div className={tokens.layout["footer-grid"]}>
-          <div className="flex flex-col items-start gap-4">
+          {/* Full width on phones, so the three link columns pair up below it
+              instead of stacking into one long column. */}
+          <div className="col-span-2 flex flex-col items-start gap-4 md:col-span-1">
             <p className={tokens.overrides["wordmark-dark"]}>
               {FOOTER.brand.wordmark}
             </p>

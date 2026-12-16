@@ -19,28 +19,28 @@ const LOGOS: Readonly<Record<string, StaticImageData>> = {
 
 export const TRUST_BAR = {
   intro: "Clients and products I've shipped",
-  // Order mirrors WORK.projects; Shosho (no case study) goes last. Crowe
+  // Order mirrors WORK.projects; Shosho (no case study) goes last. Each logo
+  // with a case study jumps to #work; Shosho has none, so it is not a link. Crowe
   // MacKay and Greenapex are absent on purpose — no approved mark, and an
   // ex-employer is not a client. Sizes are measured per logo, not guessed —
   // see TrustMarkSize in types.ts.
   marks: [
     {
       name: "MokoBoko",
-      href: "https://mokoboko.xyz",
+      href: "#work",
       logo: mokobokoLogo,
       size: "lg",
     },
-    { name: "Fiskil", href: "https://www.fiskil.com", logo: LOGOS.fiskil },
-    { name: "Lantern", href: "https://withlantern.com", logo: LOGOS.lantern },
+    { name: "Fiskil", href: "#work", logo: LOGOS.fiskil },
+    { name: "Lantern", href: "#work", logo: LOGOS.lantern },
     {
       name: "Wingie",
-      href: "https://www.wingie.com",
+      href: "#work",
       logo: LOGOS.wingie,
       size: "sm",
     },
     {
       name: "Shosho",
-      href: "https://shosho.design",
       logo: LOGOS.shosho,
       size: "sm",
     },

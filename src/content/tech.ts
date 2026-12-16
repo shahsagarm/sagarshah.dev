@@ -56,7 +56,7 @@ export const TECH = {
     eyebrow: "Stack",
     heading: "The tools I reach for.",
     subhead:
-      "A decade of picking things up and putting a few down. These are the ones I'd be happy to be judged on.",
+      "Years of picking things up and putting a few down. These are the ones I'd be happy to be judged on.",
   },
   groups: [
     {

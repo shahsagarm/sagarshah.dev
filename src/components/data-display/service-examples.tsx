@@ -24,7 +24,9 @@ const SLIDE = "md:motion-safe:hand-back";
 
 // The wireframe draws one box per button, so it always matches the card.
 const CARD_ACTIONS = [
-  { ...HERO.primary, variant: "primary" },
+  // Outlined, not dark: the header's dark button is on screen here too, so
+  // this card does not add a second one.
+  { ...HERO.primary, variant: "secondary" },
   { ...HERO.secondary, variant: "secondary" },
 ] as const;
 
@@ -134,14 +136,14 @@ function WishList() {
           <Text
             as="li"
             key={layer.wish}
-            variant="title-md"
+            variant="body-md"
             tone="body"
             className={cn(
               "flex items-center gap-3 px-6 py-4",
               index > 0 && tokens.overrides["rough-divider"],
             )}
           >
-            <Icon icon={Square} size="md" />
+            <Icon icon={Square} size="sm" />
             {layer.wish}
           </Text>
         ))}
@@ -239,7 +241,7 @@ function Wireframe() {
           <span
             key={action.href}
             className={cn(
-              "flex h-10 items-center justify-center",
+              "flex h-11 items-center justify-center",
               tokens.overrides["wireframe-box"],
             )}
           >

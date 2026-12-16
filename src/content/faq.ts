@@ -35,7 +35,7 @@ export const FAQ = {
       id: "design",
       question: "I don't have a designer. Is that a problem?",
       answer:
-        "No. Send a Figma file and it comes back as pixel-perfect code. No Figma? I'll put a clickable wireframe in front of you within a day, then build the real thing from your existing components.",
+        "No. Without a Figma file, I'll put a clickable wireframe in front of you within a day, then build the real thing from your existing components.",
     },
     {
       id: "stack",
@@ -47,13 +47,19 @@ export const FAQ = {
       id: "timezone",
       question: "Where are you based, and will our hours overlap?",
       answer:
-        "Ahmedabad, India — IST (UTC+5:30). That's a full working day with Europe, mornings with Australia, and the start of the day with the US East Coast. Slack and email day to day, calls when a call is faster.",
+        "Ahmedabad, India — IST\u00A0(UTC+5:30). That's a full working day with Europe, mornings with Australia, and the start of the day with the US East Coast. Slack and email day to day, calls when a call is faster.",
     },
     {
       id: "getting-started",
       question: "Are you free, and how do we start?",
-      answer:
-        "Yes, I'm taking on new work right now. Email reachsagarshah@gmail.com with what you're building and when you need it — if it's a fit, you get a plan and a timeline back; if it isn't, I'll say so.",
+      answer: [
+        "Yes, I'm taking on new work right now. Email ",
+        {
+          text: "reachsagarshah@gmail.com",
+          href: "mailto:reachsagarshah@gmail.com",
+        },
+        " with what you're building and when you need it — if it's a fit, you get a plan and a timeline back; if it isn't, I'll say so.",
+      ],
     },
   ],
 } as const satisfies FaqContent;

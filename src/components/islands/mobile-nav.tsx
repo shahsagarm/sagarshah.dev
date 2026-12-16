@@ -115,29 +115,34 @@ export function MobileNav({
           <div className="flex-1 overflow-y-auto overscroll-contain">
             {/* justify-end: everything to tap sits near the thumb. */}
             <Container className="flex min-h-full flex-col justify-end gap-6 py-6">
-              <ul>
-                {links.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      className={cn(
-                        tokens.typographyResponsive["title-lg"],
-                        tokens.overrides["text-muted"],
-                        tokens.overrides["focus-ring-inline"],
-                        "flex min-h-14 items-center",
-                      )}
-                    >
-                      {/* Same .nav-label hook as the desktop nav: globals.css
+              {/* Its own <nav> and role="list": the page behind is inert while
+                  the menu is open, and Safari/VoiceOver drops list semantics
+                  from a styled <ul> without the role. */}
+              <nav>
+                <ul role="list">
+                  {links.map((link) => (
+                    <li key={link.href}>
+                      <a
+                        href={link.href}
+                        className={cn(
+                          tokens.typographyResponsive["title-lg"],
+                          tokens.overrides["text-muted"],
+                          tokens.overrides["focus-ring-inline"],
+                          "flex min-h-14 items-center",
+                        )}
+                      >
+                        {/* Same .nav-label hook as the desktop nav: globals.css
                           highlights the label of the section in view. That
                           reaches into the dialog because it is still a child of
                           <body> even while painting in the top layer, and the
                           scroll lock freezes the highlight on the right
                           section. */}
-                      <span className="nav-label">{link.label}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
+                        <span className="nav-label">{link.label}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
 
               <div className="flex flex-col gap-3">
                 <a

@@ -27,9 +27,15 @@ export function Faq() {
             tokens.overrides["hairline-top"],
           )}
         >
-          {FAQ.items.map((item) => (
+          {/* The first answer starts open: it is the how-we-work promise, the
+              one reassurance a visitor needs just before Contact. */}
+          {FAQ.items.map((item, index) => (
             <li key={item.id}>
-              <FaqItem item={item} groupName={FAQ.groupName} />
+              <FaqItem
+                item={item}
+                groupName={FAQ.groupName}
+                open={index === 0}
+              />
             </li>
           ))}
         </ul>

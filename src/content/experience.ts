@@ -34,9 +34,9 @@ export const EXPERIENCE = {
       startISO: "2021-11",
       endISO: "present",
       summary:
-        "Ship front ends, APIs and AI features for MokoBoko, Fiskil, Lantern, Shosho and Crowe MacKay LLP.",
+        "Ship front ends, APIs and AI features for MokoBoko, Fiskil, Lantern, Shosho and Crowe\u00A0MacKay\u00A0LLP.",
       bullets: [
-        "Ship production front ends and APIs for clients including MokoBoko, Fiskil, Lantern, Shosho and Crowe MacKay LLP.",
+        "Ship production front ends and APIs for clients including MokoBoko, Fiskil, Lantern, Shosho and Crowe\u00A0MacKay\u00A0LLP.",
         "Own features end to end — typed React and Next.js interfaces, the Node and Go services behind them, and the shared component libraries that keep them consistent.",
         "Build the AI layer alongside the product — tool-calling agents and streaming chat for Lantern, an AI docs assistant and MCP server for Fiskil — on the Claude and OpenAI APIs.",
         "Turn Figma files into pixel-perfect, accessible interfaces, and build the interface anyway when there is no designer.",

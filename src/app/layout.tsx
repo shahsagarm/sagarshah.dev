@@ -7,6 +7,8 @@ import { SkipLink } from "@/components/primitives/skip-link";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { SiteHeader } from "@/components/sections/site-header";
 import { SITE } from "@/content/site";
+import * as tokens from "@/design/tokens";
+import { cn } from "@/lib/cn";
 import { buildFaqGraph, buildPersonGraph, jsonLdScript } from "@/lib/json-ld";
 
 import { fontDisplay, fontMono, fontSans } from "./fonts";
@@ -85,7 +87,11 @@ export default function RootLayout({
         <SiteHeader />
         {/* tabIndex={-1}: without it the skip link moves the scroll position but
             leaves focus on body, so the next Tab returns to the header. */}
-        <main id="main" tabIndex={-1} className="flex-1">
+        <main
+          id="main"
+          tabIndex={-1}
+          className={cn("flex-1", tokens.overrides["skip-target"])}
+        >
           {children}
         </main>
         <SiteFooter />

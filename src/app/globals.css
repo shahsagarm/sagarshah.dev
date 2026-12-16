@@ -17,7 +17,9 @@
   --animate-fade-in: fade-in 200ms ease-out;
   --animate-fade-out: fade-out 150ms ease-in;
   --animate-marquee: marquee 32s linear infinite;
-  --animate-terminal-blink: terminal-blink 1.2s step-end infinite;
+  /* 4 blinks, then still: endless blinking breaks WCAG 2.2.2 (no way to
+     pause it). */
+  --animate-terminal-blink: terminal-blink 1.2s step-end 4;
   --animate-icon-pop: icon-pop 250ms ease-out;
 }
 
@@ -292,7 +294,9 @@ body:has(dialog[open]) {
    grows from the left as the band passes the midline.
 
    Guard shape per PHASE-13 step 11: everything, base declarations included,
-   sits inside the media + supports pair. timeline-scope is the feature tested
+   sits inside the media + supports pair — except the body timeline-scope and
+   the hero-in-view flag, in their own @supports block below, because they
+   move nothing. timeline-scope is the feature tested
    because it is the weakest-supported piece in play (Chromium 116+, Safari
    26+, Firefox not yet) — testing animation-timeline alone would admit an
    engine that cannot scope names and would then light nothing while also
@@ -310,19 +314,6 @@ body:has(dialog[open]) {
    inherited, so the two can never drift. */
 @media not (prefers-reduced-motion: reduce) {
   @supports (timeline-scope: --nav-services) {
-    /* One declaration for every name on the page: a second timeline-scope on
-       body would replace this one, not add to it. */
-    body {
-      timeline-scope:
-        --hero-photo,
-        --hero-status,
-        --nav-services,
-        --nav-work,
-        --nav-about,
-        --nav-experience,
-        --nav-testimonials;
-    }
-
     /* 50% + 50% zeroes the window; the scrubbed range is still the band's own
        height (top edge reaches the midline -> bottom edge leaves it), so
        progress is defined for any non-empty band. */
@@ -415,14 +406,11 @@ body:has(dialog[open]) {
        behind the header, not off the top of the screen.
 
        Nothing here runs without scroll timelines, with reduced motion, or on
-       the 404 page, which has no hero. The header then has its line and its
-       dark button from the start, and no photo. */
+       the 404 page, which has no hero: the header then has its line from the
+       start and no photo. The dark-button switch (hero-in-view) is not in this
+       block — see the @supports block after it. */
     .hero-photo {
       view-timeline: --hero-photo;
-      view-timeline-inset: 4rem 0;
-    }
-    .hero-status {
-      view-timeline: --hero-status;
       view-timeline-inset: 4rem 0;
     }
 
@@ -435,19 +423,6 @@ body:has(dialog[open]) {
       animation: header-line linear backwards;
       animation-timeline: --hero-photo;
       animation-range: exit calc(var(--spacing) * -12) exit 0%;
-    }
-
-    /* Not on .site-header: Safari 26 drops the line's fade when the same
-       element also animates a custom property. */
-    @keyframes hero-in-view {
-      from,
-      to {
-        --hero-in-view: 1;
-      }
-    }
-    .site-header-row {
-      animation: hero-in-view linear backwards;
-      animation-timeline: --hero-status;
     }
 
     @keyframes brand-name {
@@ -476,6 +451,46 @@ body:has(dialog[open]) {
       animation-timeline: --hero-photo;
       animation-range: exit 0% exit calc(var(--spacing) * 12.5);
     }
+  }
+}
+
+/* The hero-in-view flag moves nothing: it only tells the header whether the
+   hero's own dark button is still on screen, so the header's button can stay
+   outlined (hidden on phones) until it is gone. So it runs with reduced motion
+   too — inside the media block above, reduced-motion users got two dark
+   buttons with the same target on the first screen. The 404 page has no hero,
+   so its header button is dark from the start.
+
+   One timeline-scope declaration for every name on the page lives here too: a
+   second timeline-scope on body would replace this one, not add to it. */
+@supports (timeline-scope: --nav-services) {
+  body {
+    timeline-scope:
+      --hero-photo,
+      --hero-status,
+      --nav-services,
+      --nav-work,
+      --nav-about,
+      --nav-experience,
+      --nav-testimonials;
+  }
+
+  .hero-status {
+    view-timeline: --hero-status;
+    view-timeline-inset: 4rem 0;
+  }
+
+  /* Not on .site-header: Safari 26 drops the line's fade when the same
+     element also animates a custom property. */
+  @keyframes hero-in-view {
+    from,
+    to {
+      --hero-in-view: 1;
+    }
+  }
+  .site-header-row {
+    animation: hero-in-view linear backwards;
+    animation-timeline: --hero-status;
   }
 }
 

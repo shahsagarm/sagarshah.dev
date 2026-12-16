@@ -10,8 +10,8 @@ export type CardProps = {
   surface: CardSurface;
   as?: CardElement;
   id?: string;
-  // Padding differences ride here: the cta band is this same muted surface
-  // at p-12 — twMerge lets the later p-* win.
+  // Padding differences ride here: project cards drop to p-4 on phones —
+  // twMerge lets the later p-* win.
   className?: string;
   children: ReactNode;
 };

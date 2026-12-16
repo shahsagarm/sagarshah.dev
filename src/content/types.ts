@@ -112,7 +112,6 @@ export interface SiteContent {
   readonly availability: Availability;
   readonly social: readonly SocialLink[];
   readonly repoUrl: `https://${string}`;
-  readonly figmaTemplateUrl: `https://${string}`;
   readonly skipLinkLabel: string;
   readonly mainLandmarkLabel: string;
   readonly notFound: NotFoundContent;
@@ -168,7 +167,8 @@ export type TrustMarkSize = "sm" | "md" | "lg";
 
 export interface TrustMark {
   readonly name: string;
-  readonly href?: `https://${string}`;
+  // In-page only: a logo jumps to the work, not away to the client's homepage.
+  readonly href?: `#${SectionId}`;
   readonly logo?: StaticImageData;
   readonly size?: TrustMarkSize;
 }
@@ -323,7 +323,8 @@ export interface TestimonialsContent {
 export interface FaqItem {
   readonly id: string;
   readonly question: string;
-  readonly answer: string;
+  // Rich only where an answer needs a link (an email address you can click).
+  readonly answer: string | RichParagraph;
 }
 
 export interface FaqContent {
@@ -347,7 +348,6 @@ export interface CtaContent {
   readonly heading: string;
   readonly subhead: string;
   readonly primary: LinkItem;
-  readonly secondary: LinkItem;
   readonly contactsLead: string;
   readonly contacts: readonly ContactRow[];
 }

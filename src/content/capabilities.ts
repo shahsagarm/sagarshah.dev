@@ -6,15 +6,14 @@ export const CAPABILITIES = {
     id: "services",
     eyebrow: "Services",
     heading: "What you can hand me.",
-    subhead:
-      "AI features, the product around them, or just the half you are missing. All three work.",
+    subhead: "AI features, a whole product, or code from your designs.",
   },
   items: [
     {
       id: "ai",
-      title: "AI features that survive users",
+      title: "AI features built on your data",
       summary:
-        "Answers from your data instead of guessing, with spend limits in place before launch.",
+        "Answers with sources instead of guesses, and spend limits in place before launch.",
       body: "Chat that streams, agents that call your tools, retrieval that answers from your data instead of guessing, and long jobs that keep running after the tab closes. Built on the Claude and OpenAI APIs, with evaluations and spend limits in place before launch, not after the first bill.",
       handLabel: "You hand me your documents",
       backLabel: "You get back answers, with sources",
@@ -52,7 +51,7 @@ export const CAPABILITIES = {
       step: "Searched the resume",
       answerLabel: "Answer:",
       answer:
-        "Yes. Tool-calling agents and streaming chat for Lantern, and an AI docs assistant with an MCP server for Fiskil.",
+        "Yes. Tool-calling agents for Lantern, and an AI docs assistant for Fiskil.",
       sourceLead: "Source:",
       source: { label: "resume, page 1", href: SITE.resume.href },
     },

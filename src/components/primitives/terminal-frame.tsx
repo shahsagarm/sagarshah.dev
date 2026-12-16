@@ -35,12 +35,12 @@ const GLYPH_TONE: Record<TerminalLineKind, string> = {
 };
 
 // Streaming pace. Prompts type at human speed; output streams like tool
-// output. ~6.7s total for the hero content, ending on the blinking cursor.
+// output. ~5.9s total for the hero content, ending on the blinking cursor.
 // Timing travels as inline custom properties (read by the typewriter-*
 // utilities in globals.css), which Tailwind never needs to see — so no class
 // ladder and no line-count cap.
 const TYPE_MS: Record<TerminalLineKind, number> = {
-  prompt: 55,
+  prompt: 30,
   result: 18,
   branch: 18,
   status: 18,

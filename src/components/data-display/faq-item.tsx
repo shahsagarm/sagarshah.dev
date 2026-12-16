@@ -9,9 +9,10 @@ import { cn } from "@/lib/cn";
 export type FaqItemProps = {
   item: FaqItemData;
   groupName: string;
+  open?: boolean;
 };
 
-export function FaqItem({ item, groupName }: FaqItemProps) {
+export function FaqItem({ item, groupName, open }: FaqItemProps) {
   return (
     // The shared name attribute IS the accordion: the browser itself closes
     // the open sibling. Browsers that do not know the attribute simply allow
@@ -19,6 +20,7 @@ export function FaqItem({ item, groupName }: FaqItemProps) {
     // lives in globals.css (::details-content), not here.
     <details
       name={groupName}
+      open={open}
       className={cn("group", tokens.overrides["hairline-bottom"])}
     >
       {/* list-none removes the native disclosure triangle; the rotating
@@ -34,7 +36,7 @@ export function FaqItem({ item, groupName }: FaqItemProps) {
         {/* span, not a heading: a heading inside summary makes screen readers
             announce "heading" and "button" back to back and report the open
             state unreliably. */}
-        <Text as="span" variant="title-sm">
+        <Text as="span" variant="title-sm" className="text-pretty">
           {item.question}
         </Text>
         {/* Wrapper span carries the rotation because Icon exposes no className. */}
@@ -45,8 +47,29 @@ export function FaqItem({ item, groupName }: FaqItemProps) {
       {/* Padding, never margin: the answer sits inside the clipped, animated
           box, and a margin can escape that box and make the text jump when
           the slide finishes. */}
-      <Text variant="body-md" className="px-1 pb-5">
-        {item.answer}
+      {/* max-w-lg: the list is 768px wide, which runs ~90 characters a line.
+          A link is a raw <a>, never Link: Link would announce "(opens in a new
+          tab)" for a mail handoff. */}
+      <Text variant="body-md" className="max-w-lg px-1 pb-5 text-pretty">
+        {typeof item.answer === "string"
+          ? item.answer
+          : item.answer.map((segment) =>
+              typeof segment === "string" ? (
+                segment
+              ) : (
+                <a
+                  key={segment.href}
+                  href={segment.href}
+                  className={cn(
+                    tokens.overrides["contact-link"],
+                    tokens.overrides["link-hover"],
+                    tokens.overrides["focus-ring-inline"],
+                  )}
+                >
+                  {segment.text}
+                </a>
+              ),
+            )}
       </Text>
     </details>
   );

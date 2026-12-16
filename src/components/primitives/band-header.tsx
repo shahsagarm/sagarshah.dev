@@ -1,4 +1,3 @@
-import { Badge } from "@/components/primitives/badge";
 import { Text } from "@/components/primitives/text";
 import type { SectionId } from "@/content/types";
 import { cn } from "@/lib/cn";
@@ -24,10 +23,13 @@ export function BandHeader({
   className,
 }: BandHeaderProps) {
   return (
-    // Centred on purpose: the pill's own padding starts its text ~12px inside
-    // its edge, so a left-aligned pill looks misaligned with the heading below.
+    // The eyebrow is plain text, not a pill: it is the band's own name, as in
+    // the footer's Sections column, and a grey pill on every band only added a
+    // box.
     <div className={cn("flex flex-col items-center text-center", className)}>
-      <Badge>{eyebrow}</Badge>
+      <Text variant="body-sm" tone="body">
+        {eyebrow}
+      </Text>
       <Text
         as="h2"
         id={headingId(id)}
@@ -37,7 +39,7 @@ export function BandHeader({
         {heading}
       </Text>
       {subhead ? (
-        <Text variant="body-md" className="mt-4 max-w-2xl text-pretty">
+        <Text variant="body-md" className="mt-4 max-w-2xl text-balance">
           {subhead}
         </Text>
       ) : null}

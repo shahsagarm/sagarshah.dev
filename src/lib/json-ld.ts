@@ -55,7 +55,17 @@ export function buildFaqGraph(): JsonLdGraph {
     mainEntity: FAQ.items.map((item) => ({
       "@type": "Question",
       name: item.question,
-      acceptedAnswer: { "@type": "Answer", text: item.answer },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text:
+          typeof item.answer === "string"
+            ? item.answer
+            : item.answer
+                .map((segment) =>
+                  typeof segment === "string" ? segment : segment.text,
+                )
+                .join(""),
+      },
     })),
   };
 }

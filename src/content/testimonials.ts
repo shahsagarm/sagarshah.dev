@@ -14,6 +14,16 @@ export const TESTIMONIALS = {
   },
   items: [
     {
+      id: "joe-matkin",
+      name: "Joe Matkin",
+      title: "Freelancer",
+      quote:
+        "Sagar was extremely easy and pleasant to work with and he truly cares about the project being a success. Sagar has a high level of knowledge and was able to work on my MERN stack application without any issues.",
+      // Initials, never a grey placeholder photo — a stock silhouette next to
+      // a real quote undermines it.
+      avatar: { initials: "JM", tone: "violet" },
+    },
+    {
       id: "krisztian-gyuris",
       name: "Krisztian Gyuris",
       title: "Founder, inboxgenie.io",
@@ -28,16 +38,6 @@ export const TESTIMONIALS = {
       quote:
         "Great guy, highly recommended for any COMPLEX front-end development job! His skills are top-notch and he will be an amazing addition to any team.",
       avatar: { src: eugenAvatar, alt: "" },
-    },
-    {
-      id: "joe-matkin",
-      name: "Joe Matkin",
-      title: "Freelancer",
-      quote:
-        "Sagar was extremely easy and pleasant to work with and he truly cares about the project being a success. Sagar has a high level of knowledge and was able to work on my MERN stack application without any issues.",
-      // Initials, never a grey placeholder photo — a stock silhouette next to
-      // a real quote undermines it.
-      avatar: { initials: "JM", tone: "violet" },
     },
   ],
 } as const satisfies TestimonialsContent;

@@ -25,9 +25,9 @@ export default function Home() {
       <Services />
       <Work />
       <About />
-      <TechStack />
-      <Experience />
       <Testimonials />
+      <Experience />
+      <TechStack />
       <Faq />
       <CtaBand />
     </>
