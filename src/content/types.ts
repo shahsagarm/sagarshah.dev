@@ -167,8 +167,7 @@ export type TrustMarkSize = "sm" | "md" | "lg";
 
 export interface TrustMark {
   readonly name: string;
-  // In-page only: a logo jumps to the work, not away to the client's homepage.
-  readonly href?: `#${SectionId}`;
+  readonly href?: `https://${string}`;
   readonly logo?: StaticImageData;
   readonly size?: TrustMarkSize;
 }
