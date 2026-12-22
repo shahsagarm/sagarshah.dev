@@ -21,8 +21,9 @@
   /* For the hero headline only: tighter than tracking-tight (-0.025em), and
      never tighter than this. tracking-tighter (-0.05em) stays banned. */
   --tracking-display: -0.04em;
-  /* The one lifted surface, the hero's email pill: a hairline of shadow under
-     it and a wide soft one far below. Tinted with gray-900, not black. */
+  /* A lifted surface: the hero's email pill at rest, and a product card while
+     it is pointed at. A hairline of shadow under it and a wide soft one far
+     below. Tinted with gray-900, not black. */
   --shadow-float:
     0 1px 2px rgb(16 24 40 / 0.04), 0 16px 36px -22px rgb(16 24 40 / 0.28);
   /* A feathered patch of the page colour behind small text that sits on the
@@ -317,6 +318,32 @@
   }
 }
 
+/* Work: for the page's first four seconds a product screenshot is skipped (not
+   drawn, so not fetched) unless its box reaches the screen. After that it is
+   an ordinary loading="lazy" picture, fetched well ahead of the reader.
+   Both halves are measured:
+   - loading="lazy" alone: Chrome fetches a lazy picture from far away. In
+     Lighthouse's phone profile all four screenshots loaded with the first
+     screen, 63 KB competing with its fonts and scripts.
+   - content-visibility: auto alone: the file is only requested when the box
+     is about 30px from the screen, so every screenshot was seen arriving.
+   The box MUST get its size from elsewhere (aspect-ratio in project-card.tsx):
+   skipped content has no size, and a box that grew when its picture arrived
+   would move the page under the reader.
+   The reduced-motion rule at the end of this file zeroes durations, not
+   delays, so the switch still happens at four seconds; it moves nothing. An
+   engine that cannot animate content-visibility keeps auto. */
+@keyframes shot-wake {
+  to {
+    content-visibility: visible;
+  }
+}
+
+@utility shot-defer {
+  content-visibility: auto;
+  animation: shot-wake 1ms linear 4s forwards;
+}
+
 /* hero-in-view: applies while the hero's own button and "available" row are on
    screen or still to come. The header's row sets --hero-in-view from a scroll
    timeline (search for it below), and everything inside the row can read it.
@@ -360,12 +387,13 @@ html {
      1280px wide (phones, tablets and laptops do not change), 18px at 1920,
      20px at 2560, and at most 24px (3840 and up).
      - % and not px, so a larger default font size in the browser still wins.
-     - 1.8vh is the height limit: 100vh / 1.8 is about 55.7rem of page on the
-       first screen. The header and hero measure 42.6rem, so wherever the page
+     - 1.8vh is the height limit: 100vh / 1.8 is about 55.6rem of page on the
+       first screen. The header and hero measure 41.6rem, and Work's heading
+       and the address lines of its cards end at 49.2rem, so wherever the page
        grows (from about 890px tall) the first screen still shows the whole
-       hero and the first 13rem of Work under it. On a wide but short window
-       the page grows less. Re-measure if the hero gets taller, and when Work
-       is redesigned.
+       hero, Work's heading and the first 6rem of its screenshots. On a wide
+       but short window the page grows less. Re-measure if the hero or the top
+       of Work gets taller.
      - rem in a media query always means the browser's default size, so no
        breakpoint moves.
      - Smooth on purpose, not steps: steps at 1920 and 2560 sit on the usual
@@ -393,9 +421,8 @@ body:has(dialog[open]) {
    view-timeline-inset 50% 50% collapses the detection window to the
    viewport's vertical midline, so a timeline is in range exactly while its
    band straddles the middle of the screen. Bands stack flush, so at most one
-   link is ever lit — and none is while hero, the client logo band, stack, faq
-   or contact hold the midline: those have no nav link, and all-grey there is
-   correct.
+   link is ever lit — and none is while hero, stack, faq or contact hold the
+   midline: those have no nav link, and all-grey there is correct.
 
    timeline-scope sits on body because the sections live in <main> and the
    labels in <header> — including inside the mobile dialog, which paints in

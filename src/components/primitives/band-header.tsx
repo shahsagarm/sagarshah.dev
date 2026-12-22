@@ -9,7 +9,7 @@ export const headingId = (id: SectionId): `${SectionId}-heading` =>
 
 export type BandHeaderProps = {
   id: SectionId;
-  eyebrow: string;
+  eyebrow?: string;
   heading: string;
   subhead?: string;
   className?: string;
@@ -22,6 +22,26 @@ export function BandHeader({
   subhead,
   className,
 }: BandHeaderProps) {
+  // No eyebrow means a redesigned band: the heading at the left edge and its
+  // sentence at the right edge of the same line, or under it where the two do
+  // not fit. The centred form below is the old look, and goes with the last
+  // band that still has a label.
+  if (!eyebrow) {
+    return (
+      <div
+        className={cn(
+          "flex flex-wrap items-baseline justify-between gap-x-12 gap-y-2",
+          className,
+        )}
+      >
+        <Text as="h2" id={headingId(id)} variant="display-lg">
+          {heading}
+        </Text>
+        {subhead ? <Text variant="body-md">{subhead}</Text> : null}
+      </div>
+    );
+  }
+
   return (
     // The eyebrow is plain text, not a pill: it is the band's own name, as in
     // the footer's Sections column, and a grey pill on every band only added a

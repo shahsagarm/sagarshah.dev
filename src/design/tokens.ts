@@ -92,10 +92,6 @@ export const overrides = {
   // gray-500 on white measures 4.84:1 — it only just passes the WCAG AA
   // contrast minimum (4.5:1). For text smaller than 14px use gray-700 (10.3:1).
   "caption-muted": "text-xs font-medium leading-snug text-gray-700",
-  // Stands in for a client logo that has no file. White like the logos next
-  // to it: the band it sits on is black, where gray-500 is 4.1:1 and fails.
-  "trust-wordmark":
-    "font-display text-lg font-semibold tracking-tight text-white",
   // The greeting is the first line of the <h1>, so it has to undo every part of
   // display-xl it sits inside: face, size, weight, tracking and ink.
   "hero-greeting":
@@ -105,8 +101,8 @@ export const overrides = {
   "hero-subhead": "text-lg md:text-xl font-normal leading-normal text-gray-600",
   "hero-rule": "h-0.5 w-16 rounded-full bg-gray-300",
   "hero-divider": "h-4 w-px bg-gray-300",
-  // The page's one lifted surface. On phones it is a two-row card, so the
-  // corner is 32px there and a full pill from sm.
+  // The page's one surface that is lifted at rest. On phones it is a two-row
+  // card, so the corner is 32px there and a full pill from sm.
   "reach-pill":
     "rounded-4xl sm:rounded-full border border-gray-200 bg-white shadow-float",
   // wrap-anywhere: with a bigger default font in the browser the address is
@@ -186,11 +182,27 @@ export const overrides = {
   // touch-target rule (WCAG 2.5.5). Anything tappable uses this 44px version.
   "button-icon-touch":
     "inline-flex items-center justify-center size-11 rounded-full text-ink",
-  "browser-frame": "rounded-lg border border-gray-200 overflow-hidden",
-  "browser-frame-bar": "h-9 bg-gray-50 border-b border-gray-200 px-3",
-  "browser-frame-dot": "size-2.5 rounded-full bg-gray-300",
-  "browser-frame-url":
-    "h-5 rounded-md bg-white border border-gray-200 font-mono text-xs text-gray-700",
+  // The slim line on top of a product card: a green dot and the live address.
+  "address-strip": "h-10 border-b border-gray-200 px-4",
+  // 12px, so gray-700 and not the body grey (10.3:1 on white). Ink while the
+  // card is pointed at or holds keyboard focus.
+  "address-text":
+    "font-mono text-xs font-normal text-gray-700 transition-colors group-hover:text-ink group-has-focus-visible:text-ink",
+  // Behind a screenshot until its file arrives.
+  "shot-tint": "bg-gray-100",
+  // A card lying on its side has its screenshot in the first of three columns;
+  // this line closes that column.
+  "project-window-wide": "xl:border-r xl:border-gray-200",
+  // A product card answers the pointer and the keyboard the same way: it lifts
+  // 4px and takes the email pill's shadow. has-focus-visible and not
+  // focus-within: a mouse click focuses the link too, and the card would still
+  // be lifted when the visitor came back from the new tab. The lift is for
+  // people who have not asked for reduced motion; the shadow is for everyone.
+  "project-card-hover":
+    "transition duration-300 ease-out-expo group-hover:shadow-float motion-safe:group-hover:-translate-y-1 group-has-focus-visible:shadow-float motion-safe:group-has-focus-visible:-translate-y-1",
+  // The card's link is clickable across the whole card, so link-hover's grey
+  // would dim its label whenever the pointer is anywhere on the card.
+  "project-link-hover": "hover:text-ink",
   // The header's button on top of button-primary. While the hero still shows
   // its own dark button this one is only outlined, so the first screen has one
   // dark button, not two with the same target. hero-in-view is defined in
@@ -225,7 +237,8 @@ export const overrides = {
   "avatar-tone-violet": "bg-violet-600 text-white",
   "avatar-tone-emerald": "bg-emerald-400 text-neutral-900",
   // A still halo, not a pulse: the one pulse on the page is the globe's marker,
-  // and that stops after three beats.
+  // and that stops after three beats. Also the dot before a product's address:
+  // green means live right now, wherever it appears.
   "availability-dot":
     "size-2 rounded-full bg-emerald-500 ring-3 ring-emerald-500/20",
   "availability-dot-muted": "size-2 rounded-full bg-gray-400",
@@ -242,25 +255,6 @@ export const overrides = {
   "tech-logo-wide": "h-6 w-auto",
   "tech-logo-narrow": "h-10 w-auto",
   "tech-logo-slot": "flex size-10 shrink-0 items-center justify-center",
-  // Trust-bar logos are sized per logo, not by shape — see TrustMarkSize in
-  // content/types.ts. 24px is the base; 20px pulls back the two tight crops,
-  // 28px lifts the padded one. Change one, re-measure all three.
-  "client-logo": "h-6 w-auto object-contain",
-  "client-logo-sm": "h-5 w-auto object-contain",
-  "client-logo-lg": "h-7 w-auto object-contain",
-  // Turns the logo files white for the black band they sit on. The files are
-  // drawn in one grey (106,114,130). brightness and contrast stretch that grey
-  // down to black while white stays white, grayscale drops the blue tint, and
-  // invert swaps the two ends: the grey comes out white, and any white or
-  // light grey part inside a logo comes out black. Measured on the band: the
-  // grey lands at 252 of 255, which is 19.3:1 against neutral-950.
-  // brightness-0 invert would be shorter, but it paints those inner white
-  // parts white as well, so a two-tone icon would become one solid shape.
-  // Tailwind applies the four in this order whatever order they are written.
-  "client-logo-on-dark": "brightness-70 contrast-265 grayscale invert",
-  // White at rest, dimmed on hover, the same step as wordmark-hover. Opacity
-  // and not a second filter: the filter above already ends at white.
-  "client-logo-hover": "transition-opacity hover:opacity-75",
   // These are wide wordmarks, so height alone is not enough — greenapex would
   // render 142px wide next to a 91px dotnpixel. object-left keeps each one
   // flush with the card edge.

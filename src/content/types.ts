@@ -46,7 +46,8 @@ export type AvatarSource = Photo | InitialsAvatar;
 
 export interface BandHeaderContent {
   readonly id: SectionId;
-  readonly eyebrow: string;
+  // Only bands still in the old look have one; a redesigned band has none.
+  readonly eyebrow?: string;
   readonly heading: string;
   readonly subhead?: string;
 }
@@ -140,23 +141,6 @@ export interface HeroContent {
   readonly secondary: LinkItem;
   readonly location: string;
   readonly portrait: Photo;
-}
-
-// Logo files crop very differently — shosho is edge-to-edge letters, wingie
-// has tall padding — so equal file height does not look equal on screen. Each
-// mark's size is measured by eye, not computed.
-export type TrustMarkSize = "sm" | "md" | "lg";
-
-export interface TrustMark {
-  readonly name: string;
-  readonly href?: `https://${string}`;
-  readonly logo?: StaticImageData;
-  readonly size?: TrustMarkSize;
-}
-
-export interface TrustBarContent {
-  readonly intro: string;
-  readonly marks: readonly TrustMark[];
 }
 
 export type CapabilityId = "ai" | "product" | "design";

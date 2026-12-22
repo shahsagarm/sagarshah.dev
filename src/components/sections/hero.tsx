@@ -49,7 +49,7 @@ export function Hero() {
       id="hero"
       surface="canvas"
       labelledBy={headingId("hero")}
-      className="globe-frame relative pt-12 pb-10 md:pt-16 md:pb-12"
+      className="globe-frame relative pt-12 pb-10 md:pt-16 md:pb-8"
     >
       <Globe />
       {/* relative: the globe is positioned, so without it the dots would paint
