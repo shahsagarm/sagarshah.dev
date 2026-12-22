@@ -81,7 +81,7 @@ components:
 
 sagarshah.dev is one page: nine in-page bands composed in fixed order in `src/app/page.tsx`, a header above them, and a dark footer that closes the scroll. The look is "Quiet globe": a very light cool-grey page, near-black ink, grey support text, white cards with a hairline and a soft shadow, pill controls, and **emerald as the only accent**, kept for "live" signals (availability, Ahmedabad on the hero's globe, and the dot before each product's address). Display type is **Bricolage Grotesque** at `font-semibold`; everything else is **Geist**; addresses and measurements (the email address, the location label, the product addresses) are **Geist Mono**.
 
-> **Redesign in progress (22 Dec 2026).** The shared settings, the header, the hero and Work follow this look. Services, About, Testimonials, Experience, Stack, FAQ, Contact, the footer, the phone menu and the 404 and error pages still carry their old layouts on top of the new settings; each is redesigned in its own session. Their sections below describe them as they are today. Their small labels above the headings go when they are redesigned. The black band of client logos that sat under Work was removed with Work's redesign: with the products right under the hero, four of its five logos repeated the cards above it.
+> **Redesign in progress (22 Dec 2026).** The shared settings, the header, the hero, Work and Services follow this look. About, Testimonials, Experience, Stack, FAQ, Contact, the footer, the phone menu and the 404 and error pages still carry their old layouts on top of the new settings; each is redesigned in its own session. Their sections below describe them as they are today. Their small labels above the headings go when they are redesigned. The black band of client logos that sat under Work was removed with Work's redesign: with the products right under the hero, four of its five logos repeated the cards above it.
 
 The page is light-only: `colorScheme` is hard-set to light, there is no dark mode and no `dark:` utility anywhere in `src/`. **One dark surface** exists — the footer, which closes the page. Adding a second needs a reason as strong as that.
 
@@ -95,8 +95,8 @@ Every colour is a stock Tailwind v4 palette entry, used via `bg-`, `text-`, `bor
 
 - **Action ladder** — `ink` rest, `gray-800` hover, `gray-700` press. Press sits one step past hover because a press state that matches hover is invisible while the pointer is on the button.
 - **Ink / body / muted** — `ink` headlines, `gray-600` running and support text, `gray-500` secondary text (usage rules below).
-- **Surfaces** — `gray-50` the page, under every band; `white` cards and the hero's email pill; `gray-100` pills, avatars and the tint behind a product screenshot until its file arrives; `neutral-100` the Services chat bubble (no grey card renders today); `neutral-950` the footer, `neutral-900` elevated-on-dark (the footer availability pill).
-- **Hairlines** — `gray-200` borders on light surfaces; `gray-300` for the hero's short rule and divider, the secondary button's hover border, the header's section line, the Services connector and filler lines and the career line in the experience cards; `gray-400`, dashed, for the Services sheets (decoration only — 2.49:1 on `gray-50`); `white/10` for dividers on dark surfaces (a solid grey line on near-black reads as a gap between panels, not a divider).
+- **Surfaces** — `gray-50` the page, under every band, and with it the handover area of a service card and the dashed sheets on that area; `white` cards and the hero's email pill; `gray-100` pills, avatars, the Services chat bubble and the tint behind a product screenshot until its file arrives; `gray-200` the words marked on the Services resume and in its answer; `neutral-100` the grey card (none renders today); `neutral-950` the footer, `neutral-900` elevated-on-dark (the footer availability pill).
+- **Hairlines** — `gray-200` borders on light surfaces; `gray-300` for the hero's short rule and divider, the secondary button's hover border, the header's section line, the filler lines drawn on the Services sheets and the career line in the experience cards; `gray-400`, dashed, for the Services sheets (decoration only — 2.49:1 on `gray-50`); `gray-500` for the lines that join a Services sheet to what it became (they carry meaning, so they clear the 3:1 a drawing needs: 4.63:1 on `gray-50`); `white/10` for dividers on dark surfaces (a solid grey line on near-black reads as a gap between panels, not a divider).
 - **Accent** — `emerald-500`: the availability dot (in the hero, on the header photo and in the footer), Ahmedabad's marker and ring on the globe, and the same dot before each product's address in Work. Green has one meaning on the page: live right now. Nothing else is allowed to carry accent colour; the action layer stays monochrome.
 - **Avatar tones** — `orange-400`, `pink-500`, `violet-600`, `emerald-400` initial-chip fills, the only place pastels appear.
 
@@ -159,7 +159,7 @@ Every step of `display-xl` keeps "I build web products" on one line inside the p
 - **Container:** `max-w-6xl` (72rem: 1152px at the 16px base) with `px-5 sm:px-8 xl:px-5`, via the `container` override: a 1112px column on a desktop, as in the approved sketch. Inner text caps (`max-w-lg`–`max-w-4xl`) keep line lengths readable; FAQ answers use `max-w-lg`, about 70 characters a line. The header is the one row outside the column: it spans the window, 40px from each edge from `lg:`.
 - **Big screens:** from a 1280px-wide window up, the whole page grows with the window instead of sitting in a strip between wide empty margins. `globals.css` sets the root font size: 16px up to 1280px wide, then 18px at 1920, 20px at 2560 and at most 24px (3840 and up). Every Tailwind size, space and max-width is in rem, so type, spacing, the page column and the header grow as one: the page at 2560 is the page at 1280, bigger. A height limit (`1.8vh`, about 55.6rem of page on the first screen) makes the page grow less on wide but short windows, so wherever it grows (from about 890px tall) the first screen still shows the whole hero, which with the header measures 41.6rem, Work's heading, the address lines of its cards (they end at 49.2rem) and the first 6rem of its screenshots. Phones, tablets and laptops up to 1280px wide do not change. Every pixel value in this file is at the 16px base.
 - **Base unit:** Tailwind's 4px.
-- **Band padding:** `py-24` (`band-padding`); `py-12` (`band-padding-compact`) where a band needs to sit tighter. The hero sets its own: 48px above and 40px below on phones, 64px and 32px from `md:`. 48px above is the least on phones: the header starts to fill in 48px before the hero's photo reaches it, so with less it would be part-filled at the top of the page. Work sets its own top: 32px on phones, 24px from `md:`. The hero's bottom and Work's top are one decision: together they put Work's heading on the first screen (§Work).
+- **Band padding:** `py-24` (`band-padding`); `py-12` (`band-padding-compact`) where a band needs to sit tighter. The hero sets its own: 48px above and 40px below on phones, 64px and 32px from `md:`. 48px above is the least on phones: the header starts to fill in 48px before the hero's photo reaches it, so with less it would be part-filled at the top of the page. Work sets its own top: 32px on phones, 24px from `md:`. The hero's bottom and Work's top are one decision: together they put Work's heading on the first screen (§Work). Services sets its own top too: none on phones, 32px from `md:`. Work's 96px bottom is the rest of that join, so the two bands sit 96px apart on phones and 128px from `md:`. Two full paddings, 192px, was the gap the logo band used to fill.
 
 ### Band order and surfaces
 
@@ -266,17 +266,36 @@ Inline links: `text-link` (via the `Link` primitive) for prose links; `contact-l
 Two card surfaces, one primitive (`Card`):
 
 - **muted** = `feature-card` — `neutral-100`, no border, `p-8`. No consumer on the page today: Stack and Contact dropped their boxes (each Stack group sits under a `hairline-top`, like Testimonials).
-- **outlined** = `feature-icon-card` — white, `gray-200` border, `shadow-xs`, `p-6`. Project cards, experience rows, the finished side of each Services row.
+- **outlined** = `feature-icon-card` — white, `gray-200` border, `shadow-xs`, `p-6`. Project cards, service cards and the finished thing inside each of them, experience rows.
 
-Padding variants ride `className` and win via `twMerge`: **project cards set `p-0`**, because their address line and screenshot run edge to edge; the words below carry their own padding (20px, 24px from `md:`). White outlined cards signal artifacts (real screenshots, real dates); editorial groups (Stack, Testimonials) sit under a `hairline-top` instead of in a box.
+Padding variants ride `className` and win via `twMerge`: **project cards set `p-0`**, because their address line and screenshot run edge to edge; the words below carry their own padding (20px, 24px from `md:`). Service cards set `p-0` for the same reason: their handover area runs to the card's edge (§Services). White outlined cards signal artifacts (real screenshots, real dates); editorial groups (Stack, Testimonials) sit under a `hairline-top` instead of in a box.
 
 Meta text on cards follows the §Colour rule: `card-meta` (`gray-500`) only on white cards; on `neutral-100` use `body-sm` with its body-grey default.
 
-### Services rows
+### Services
 
-Each service is one row: its title and one line, what the client hands over, and what they get back. The two sides never swap surfaces. What is handed over is a `rough-sheet` — a dashed outline with no fill, drawn straight on the band — filled with `wireframe-line`, `wireframe-box` and `wireframe-photo`, split by `rough-divider`, with `source-mark` on the words an answer is built from. What comes back is an outlined white card; a question inside it sits in a `chat-bubble`. `connector` is the thin line that leads from one side to the other: across from `md:`, down on phones.
+The heading and its sentence follow Work's form (`BandHeader` without a label). Under them, three services, one wide card each, in the order of that sentence. A service card is the outlined `Card` with `p-0`, in two parts:
 
-Every example is real — the resume, MokoBoko, the owner's own contact card — so a white card keeps meaning "artifact" here too. The wireframe and the finished card share one layout; change them together.
+1. **The words**: the title in `display-sm` and its one sentence in `body-md`.
+2. **The handover area** (`service-stage`): the page colour under a grid of fine dots, closed off from the words by one hairline. It is a part of the white card, not a card of its own. On it sit what the client hands over, on the left, and what they get back, on the right, each under its own label (`nav-link`, in ink).
+
+From `xl:` the card takes the three columns of Work's wide card: the words in the first, the handover area across the other two, so the area starts on the line of Work's second column. Below `xl:` the words sit on top. The two sides of the handover have the same width; they sit next to each other from `md:` and stack on phones.
+
+**The dots** are `dot-grid` (`globals.css`): drawn by the browser, so there is no file to fetch, and decoration only (the ink at 15%). No dot sits under text: a sheet is filled with the page colour, and the small text that lies on the dots (the two labels, the "live at" line) wears `dot-shield`, as on the globe.
+
+**The two sides never swap surfaces.** What is handed over is a `rough-sheet` — a dashed outline, filled with the page colour — drawn with `wireframe-line`, `wireframe-box` and `wireframe-photo` and split by `rough-divider`. What comes back is an outlined white card.
+
+**A line joins each thing to what it became** (`handover-line`): a dot where it leaves the sheet, an arrowhead where it reaches the card. From `md:` it runs across the gap between the two sides, which is exactly its length (`gap-x-12`). On phones one line points down from the sheet. Each pair also shows its own link:
+
+- **Documents to answers.** The two phrases marked on the resume (`source-mark`) are marked again in the answer. The question sits in a `chat-bubble`.
+- **Wish list to product.** One white card with three rows, each level with the wish it grew from, and a line from each wish to its row.
+- **Wireframe to the real thing.** The same layout at the same width. Each box of the wireframe is as wide as the button it stands for, so the two wrap onto two rows at the same window width.
+
+Every example is real — the resume, MokoBoko, the owner's own contact card — so a white card keeps meaning "artifact" here too. The wireframe and the finished card share one layout; change them together. A service card is not a link and does not answer the pointer; the links inside it do.
+
+**The card clips with `overflow-clip`, never `overflow-hidden`.** Hidden would make the card a scroll container, and `hand-back` (§Motion) would then follow the card instead of the page and never run.
+
+Measured: `ink` is 16.28:1 on the `gray-100` bubble and 14.49:1 on the `gray-200` marks; the `gray-500` lines are 4.63:1 on the area.
 
 ### Experience cards
 
@@ -294,7 +313,7 @@ One column capped at `max-w-2xl` until `lg:` (across a tablet's full width a lin
 
 ### Badges, avatars, logos, dates
 
-- `badge-pill` — stack chips on project cards and the Services product row. Band eyebrows are plain `body-sm` text, not pills, and go when their band is redesigned.
+- `badge-pill` — stack chips on project cards and in the Services product card. Band eyebrows are plain `body-sm` text, not pills, and go when their band is redesigned.
 - `avatar-circle` — `size-9` circle: photo, or initials over one of the four measured `avatar-tone-*` fills.
 - `tech-logo*` — three height tiers (24/32/40px against the fixed 40px `tech-logo-slot`) assigned by aspect ratio, because a single height makes wide marks read ~85% larger than tall ones (apparent size ≈ √(width × height)). The tiers were measured together — **change one and re-measure all four.**
 - `company-logo` — experience wordmarks in a fixed 128×40 `object-contain object-left` box, so a 4.4:1 wordmark doesn't render at twice the width of its neighbours.
@@ -328,7 +347,7 @@ All motion is CSS — keyframes and utilities in `globals.css`, applied behind `
 | `wave` | Hero 👋 | Runs 3× on load, replays on hover; `wave-origin` pivots at the wrist (70%/70%), not the glyph centre |
 | `icon-pop` | Copy button ✓ | Overshoots to 1.15 before settling; a plain scale-to-1 reads as a fade, not a confirmation |
 | `::details-content` transition | FAQ accordion | `interpolate-size: allow-keywords`; Chromium animates, elsewhere it snaps — acceptable degradation |
-| `hand-back` | Finished cards in the Services rows, from `md:` | Scroll-driven by each card's own `view()`: slides 24px in from the left and is at rest once fully on screen; static where unsupported |
+| `hand-back` | The finished card on the right of each service card's handover area, from `md:` | Scroll-driven by each card's own `view()`: slides 24px in from the left, uncovering the line that joins it to its sheet, and is at rest once fully on screen; static where unsupported. The lines sit outside the card and stay still. It needs the service card to clip with `overflow-clip` (§Services) |
 | `shot-wake` (through `shot-defer`) | Product screenshot boxes in Work | Moves nothing. Four seconds after the page opens it switches a skipped box to an ordinary lazy picture (§Work). It is a delay, so the reduced-motion rule leaves it alone |
 | `nav-current`, `nav-track`, `nav-fill` | Header labels and the line under them | Scroll-driven view-timeline scroll-spy; `:target` fallback for Firefox / reduced motion |
 | `header-line`, `brand-name`, `brand-photo` | Header | Scroll-driven by the hero photo: the background and line fade in, the wordmark moves 48px aside, then the header's copy of the photo rises at scroll speed and arrives as the hero's copy leaves |
@@ -392,6 +411,8 @@ The consolidated hard rules, each grounded in a measurement or WCAG criterion ab
 - Don't move or grow anything on hover, apart from the dark button's 1px lift, a product card's 4px lift and the hero 👋's wave.
 - Don't fade Work in, and don't let a product screenshot load with the first screen or sit on a phone's first screen: each one delays the page's largest paint.
 - Don't bring back a frame around a screenshot or a band of client logos.
+- Don't let a dot sit under text: fill the surface, or give the text `dot-shield`.
+- Don't clip a service card with `overflow-hidden`: its scroll slide stops (§Services).
 - Don't let the hero's headline or subhead start invisible: it delays the page's largest paint.
 - Don't hand-write colour/type/radius/shadow/border utilities in sections or data-display files, and never write hex, `oklch()`, or arbitrary values (`p-[13px]`) anywhere in `src/` — `check-tokens` fails the build. Custom values get a name in `@theme` in `globals.css`.
 
@@ -401,13 +422,13 @@ Tailwind's default breakpoints, plus `xs` (352px), which the header's CTA and th
 
 | Range | What changes |
 |---|---|
-| < `md` | Header links move into the phone menu; all grids 1-up, product cards included; footer two columns under a full-width brand block |
+| < `md` | Header links move into the phone menu; all grids 1-up, product cards included; the two sides of a service card's handover stack, with one line pointing down between them; footer two columns under a full-width brand block |
 | < `sm` | The hero's email pill is a card with two rows, and its facts stack |
 | ≥ `xs` | The header's CTA shows once the hero has passed; on narrower phones it stays in the menu only, because photo, wordmark, button and menu icon do not fit on one line. The hero headline steps from 30px to 36px |
 | ≥ `sm` | Hero headline 48px; its email pill is one pill and its facts share a line; the globe grows from 520px to 736px |
-| ≥ `md` | Header links appear and the CTA is always there; hero headline 60px; `feature-grid-2` → 2-up, and product cards two to a row; testimonials stay one column, capped at `max-w-2xl`; Services rows put their two sides next to each other; experience cards put the logo beside the words; footer brand on top of three link columns |
+| ≥ `md` | Header links appear and the CTA is always there; hero headline 60px; `feature-grid-2` → 2-up, and product cards two to a row; testimonials stay one column, capped at `max-w-2xl`; service cards put the two sides of the handover next to each other, joined by lines; Services gets its 32px top; experience cards put the logo beside the words; footer brand on top of three link columns |
 | ≥ `lg` | Hero headline 72px and the globe 896px; the resume link appears and the header takes 40px side margins; experience cards get their dates column; testimonials go three-up; footer 4-col |
-| ≥ `xl` | Hero headline 84px, the globe 1040px, and the location becomes a label on the globe; Services rows move the title beside the two sides (3/4/5 of 12 columns — any earlier and the titles take three lines); product cards go three to a row, with the fourth wide on a row of its own; header links get more space; and the whole page grows with the window: root font size 16px at 1280, 18px at 1920, 20px at 2560, at most 24px from 3840, less on wide but short windows (§Layout) |
+| ≥ `xl` | Hero headline 84px, the globe 1040px, and the location becomes a label on the globe; service cards move their words beside the handover area (one of three columns, as in Work's wide card — any earlier and the two sides of the handover get too narrow); product cards go three to a row, with the fourth wide on a row of its own; header links get more space; and the whole page grows with the window: root font size 16px at 1280, 18px at 1920, 20px at 2560, at most 24px from 3840, less on wide but short windows (§Layout) |
 
 Display type never changes at call sites — the ladder lives inside `typographyResponsive`. Images are static imports; `ProjectCard` requires an explicit `sizes` (only the layout knows the slot, and the numbers in `work.tsx` are measured); screenshots keep 16:9 (the wide card's box may grow a little taller than that beside long text, and then crops the right edge); avatars stay circles.
 
@@ -423,13 +444,13 @@ Display type never changes at call sites — the ladder lives inside `typography
 
 Purpose index for the keys outside the machine-checked maps. Class strings and their rationale comments live in `src/design/tokens.ts`.
 
-### `overrides` (85)
+### `overrides` (86)
 
 **Bands & shell** — `band-canvas` / `band-soft` / `band-dark` band surfaces · `band-padding` / `band-padding-compact` band rhythm · `container` the page column (72rem: 1152px at the 16px base, larger on big screens).
 
 **Text roles** — `text-ink` / `text-body` / `text-muted` / `text-on-dark` / `text-on-dark-soft` the colour roles as classes (so `Text` never hard-codes one) · `wordmark` / `wordmark-dark` header/footer brand marks · `caption-muted` 12px meta at the `gray-700` floor · `card-meta` white-card meta (see §Colour) · `testimonial-quote` the testimonials' quotes, a step above body text and in ink · `date-range` / `date-length` tenure dates and the length beside them · `contact-link` permanently underlined contact links.
 
-**Hero & globe** — `hero-greeting` / `hero-subhead` the greeting line of the `<h1>` and the subhead · `hero-rule` / `hero-divider` the short rule and the divider in the links row · `reach-pill` / `reach-email` the email pill and the address in it · `globe-ink` / `globe-orbit` / `globe-ring` / `globe-marker` the globe's dots, its orbit line and Ahmedabad's ring and marker · `globe-ping` the ring's three beats · `globe-pin` the location label on the globe · `dot-shield` the page-coloured patch behind small text on the dots.
+**Hero & globe** — `hero-greeting` / `hero-subhead` the greeting line of the `<h1>` and the subhead · `hero-rule` / `hero-divider` the short rule and the divider in the links row · `reach-pill` / `reach-email` the email pill and the address in it · `globe-ink` / `globe-orbit` / `globe-ring` / `globe-marker` the globe's dots, its orbit line and Ahmedabad's ring and marker · `globe-ping` the ring's three beats · `globe-pin` the location label on the globe · `dot-shield` the page-coloured patch behind small text on dots, the globe's and a service card's.
 
 **Interaction deltas** — `button-primary-hover` / `button-primary-press` / `button-secondary-hover` / `button-disabled` button states · `link-hover` / `category-tab-hover` / `footer-link-hover` / `wordmark-hover` link states · `project-card-hover` / `project-link-hover` a product card's answer to the pointer and the keyboard · `control-radius` the control radius as a standalone key (FAQ summary outline, the header's resume link, the hero's "See my work" link).
 
@@ -445,7 +466,7 @@ Purpose index for the keys outside the machine-checked maps. Class strings and t
 
 **Experience cards** — `career-track` / `career-fill` a role's place in the whole career, to scale.
 
-**Services rows** — `rough-sheet` / `rough-divider` the dashed handed-over side · `wireframe-line` / `wireframe-box` / `wireframe-photo` the parts drawn on it · `connector` the line between the two sides · `source-mark` words an answer was built from · `chat-bubble` the question.
+**Services** — `service-stage` the dotted handover area of a service card · `rough-sheet` / `rough-divider` the dashed handed-over side · `wireframe-line` / `wireframe-box` / `wireframe-photo` the parts drawn on it · `handover-line` the line from a sheet to what it became · `source-mark` words an answer was built from, marked on the sheet and in the answer · `chat-bubble` the question.
 
 ### `layout` (3)
 

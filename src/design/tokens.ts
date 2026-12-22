@@ -115,8 +115,9 @@ export const overrides = {
   "globe-orbit": "stroke-ink/20",
   "globe-ring": "stroke-emerald-500/45",
   "globe-ping": "stroke-emerald-500",
-  // Behind small text that sits on the globe. The same colour as band-canvas,
-  // so it is invisible wherever there are no dots.
+  // Behind small text that sits on dots: the globe's, and those of a service
+  // card's handover area. The same colour as band-canvas, so it is invisible
+  // wherever there are no dots.
   "dot-shield": "rounded-full bg-gray-50 shadow-shield",
   "globe-marker": "fill-emerald-500",
   // 12px, so gray-600 and not the muted grey: 7.23:1 on the page behind it.
@@ -283,21 +284,30 @@ export const overrides = {
   // Carries no text colour on purpose — it inherits the footer's zinc-400.
   "availability-pill-dark":
     "inline-flex items-center gap-2 rounded-full bg-neutral-900 px-3 py-1",
-  // Services rows: what a client hands over is a dashed sheet drawn straight
-  // on the band, what they get back is a white card. Never swap the two.
-  // The grey parts are decoration — gray-400 measures only 2.49:1 on gray-50 —
-  // so every sheet needs the text label above it to say what it is.
-  "rough-sheet": "border border-dashed border-gray-400 rounded-xl p-6",
+  // Services: the handover area of a service card is the page colour under a
+  // grid of fine dots (dot-grid, globals.css). Small text that sits on it
+  // wears dot-shield, as on the globe. The line closes the area off from the
+  // card's words: above it until xl, beside it from there.
+  "service-stage":
+    "dot-grid bg-gray-50 border-t border-gray-200 xl:border-t-0 xl:border-l",
+  // What a client hands over is a dashed sheet, what they get back is a white
+  // card. Never swap the two. The sheet is filled with the page colour, so no
+  // dot sits under its words. The grey parts are decoration — gray-400
+  // measures only 2.49:1 on gray-50 — so every sheet needs the text label
+  // above it to say what it is.
+  "rough-sheet":
+    "border border-dashed border-gray-400 rounded-xl bg-gray-50 p-5",
   "rough-divider": "border-t border-dashed border-gray-400",
   "wireframe-line": "bg-gray-300 rounded-sm",
   "wireframe-box": "border border-gray-400 rounded-lg",
   "wireframe-photo": "size-14 text-gray-400",
-  connector: "bg-gray-300",
-  // Both measured with neutral-900 text: 14.48:1 on gray-200, 16.44:1 on
-  // neutral-100.
-  "source-mark": "bg-gray-200 text-neutral-900 rounded-sm",
+  // The line from a sheet to what it became. It carries meaning, so it has to
+  // clear 3:1 (WCAG 1.4.11): gray-500 measures 4.63:1 on the gray-50 area.
+  "handover-line": "text-gray-500",
+  // Both measured with ink text: 14.49:1 on gray-200, 16.28:1 on gray-100.
+  "source-mark": "bg-gray-200 text-ink rounded-sm",
   "chat-bubble":
-    "bg-neutral-100 text-neutral-900 text-base font-normal leading-normal rounded-xl px-4 py-2",
+    "bg-gray-100 text-ink text-base font-normal leading-normal rounded-xl px-4 py-2",
 } as const;
 
 /** Only the three responsive collapses DESIGN.md itself names. Every other grid,

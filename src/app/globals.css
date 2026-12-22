@@ -296,6 +296,19 @@
   inset-block-start: calc(var(--globe-size) * 0.2667 - 2.2rem);
 }
 
+/* Services: the ground of a card's handover area. The browser draws the dots,
+   so there is no file to fetch. They are the ink at 15%: decoration only. Text
+   that sits on them wears dot-shield (tokens.ts), as on the globe. */
+@utility dot-grid {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--color-ink) 15%, transparent) 0.0625rem,
+    transparent 0.09rem
+  );
+  background-size: 1rem 1rem;
+  background-position: center top;
+}
+
 /* Services: each finished card slides out from the side of the thing it was
    made from, scrubbed by its own place in the viewport and at rest once it is
    fully on screen. Every card drives itself through an anonymous view(), so a

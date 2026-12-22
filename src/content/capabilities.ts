@@ -4,7 +4,6 @@ import type { CapabilitiesContent } from "./types";
 export const CAPABILITIES = {
   header: {
     id: "services",
-    eyebrow: "Services",
     heading: "What you can hand me.",
     subhead: "AI features, a whole product, or code from your designs.",
   },
