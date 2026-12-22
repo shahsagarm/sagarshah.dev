@@ -9,19 +9,84 @@
 @theme {
   /* The one breakpoint beyond Tailwind's own. Below 352px the header's photo,
      name, button and menu icon do not fit on one line, so the button is left
-     out; and the hero terminal's text steps down to 12px, so every line still
-     fits (its typing animation cuts a line off rather than wrap it). */
+     out; and the hero headline steps down to 30px, so "I build web products"
+     still fits on one line. */
   --breakpoint-xs: 22rem;
+  /* The approved sketch's ink: near-black with a little blue in it. The stock
+     gray-900 has twice the blue and read as navy at headline size. */
+  --color-ink: #14171f;
+  /* The hero headline: 84px at the 16px base, between Tailwind's 72 and 96. */
+  --text-hero: 5.25rem;
+  --text-hero--line-height: 1;
+  /* For the hero headline only: tighter than tracking-tight (-0.025em), and
+     never tighter than this. tracking-tighter (-0.05em) stays banned. */
+  --tracking-display: -0.04em;
+  /* The one lifted surface, the hero's email pill: a hairline of shadow under
+     it and a wide soft one far below. Tinted with gray-900, not black. */
+  --shadow-float:
+    0 1px 2px rgb(16 24 40 / 0.04), 0 16px 36px -22px rgb(16 24 40 / 0.28);
+  /* A feathered patch of the page colour behind small text that sits on the
+     globe: a dot next to a word reads as punctuation. Must stay the colour of
+     band-canvas in tokens.ts. */
+  --shadow-shield: 0 0 0.5rem 0.375rem var(--color-gray-50);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --animate-wave: wave 2s linear 3;
   --animate-sheet-in: sheet-in 300ms cubic-bezier(0.32, 0.72, 0, 1);
   --animate-sheet-out: sheet-out 200ms ease-in;
   --animate-fade-in: fade-in 200ms ease-out;
   --animate-fade-out: fade-out 150ms ease-in;
   --animate-marquee: marquee 32s linear infinite;
-  /* 4 blinks, then still: endless blinking breaks WCAG 2.2.2 (no way to
-     pause it). */
-  --animate-terminal-blink: terminal-blink 1.2s step-end 4;
   --animate-icon-pop: icon-pop 250ms ease-out;
+  /* The first screen's one authored moment, in order: the text rows rise, the
+     globe settles, its orbit line draws, and Ahmedabad's ring beats three
+     times as its label rises. Then everything rests: endless motion breaks
+     WCAG 2.2.2 (no way to pause it). The fills are backwards, so each piece is
+     at rest once its turn is over. The ring's beat has no fill at all: it is
+     a second ring that is invisible before its first beat and after its last,
+     so nothing pops back in when it stops. */
+  --animate-rise-late: rise 600ms var(--ease-out-expo) 1500ms backwards;
+  --animate-globe-settle: globe-settle 1600ms var(--ease-out-expo) backwards;
+  --animate-orbit-trace: orbit-trace 2200ms var(--ease-out-expo) 500ms backwards;
+  --animate-marker-ping: marker-ping 1500ms var(--ease-out-expo) 1500ms 3;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--spacing) * 3.5);
+  }
+}
+
+@keyframes rise-solid {
+  from {
+    translate: 0 calc(var(--spacing) * 3.5);
+  }
+}
+
+@keyframes globe-settle {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+/* 46 is the visible dash of the orbit's 100-unit path (see globe.tsx). */
+@keyframes orbit-trace {
+  from {
+    stroke-dashoffset: 46;
+  }
+}
+
+/* Radius, not scale: scaling the ring would thicken its stroke as it grows. */
+@keyframes marker-ping {
+  from {
+    r: 6px;
+    stroke-opacity: 0.9;
+  }
+  to {
+    r: 22px;
+    stroke-opacity: 0;
+  }
 }
 
 @keyframes wave {
@@ -93,13 +158,6 @@
   }
 }
 
-/* step-end, not a fade: the hard on/off is what reads as a terminal cursor. */
-@keyframes terminal-blink {
-  50% {
-    opacity: 0;
-  }
-}
-
 /* Copy-button feedback: the checkmark overshoots to 1.15 before settling — a
    plain scale-to-1 reads as a fade, not a confirmation. */
 @keyframes icon-pop {
@@ -122,91 +180,119 @@
   transform-origin: 70% 70%;
 }
 
-/* Typewriter reveal for the hero terminal. TerminalFrame sets three inline
-   custom properties on each <li> (--typewriter-delay, --typewriter-duration,
-   --typewriter-steps); custom properties inherit, so the utilities below read
-   them from any child span. Width is text-length × 1ch — exact only because
-   the terminal is strictly monospace, one code point per cell. The animation
-   shorthand and its delay MUST live in one rule: a later animate-* class's
-   shorthand would reset animation-delay to 0s. Call sites apply all of these
-   behind motion-safe:; reduced-motion users never receive the classes and get
-   the finished card at first paint (the kill-switch below zeroes durations
-   but not delays, and a `both` fill with multi-second delays would otherwise
-   blank the card). If an engine ever rejected steps(var()), timing falls back
-   to `ease` and the reveal degrades to a smooth wipe — text is never lost. */
-/* Explicit `to` + backwards (not both) fill: Geist Mono loads with
-   preload: false, so a fill that persists the end width would freeze a ch
-   value snapshotted against the fallback font and clip the last character(s)
-   after the swap. With backwards fill the span returns to width: auto —
-   intrinsic text width, always correct in whatever font is active. */
-@keyframes typewriter-reveal {
-  from {
-    width: 0;
-  }
-  to {
-    width: calc(var(--typewriter-steps, 24) * 1ch);
-  }
+/* Keeps the headline's two lines as "I build web products" and "end to end."
+   at every size: the first is 8.1em wide, and would take "end" along at 9.8em.
+   In em, so it holds from the 30px phone step to the 84px desktop one. */
+@utility measure-claim {
+  max-inline-size: 9em;
 }
 
-/* Constant keyframes + default fill (none): the caret exists ONLY between its
-   line's start and end; outside that window the base opacity: 0 wins. */
-@keyframes typewriter-caret-on {
-  from,
-  to {
-    opacity: 1;
+/* The hero's rows rise one after another, 80ms apart. The delay sits in the
+   same rule as the animation, because a later animation shorthand would reset
+   it to 0s. Call sites MUST write motion-safe: — the kill switch at the end of
+   this file zeroes durations but not delays, so with reduced motion nobody
+   may get the class at all, and every row is in place at first paint.
+   The first two rows, headline and subhead, rise without fading in. They are
+   the largest text on the first screen, and a row that starts invisible is
+   not counted as painted until its fade begins: measured, the page's largest
+   paint (LCP) then came 134ms after the first paint instead of with it. */
+@utility rise-stagger {
+  & > * {
+    animation: rise 760ms var(--ease-out-expo) backwards;
+    animation-delay: calc(var(--rise-index, 0) * 80ms);
   }
-}
-
-@utility typewriter-text {
-  display: inline-block;
-  overflow: hidden;
-  /* An overflow-hidden inline-block baselines at its bottom margin edge;
-     bottom alignment restores exact overlap with the glyph's line box
-     (same font, same line-height). */
-  vertical-align: bottom;
-  /* pre, not nowrap: space runs never collapse, so 1ch × count stays exact. */
-  white-space: pre;
-  max-width: 100%;
-  animation: typewriter-reveal var(--typewriter-duration, 600ms)
-    steps(var(--typewriter-steps, 24), end) backwards;
-  animation-delay: var(--typewriter-delay, 0ms);
-}
-
-/* The ::after bar rides the span's right edge — the moving reveal edge — so
-   it travels with the typing; at width 0 it sits outside the clip box and is
-   hidden by overflow. currentColor inherits each line's tone for free. */
-@utility typewriter-caret {
-  position: relative;
-  &::after {
-    content: "";
-    position: absolute;
-    inset-block: 0.125em;
-    right: 0;
-    width: 0.6ch;
-    background-color: currentColor;
-    opacity: 0;
-    animation: typewriter-caret-on var(--typewriter-duration, 600ms) linear;
-    animation-delay: var(--typewriter-delay, 0ms);
+  & > :nth-child(-n + 2) {
+    animation-name: rise-solid;
+  }
+  & > :nth-child(2) {
+    --rise-index: 1;
+  }
+  & > :nth-child(3) {
+    --rise-index: 2;
+  }
+  & > :nth-child(4) {
+    --rise-index: 3;
+  }
+  & > :nth-child(5) {
+    --rise-index: 4;
+  }
+  & > :nth-child(6) {
+    --rise-index: 5;
   }
 }
 
-/* 1ms fade-in with `both` fill = hidden until the delay expires, then on —
-   the glyph materializes the instant its line starts typing. */
-@utility typewriter-glyph {
-  animation: fade-in 1ms linear both;
-  animation-delay: var(--typewriter-delay, 0ms);
+/* The hero's globe. Every length is a share of --globe-size, read off the
+   approved sketch's 1040px globe, so the dots, the marker and its label keep
+   their places at any size:
+   - the globe's left edge is 0.3077 of its size left of the page's centre
+     line, and its top edge 0.2019 above the top of the page;
+   - Ahmedabad is 0.7874 across and 0.4686 down.
+   Phones do not follow the sketch: there the globe is placed by hand so the
+   marker shows beside the greeting.
+   --globe-clear is the oval kept free of dots behind the text: its two radii
+   and its centre, measured from the top of the page.
+   globe-frame goes on the hero section, not on the globe, so the location
+   label outside the globe reads the same size. */
+@utility globe-frame {
+  --globe-size: 32.5rem;
+  --globe-left: calc(50% - 15.625rem);
+  --globe-top: -8.5rem;
+  --globe-clear: 18rem 29rem at 50% 26.5rem;
+  @media (width >= 40rem) {
+    --globe-size: 46rem;
+    --globe-left: calc(50% - var(--globe-size) * 0.3077);
+    --globe-top: calc(var(--globe-size) * -0.2019);
+    --globe-clear: 24rem 17rem at 50% 21rem;
+  }
+  @media (width >= 64rem) {
+    --globe-size: 56rem;
+    --globe-clear: 27rem 16rem at 50% 21rem;
+  }
+  @media (width >= 80rem) {
+    --globe-size: 65rem;
+    --globe-clear: 29.375rem 15.625rem at 50% 21rem;
+  }
 }
 
-/* fade-in (1ms, both) holds the cursor invisible until its line finishes
-   typing; the blink, listed later, owns opacity from that moment on. Comma-
-   joined in one utility: twMerge would collapse two animate-* classes. */
-@utility typewriter-cursor {
-  animation:
-    fade-in 1ms linear both,
-    var(--animate-terminal-blink);
-  animation-delay:
-    calc(var(--typewriter-delay, 0ms) + var(--typewriter-duration, 0ms)),
-    calc(var(--typewriter-delay, 0ms) + var(--typewriter-duration, 0ms));
+/* The box the globe is drawn in: the hero plus the 4rem of header above it.
+   Two stencils, intersected: the oval that clears the dots behind the text,
+   and a fade over the last 6rem, so the globe never ends on a hard line where
+   the next section begins. */
+@utility globe-field {
+  mask-image:
+    radial-gradient(ellipse var(--globe-clear), transparent 58%, black),
+    linear-gradient(black calc(100% - 6rem), transparent);
+  mask-composite: intersect;
+}
+
+@utility globe-body {
+  position: absolute;
+  inset-inline-start: var(--globe-left);
+  inset-block-start: var(--globe-top);
+  inline-size: var(--globe-size);
+  aspect-ratio: 1;
+}
+
+/* --globe-dots is the address of globe.svg, set inline by globe.tsx. A stencil
+   over a plain ink box and not an <img>: the browser would count a 1040px
+   image as the page's largest picture (LCP) and wait for it to load. */
+@utility globe-stencil {
+  mask-image: var(--globe-dots);
+  mask-size: 100% 100%;
+}
+
+/* The location label under Ahmedabad, shown from 1280px wide. Its right edge
+   is 11.3rem right of the marker, as in the sketch, but never closer than
+   2.5rem to the window's edge. Its top: the marker is 0.2667 of the globe
+   below the top of the page; take off the 4rem of header the hero starts
+   under, and add 1.8rem to clear the ring. */
+@utility globe-label {
+  position: absolute;
+  inset-inline-end: max(
+    2.5rem,
+    calc(50% - var(--globe-size) * 0.4797 - 11.3rem)
+  );
+  inset-block-start: calc(var(--globe-size) * 0.2667 - 2.2rem);
 }
 
 /* Services: each finished card slides out from the side of the thing it was
@@ -243,28 +329,6 @@
   }
 }
 
-/* short: a laptop or tablet window where the normal 96px spacing would leave
-   48px of grey or less under the black logo band on the first screen, but
-   where 48px spacing shows the whole logo row. The hero then uses 48px above
-   and below and Services 48px on top, so the white above the band still
-   equals the grey below it. Always used as lg:short: (from 1024px wide).
-   Measured at the 16px base:
-   - from 1280 wide: 672px to 843px tall;
-   - 1052 to 1279 wide: 704px to 872px. The band is taller here, because its
-     label sits above the logos;
-   - 1024 to 1051 wide: 736px to 899px. The hero is taller too, because its
-     subhead takes a third line, so these limits move if that copy changes.
-   Below these heights the hero keeps 96px, so the band starts under the first
-   screen instead of being cut through. Block form on purpose: written on one
-   line with a comma, Tailwind 4.3 builds a broken selector. */
-@custom-variant short {
-  @media (width >= 80rem) and (42rem <= height < 52.75rem),
-    (65.75rem <= width < 80rem) and (44rem <= height < 54.5625rem),
-    (width < 65.75rem) and (46rem <= height < 56.25rem) {
-    @slot;
-  }
-}
-
 /* photo-fits: a window tall enough for the About photo to stick whole: 96px
    from the top (top-24) plus the photo at its tallest, 587px at the 16px base.
    On a shorter window a stuck photo would stay cut off at the bottom edge, so
@@ -296,12 +360,12 @@ html {
      1280px wide (phones, tablets and laptops do not change), 18px at 1920,
      20px at 2560, and at most 24px (3840 and up).
      - % and not px, so a larger default font size in the browser still wins.
-     - 1.8vh is the height limit. The header, hero and logo band measure
-       49.7rem and the grey space under the band 6rem, 55.7rem in all, and
-       100vh / 55.7 is about 1.8vh. So on a wide but short window the page
-       grows less, and wherever it grows (from about 890px tall) the first
-       screen still shows the band with as much grey under it as white above
-       it. Re-measure if the hero gets taller.
+     - 1.8vh is the height limit: 100vh / 1.8 is about 55.7rem of page on the
+       first screen. The header and hero measure 42.6rem, so wherever the page
+       grows (from about 890px tall) the first screen still shows the whole
+       hero and the first 13rem of Work under it. On a wide but short window
+       the page grows less. Re-measure if the hero gets taller, and when Work
+       is redesigned.
      - rem in a media query always means the browser's default size, so no
        breakpoint moves.
      - Smooth on purpose, not steps: steps at 1920 and 2560 sit on the usual
@@ -315,6 +379,11 @@ html {
 
 body:has(dialog[open]) {
   overflow: hidden;
+}
+
+::selection {
+  background-color: var(--color-ink);
+  color: var(--color-white);
 }
 
 /* Scroll-spy nav highlight with no scroll listener and no fourth island: each
@@ -341,7 +410,7 @@ body:has(dialog[open]) {
      band scrolled past.
    - animation-timeline sits in the per-link rule, which outranks the rule with
      the `animation` shorthand that resets it to `auto` — the same shorthand
-     trap terminal-stagger-* documents for animation-delay.
+     trap hand-back documents above.
 
    Label and track keyframes are constant on purpose: scroll position gates
    WHETHER the ink applies, never a blend. A ramp would leave both labels
@@ -350,9 +419,9 @@ body:has(dialog[open]) {
    grows from the left as the band passes the midline.
 
    Guard shape per PHASE-13 step 11: everything, base declarations included,
-   sits inside the media + supports pair — except the body timeline-scope and
-   the hero-in-view flag, in their own @supports block below, because they
-   move nothing. timeline-scope is the feature tested
+   sits inside the media + supports pair — except the body timeline-scope, the
+   header's background and line, and the hero-in-view flag, in their own
+   @supports block below, because they move nothing. timeline-scope is the feature tested
    because it is the weakest-supported piece in play (Chromium 116+, Safari
    26+, Firefox not yet) — testing animation-timeline alone would admit an
    engine that cannot scope names and would then light nothing while also
@@ -400,7 +469,7 @@ body:has(dialog[open]) {
     @keyframes nav-current {
       from,
       to {
-        color: var(--color-neutral-900);
+        color: var(--color-ink);
       }
     }
 
@@ -444,43 +513,24 @@ body:has(dialog[open]) {
     }
 
     /* The header takes over what the hero leaves behind. At the top of the page
-       it is a name, the links and an outlined button on plain white. As the
-       hero scrolls behind it, it gains its line, then the photo, and last the
-       green dot and the dark button.
+       it has no background and no line, so the globe's dots run behind the
+       name, the links and an outlined button. As the hero scrolls behind it,
+       it gains its background and line, then the photo, and last the green dot
+       and the dark button.
 
-       The photo is two copies at the same place, the hero's and the header's.
-       The header's copy starts just below the header's edge, where it is
-       clipped, and rises 50px over 50px of scroll. That is exactly the speed of
-       the page, so the two copies meet at the edge and look like one photo that
-       stays. The name moves aside first, so the photo rises into a free space.
-       These numbers belong together with the classes on Brand in
-       site-header.tsx:
+       The photo has two copies, the hero's in the greeting and the header's
+       beside the name. The header's copy starts just below the header's edge,
+       where it is clipped, and rises 50px over 50px of scroll: the speed of
+       the page, so it arrives as the hero's copy leaves. The name moves aside
+       first, so the photo rises into a free space. These numbers belong
+       together with the classes on Brand in site-header.tsx:
        - 12.5 steps = 50px = the header's 64px minus the photo's 14px (top-3.5)
        - 12 steps = 48px = the photo's 36px plus a 12px gap (pr-12)
 
-       view-timeline-inset: 4rem is the header's height, so "gone" means gone
-       behind the header, not off the top of the screen.
-
        Nothing here runs without scroll timelines, with reduced motion, or on
-       the 404 page, which has no hero: the header then has its line from the
-       start and no photo. The dark-button switch (hero-in-view) is not in this
-       block — see the @supports block after it. */
-    .hero-photo {
-      view-timeline: --hero-photo;
-      view-timeline-inset: 4rem 0;
-    }
-
-    @keyframes header-line {
-      from {
-        border-color: transparent;
-      }
-    }
-    .site-header {
-      animation: header-line linear backwards;
-      animation-timeline: --hero-photo;
-      animation-range: exit calc(var(--spacing) * -12) exit 0%;
-    }
-
+       the 404 page, which has no hero: the header then shows no photo. Its
+       background and line, and the dark-button switch (hero-in-view), move
+       nothing and are not in this block — see the @supports block after it. */
     @keyframes brand-name {
       to {
         translate: calc(var(--spacing) * 12) 0;
@@ -531,6 +581,29 @@ body:has(dialog[open]) {
       --nav-testimonials;
   }
 
+  /* 4rem is the header's height, so "gone" means gone behind the header, not
+     off the top of the screen. */
+  .hero-photo {
+    view-timeline: --hero-photo;
+    view-timeline-inset: 4rem 0;
+  }
+
+  /* The header's background and line fade in as the hero's photo nears it. A
+     colour change moves nothing, so it runs with reduced motion too: with a
+     background from the start, the header cut the top off the globe. Without
+     scroll timelines, and on the 404 page, it has both from the start. */
+  @keyframes header-line {
+    from {
+      border-color: transparent;
+      background-color: transparent;
+    }
+  }
+  .site-header {
+    animation: header-line linear backwards;
+    animation-timeline: --hero-photo;
+    animation-range: exit calc(var(--spacing) * -12) exit 0%;
+  }
+
   .hero-status {
     view-timeline: --hero-status;
     view-timeline-inset: 4rem 0;
@@ -570,7 +643,7 @@ body:has(dialog[open]) {
   body:has(#testimonials:target)
     a[href="#testimonials"]
     :is(.nav-label, .nav-track) {
-    color: var(--color-neutral-900);
+    color: var(--color-ink);
     opacity: 1;
   }
 }
@@ -585,7 +658,7 @@ body:has(dialog[open]) {
   body:has(#testimonials:target)
     a[href="#testimonials"]
     :is(.nav-label, .nav-track) {
-    color: var(--color-neutral-900);
+    color: var(--color-ink);
     opacity: 1;
   }
 }

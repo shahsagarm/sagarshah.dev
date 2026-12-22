@@ -2,20 +2,20 @@
 version: "1.0"
 name: sagarshah.dev
 target: Tailwind CSS v4
-description: The as-built design system of sagarshah.dev — a single-page portfolio on a white canvas with near-black actions, Bricolage Grotesque display type, an emerald-only accent, and exactly three dark surfaces (hero terminal, client logo band, footer). Every value is a stock Tailwind v4 class; the executable copy is src/design/tokens.ts, and the typography/components key sets below are machine-checked against it by scripts/check-tokens.mjs.
+description: The design system of sagarshah.dev — a single-page portfolio in the "Quiet globe" look. A very light cool-grey page, near-black ink and actions, Bricolage Grotesque display type at semi-bold, pill controls, an emerald-only accent, a dotted globe in the hero, and two dark surfaces (client logo band, footer). The redesign is in progress; the Overview says which bands follow it. Every value is a stock Tailwind v4 class or a named custom value from globals.css; the executable copy is src/design/tokens.ts, and the typography/components key sets below are machine-checked against it by scripts/check-tokens.mjs.
 
 colors:
-  primary: neutral-900
-  primary-hover: neutral-800
-  primary-press: neutral-700
-  ink: neutral-900
-  body: gray-700
+  primary: ink
+  primary-hover: gray-800
+  primary-press: gray-700
+  ink: ink
+  body: gray-600
   muted: gray-500
   hairline: gray-200
   hairline-strong: gray-300
-  canvas: white
+  canvas: gray-50
   surface-soft: gray-50
-  surface-card: neutral-100
+  surface-card: white
   surface-dark: neutral-950
   surface-dark-elevated: neutral-900
   disabled-surface: gray-200
@@ -25,7 +25,6 @@ colors:
   on-dark-soft: zinc-400
   on-dark-hover: zinc-100
   accent: emerald-500
-  accent-on-dark: emerald-400
   dot-muted: gray-400
   avatar-orange: orange-400
   avatar-pink: pink-500
@@ -33,10 +32,10 @@ colors:
   avatar-emerald: emerald-400
 
 typography:
-  display-xl: "font-display text-6xl font-bold leading-none tracking-tight"
-  display-lg: "font-display text-5xl font-bold leading-none tracking-tight"
-  display-md: "font-display text-4xl font-bold leading-tight tracking-tight"
-  display-sm: "font-display text-3xl font-bold leading-tight tracking-normal"
+  display-xl: "font-display text-hero font-semibold leading-none tracking-display"
+  display-lg: "font-display text-3xl font-semibold leading-tight tracking-tight"
+  display-md: "font-display text-2xl font-semibold leading-tight tracking-tight"
+  display-sm: "font-display text-xl font-semibold leading-tight tracking-tight"
   title-lg: "text-2xl font-semibold leading-tight tracking-tight"
   title-md: "text-lg font-semibold leading-snug"
   title-sm: "text-base font-semibold leading-snug"
@@ -50,8 +49,8 @@ typography:
 rounded:
   focus-inline: rounded-sm
   inline: rounded-md
-  control: rounded-lg
-  card: rounded-xl
+  control: rounded-full
+  card: rounded-2xl
   frame: rounded-2xl
   pill: rounded-full
   avatar: rounded-full
@@ -65,50 +64,54 @@ spacing:
   footer-gap: 10
 
 components:
-  button-primary: "bg-neutral-900 text-white text-sm font-semibold leading-none px-5 py-3 h-11 rounded-lg"
-  button-secondary: "bg-white text-neutral-900 border border-gray-200 text-sm font-semibold leading-none px-5 py-3 h-11 rounded-lg"
-  button-icon-circular: "bg-white text-neutral-900 border border-gray-200 size-9 rounded-full"
-  button-text-link: "bg-transparent text-neutral-900 text-sm font-semibold leading-none"
-  text-link: "bg-transparent text-neutral-900 text-base font-normal leading-normal"
-  top-nav: "bg-white text-neutral-900 text-sm font-medium leading-snug h-16"
-  feature-card: "bg-neutral-100 text-neutral-900 rounded-xl p-8"
-  feature-icon-card: "bg-white text-neutral-900 border border-gray-200 rounded-xl p-6"
-  category-tab: "bg-transparent text-gray-500 text-sm font-medium leading-snug px-3.5 py-2 rounded-lg"
-  avatar-circle: "bg-neutral-100 text-neutral-900 size-9 rounded-full"
-  badge-pill: "bg-neutral-100 text-neutral-900 text-xs font-medium leading-snug px-3 py-1 rounded-full"
+  button-primary: "bg-ink text-white text-sm font-semibold leading-none px-5 py-3 h-11 rounded-full"
+  button-secondary: "bg-white text-ink border border-gray-200 text-sm font-semibold leading-none px-5 py-3 h-11 rounded-full"
+  button-icon-circular: "bg-transparent text-ink size-9 rounded-full"
+  button-text-link: "bg-transparent text-ink text-sm font-semibold leading-none"
+  text-link: "bg-transparent text-ink text-base font-normal leading-normal"
+  top-nav: "bg-gray-50 text-ink text-sm font-medium leading-snug h-16"
+  feature-card: "bg-neutral-100 text-ink rounded-2xl p-8"
+  feature-icon-card: "bg-white text-ink border border-gray-200 rounded-2xl p-6 shadow-xs"
+  category-tab: "bg-transparent text-gray-600 text-sm font-medium leading-snug px-3.5 py-2 rounded-full"
+  avatar-circle: "bg-gray-100 text-ink size-9 rounded-full"
+  badge-pill: "bg-gray-100 text-ink text-xs font-medium leading-snug px-3 py-1 rounded-full"
   footer: "bg-neutral-950 text-zinc-400 text-sm font-normal leading-normal py-16"
 ---
 
 ## Overview
 
-sagarshah.dev is one page: nine in-page bands composed in fixed order in `src/app/page.tsx`, a black band of client logos between the first two, a sticky white header above them, and a dark footer that closes the scroll. The system is near-monochrome — near-black actions and ink on a white canvas, grey support text, white outlined cards — with **emerald as the only accent** (availability signals and the terminal's status lines). Display type is **Bricolage Grotesque** at `font-bold`; everything else is **Geist**; the hero terminal and browser-frame chrome are **Geist Mono**.
+sagarshah.dev is one page: nine in-page bands composed in fixed order in `src/app/page.tsx`, a black band of client logos after the second, a header above them, and a dark footer that closes the scroll. The look is "Quiet globe": a very light cool-grey page, near-black ink, grey support text, white cards with a hairline and a soft shadow, pill controls, and **emerald as the only accent**, kept for "live" signals (availability, and Ahmedabad on the hero's globe). Display type is **Bricolage Grotesque** at `font-semibold`; everything else is **Geist**; addresses and measurements (the email address, the location label, browser-frame URLs) are **Geist Mono**.
 
-The page is light-only: `colorScheme` is hard-set to light, there is no dark mode and no `dark:` utility anywhere in `src/`. Exactly **three dark surfaces** exist — the footer, the hero terminal card and the client logo band under the hero. All three are deliberate, scarce signals; adding a fourth needs a reason as strong as theirs.
+> **Redesign in progress (22 Dec 2026).** The shared settings, the header and the hero follow this look. Work, the client logo band, Services, About, Testimonials, Experience, Stack, FAQ, Contact, the footer, the phone menu and the 404 and error pages still carry their old layouts on top of the new settings; each is redesigned in its own session. Their sections below describe them as they are today. Their small labels above the headings go when they are redesigned.
+
+The page is light-only: `colorScheme` is hard-set to light, there is no dark mode and no `dark:` utility anywhere in `src/`. **Two dark surfaces** exist — the footer and the client logo band under Work. Adding a third needs a reason as strong as theirs.
 
 This file is the spec; the executable copy is `src/design/tokens.ts`. The `typography:` and `components:` maps in the front matter are mirrored key-for-key against that file by `scripts/check-tokens.mjs`, which fails `npm run verify` on any added, missing or renamed key. The rationale comments inside `tokens.ts` (contrast measurements, calibration notes) are part of this spec, not decoration.
 
 ## Colour
 
-Every colour is a stock Tailwind v4 palette entry, used via `bg-`, `text-`, or `border-`. The system deliberately mixes two grey families: text uses the cool-tinted `gray-*` scale (`gray-700` body, `gray-500` muted) while surfaces use the pure `neutral-*` scale (`neutral-100` pills and avatars, `neutral-900` actions, `neutral-950` dark surfaces). The faint blue cast of body text against pure-grey surfaces is part of the look — don't collapse the families.
+Every colour is a stock Tailwind v4 palette entry, used via `bg-`, `text-`, `border-`, `fill-` or `stroke-`. The light surfaces use one family, the cool-tinted `gray-*` scale: a `gray-50` page and `gray-600` support text. Headlines and actions use the system's one custom colour, `ink` (#14171f, named in `@theme` in `globals.css`): the approved sketch's near-black. The stock `gray-900` has twice the blue and read as navy at headline size. The two dark surfaces, and a few tokens of bands not yet redesigned, still use the pure `neutral-*` scale; they move over with their bands.
 
 ### Roles
 
-- **Action ladder** — `neutral-900` rest, `neutral-800` hover, `neutral-700` press. Press sits one step past hover because a press state that matches hover is invisible while the pointer is on the button.
-- **Ink / body / muted** — `neutral-900` headlines, `gray-700` running text, `gray-500` secondary text (usage rules below).
-- **Surfaces** — `white` canvas, `gray-50` soft bands, `neutral-100` pills, avatars and the Services chat bubble (no grey card renders today), `neutral-950` the three dark surfaces, `neutral-900` elevated-on-dark (the footer availability pill).
-- **Hairlines** — `gray-200` borders on light surfaces; `gray-300` for the secondary button's hover border, the browser-frame dots, the header's section line, the Services connector and filler lines and the career line in the experience cards; `gray-400`, dashed, for the Services sheets (decoration only — 2.49:1 on `gray-50`); `white/10` for dividers on dark surfaces (a solid grey line on near-black reads as a gap between panels, not a divider).
-- **Accent** — `emerald-500` on light (availability dot, in the hero and on the header photo), `emerald-400` on dark (terminal status/glyphs). Nothing else is allowed to carry accent colour; the action layer stays monochrome.
+- **Action ladder** — `ink` rest, `gray-800` hover, `gray-700` press. Press sits one step past hover because a press state that matches hover is invisible while the pointer is on the button.
+- **Ink / body / muted** — `ink` headlines, `gray-600` running and support text, `gray-500` secondary text (usage rules below).
+- **Surfaces** — `gray-50` the page, under every band; `white` cards and the hero's email pill; `gray-100` pills and avatars; `neutral-100` the Services chat bubble (no grey card renders today); `neutral-950` the two dark surfaces, `neutral-900` elevated-on-dark (the footer availability pill).
+- **Hairlines** — `gray-200` borders on light surfaces; `gray-300` for the hero's short rule and divider, the secondary button's hover border, the browser-frame dots, the header's section line, the Services connector and filler lines and the career line in the experience cards; `gray-400`, dashed, for the Services sheets (decoration only — 2.49:1 on `gray-50`); `white/10` for dividers on dark surfaces (a solid grey line on near-black reads as a gap between panels, not a divider).
+- **Accent** — `emerald-500`: the availability dot (in the hero, on the header photo and in the footer), and Ahmedabad's marker and ring on the globe. Nothing else is allowed to carry accent colour; the action layer stays monochrome.
 - **Avatar tones** — `orange-400`, `pink-500`, `violet-600`, `emerald-400` initial-chip fills, the only place pastels appear.
 
 ### Measured contrast rules (hard rules, not guidance)
 
+Measured in the browser on the `gray-50` page: `ink` **17.14:1**, `gray-600` **7.23:1** (7.56:1 on a white card), `gray-500` **4.63:1**.
+
 `gray-500` is the tightest tone in the system and carries three bans, all from measurement:
 
-1. **White surfaces only.** `gray-500` measures 4.83:1 on `white` (passes WCAG AA's 4.5:1 with almost no margin) but **4.43:1 on `neutral-100` — fail**. On grey cards, meta text takes `gray-700` (9.45:1 there) instead. `card-meta` is therefore a white-surface key.
-2. **Never below `text-sm`.** At 12px, 4.84:1 is the difference between readable and strained — `caption-muted` uses `gray-700` (10.3:1 on white). The `Text` primitive makes `caption` + `tone="muted"` a compile error.
-3. **Never on dark surfaces.** On `neutral-950`, `gray-500` measures **4.1:1 — fail**. Muted tones inside the terminal, the logo band or the footer come from `zinc-400`.
+1. **The page and white surfaces only.** `gray-500` measures 4.84:1 on `white` and 4.63:1 on `gray-50` (both pass WCAG AA's 4.5:1 with almost no margin) but **4.43:1 on `neutral-100` — fail**. On grey cards, meta text takes the body grey instead. `card-meta` is therefore a white-surface key.
+2. **Never below `text-sm`.** At 12px that margin is the difference between readable and strained — `caption-muted` uses `gray-700` (10.3:1 on white), and the globe's 12px location label uses `gray-600`. The `Text` primitive makes `caption` + `tone="muted"` a compile error.
+3. **Never on dark surfaces.** On `neutral-950`, `gray-500` measures **4.1:1 — fail**. Muted tones inside the logo band or the footer come from `zinc-400`.
 
-On `neutral-950`, measured: `zinc-400` **7.5:1** (AA and AAA at any size), `white` **19.8:1**, `emerald-400` **11.4:1**, `emerald-500` only 8.0:1 — which is why the accent steps from 500 (light surfaces) to 400 (dark) for margin at `text-sm`.
+On `neutral-950`, measured: `zinc-400` **7.5:1** (AA and AAA at any size), `white` **19.8:1**, `emerald-500` 8.0:1 (the footer's availability dot).
 
 Avatar tone foregrounds are chosen by measurement, not taste. Dark ink beats white on three of four: `orange-400` 7.54:1 (white 2.38), `pink-500` 5.00:1 (white 3.58), `emerald-400` 9.25:1 (white 1.94). On `violet-500` neither ink (4.07) nor white (4.40) reaches AA, so the fill itself is `violet-600`, where white measures **5.89:1** — the one place the palette moved a step for legibility.
 
@@ -118,67 +121,69 @@ Avatar tone foregrounds are chosen by measurement, not taste. Dark ink beats whi
 
 | Role | Face | Loader | Notes |
 |---|---|---|---|
-| `font-display` | **Bricolage Grotesque** | `next/font/google`, variable `--font-bricolage`, axis `opsz` 12–96 | Optical sizing lets one file render correctly at 60px and 30px with no per-size hacks |
+| `font-display` | **Bricolage Grotesque** | `next/font/google`, variable `--font-bricolage`, axis `opsz` 12–96 | Optical sizing lets one file render correctly at 84px and 20px with no per-size hacks |
 | `font-sans` | **Geist** | `next/font/google`, variable `--font-geist` | Body default on `<body>` |
-| `font-mono` | **Geist Mono** | `next/font/google`, variable `--font-geist-mono`, `preload: false` | Terminal + browser-frame URL; not preloaded to keep mobile to two font fetches |
+| `font-mono` | **Geist Mono** | `next/font/google`, variable `--font-geist-mono`, `preload: false` | The hero's email address and location label, browser-frame URLs; not preloaded to keep mobile to two font fetches |
 
 Loaders live in `src/app/fonts.ts`; `globals.css` maps them with `@theme inline`. The `inline` keyword is required — plain `@theme` emits a var-to-var indirection that resolves to nothing once the font classes move off `<html>`. Geist and Geist Mono share a cap height of 0.710em and x-height of 0.530em exactly, so inline `<code>` sits on the same optical line as body text with no size compensation.
 
-### Display weight is `font-bold` — never `font-semibold`, never heavier
+### Display weight is `font-semibold`
 
-Bricolage's cap height is 0.660em — at identical `font-size` its capitals render ~7–9% smaller than the humanist sans faces this layout was scaled around, so weight 600 reads measurably lighter than intended. 700 restores the presence; 800 tips into bombast; **`font-black` is banned outright** — Bricolage's `wght` axis stops at 800, so 900 produces synthetic (fake) bolding. One weight across all four display sizes. When in doubt about emphasis: bigger before bolder.
+One weight across all four display sizes: 600. The page is quiet, and the headline carries by size (84px on a desktop) and tight tracking, not by weight. `font-bold` and heavier are not used for display type, and **`font-black` is banned outright** — Bricolage's `wght` axis stops at 800, so 900 produces synthetic (fake) bolding. When in doubt about emphasis: bigger before bolder.
 
-### Tracking is size-conditional
+### Tracking
 
 | Size | Tracking |
 |---|---|
-| `display-xl` / `display-lg` / `display-md` (60/48/36px) | `tracking-tight` |
-| `display-sm` (30px) | `tracking-normal` |
+| `display-xl` (the hero headline) | `tracking-display` (−0.04em, a custom value in `@theme`) |
+| `display-lg` / `display-md` / `display-sm` | `tracking-tight` (−0.025em) |
 
-At 30px the `opsz` axis has already widened the fitting and opened the counters; layering −0.025em on top undoes that compensation. At 36px and above the axis tightens the drawing, so negative tracking reinforces it. `tracking-tighter` is banned at every size.
+−0.04em is the floor. `tracking-tighter` (−0.05em) is banned at every size.
 
 ### The ladder
 
-The 13 `typography` tokens in the front matter are the complete type system. Sizes: 60 · 48 · 36 · 30 · 24 · 18 · 16 · 14 · 12, at the 16px base: from a 1280px-wide window up, every one of them grows with the window (§Layout & band rhythm). One override steps off this ladder: `testimonial-quote` is 18px, and 20px from `xl:` (see §Testimonials). Tailwind's `text-*` classes carry their own default line-height, so every token writes `leading-*` after `text-*` — keep that order when editing values. The boundary is strict: display headlines are always `font-display`; body, buttons, nav and captions are always `font-sans`; never blur it.
+The 13 `typography` tokens in the front matter are the complete type system. Sizes: 84 · 30 · 24 · 20 for display, then 24 · 18 · 16 · 14 · 12, at the 16px base: from a 1280px-wide window up, every one of them grows with the window (§Layout & band rhythm). 84px is `text-hero`, a custom size in `@theme` between Tailwind's 72 and 96. `src/lib/cn.ts` names it, `tracking-display` and `shadow-float` for tailwind-merge, which would otherwise read `text-hero` as a text colour and drop it when a real colour class follows. Three overrides step off this ladder: `testimonial-quote` is 18px, and 20px from `xl:` (see §Testimonials); the hero's `hero-greeting` and `hero-subhead` are 18px, and 20px from `md:`. Tailwind's `text-*` classes carry their own default line-height, so every token writes `leading-*` after `text-*` — keep that order when editing values. The boundary is strict: display headlines are always `font-display`; body, buttons, nav and captions are always `font-sans`; never blur it. The greeting is the one place it shows: it sits inside the `<h1>`, so `hero-greeting` sets it back to `font-sans`.
 
 Components consume `typographyResponsive`, not `typography` — same 13 keys (a hard gate in `check-tokens.mjs`), but the four display sizes carry their mobile-to-desktop steps inside the class string, so **no call site ever writes a breakpoint prefix for type size**:
 
 | Token | Responsive string |
 |---|---|
-| `display-xl` | `font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-none tracking-tight` |
-| `display-lg` | `font-display text-3xl md:text-4xl lg:text-5xl font-bold leading-none tracking-tight` |
-| `display-md` | `font-display text-2xl md:text-4xl font-bold leading-tight tracking-tight` |
-| `display-sm` | `font-display text-2xl md:text-3xl font-bold leading-tight tracking-normal` |
+| `display-xl` | `font-display text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-hero font-semibold leading-none tracking-display` |
+| `display-lg` | `font-display text-2xl md:text-3xl font-semibold leading-tight tracking-tight` |
+| `display-md` | `font-display text-xl md:text-2xl font-semibold leading-tight tracking-tight` |
+| `display-sm` | `font-display text-lg md:text-xl font-semibold leading-tight tracking-tight` |
+
+Every step of `display-xl` keeps "I build web products" on one line inside the page's side padding.
 
 ## Layout & band rhythm
 
-- **Container:** `max-w-7xl` (80rem: 1280px at the 16px base) with `px-4 sm:px-6 lg:px-8`, via the `container` override. 7xl was chosen over 6xl so the hero terminal and project cards render larger; inner text caps (`max-w-lg`–`max-w-4xl`) keep line lengths readable; FAQ answers use `max-w-lg`, about 70 characters a line.
-- **Big screens:** from a 1280px-wide window up, the whole page grows with the window instead of sitting in a 1280px strip between wide empty margins. `globals.css` sets the root font size: 16px up to 1280px wide, then 18px at 1920, 20px at 2560 and at most 24px (3840 and up). Every Tailwind size, space and max-width is in rem, so type, spacing, the page column and the header grow as one: the page at 2560 is the page at 1280, bigger. A height limit (`1.8vh`) makes the page grow less on wide but short windows, so wherever it grows (from about 890px tall) the first screen still shows the logo band with as much grey under it as white above it. Phones, tablets and laptops up to 1280px wide do not change. Every pixel value in this file is at the 16px base.
-- **Base unit:** Tailwind's 4px. Steps in use: 1 · 1.5 · 2 · 3 · 4 · 6 · 8 · 10 · 12 · 16 · 24.
-- **Band padding:** `py-24` (`band-padding`); `py-12` (`band-padding-compact`) where a band needs to sit tighter. The hero alone halves its top padding below `md:` (`pt-12`), so a phone's first screen reaches the terminal. From `lg:` on a short laptop or tablet window (the `short:` variant in `globals.css`: 672–843px tall from 1280 wide, 704–872px from 1052 to 1279, 736–899px from 1024 to 1051) the hero halves both its paddings and Services its top padding, so the whole logo row fits on the first screen and the spaces above and below the band still match. On shorter windows the hero keeps 96px and the band starts at or just under the bottom edge, never cut through its label or logos.
+- **Container:** `max-w-6xl` (72rem: 1152px at the 16px base) with `px-5 sm:px-8 xl:px-5`, via the `container` override: a 1112px column on a desktop, as in the approved sketch. Inner text caps (`max-w-lg`–`max-w-4xl`) keep line lengths readable; FAQ answers use `max-w-lg`, about 70 characters a line. The header is the one row outside the column: it spans the window, 40px from each edge from `lg:`.
+- **Big screens:** from a 1280px-wide window up, the whole page grows with the window instead of sitting in a strip between wide empty margins. `globals.css` sets the root font size: 16px up to 1280px wide, then 18px at 1920, 20px at 2560 and at most 24px (3840 and up). Every Tailwind size, space and max-width is in rem, so type, spacing, the page column and the header grow as one: the page at 2560 is the page at 1280, bigger. A height limit (`1.8vh`, about 55.7rem of page on the first screen) makes the page grow less on wide but short windows, so wherever it grows (from about 890px tall) the first screen still shows the whole hero, which with the header measures 42.6rem, and the start of Work under it. Phones, tablets and laptops up to 1280px wide do not change. Every pixel value in this file is at the 16px base.
+- **Base unit:** Tailwind's 4px.
+- **Band padding:** `py-24` (`band-padding`); `py-12` (`band-padding-compact`) where a band needs to sit tighter. The hero sets its own: 48px above and 40px below on phones, 64px and 48px from `md:`. 48px above is the least on phones: the header starts to fill in 48px before the hero's photo reaches it, so with less it would be part-filled at the top of the page.
 
 ### Band order and surfaces
 
 | # | Band | id | Surface |
 |---|---|---|---|
-| — | Header | — | white, sticky, `h-16` |
-| 1 | Hero | `hero` | canvas |
+| — | Header | — | the page colour, sticky, `h-16`; no background while the hero is in view |
+| 1 | Hero | `hero` | page |
+| 2 | Work | `work` | page |
 | — | Trust bar | — | dark (`neutral-950`) |
-| 2 | Services | `services` | soft |
-| 3 | Work | `work` | canvas |
-| 4 | About | `about` | soft |
-| 5 | Testimonials | `testimonials` | canvas |
-| 6 | Experience | `experience` | soft |
-| 7 | Stack | `stack` | canvas |
-| 8 | FAQ | `faq` | soft |
-| 9 | Contact | `contact` | canvas |
+| 3 | Services | `services` | page |
+| 4 | About | `about` | page |
+| 5 | Testimonials | `testimonials` | page |
+| 6 | Experience | `experience` | page |
+| 7 | Stack | `stack` | page |
+| 8 | FAQ | `faq` | page |
+| 9 | Contact | `contact` | page |
 | — | Footer | — | dark (`neutral-950`) |
 
-**Rule: never two consecutive bands with the same surface colour.** The strict canvas/soft alternation is the page's pacing, and the dark footer is its full stop. The trust bar is the one extra band: the client logos on `neutral-950`, between the white hero and the grey Services. It is not a `Section` and has no id or nav link, so it takes no part in the alternation — and because it is dark, it never puts two bands of one colour next to each other.
+**One page colour.** Every band sits on `gray-50`. `band-canvas` and `band-soft` are the same colour today, and the `surface` prop on `Section` stays only until the last band is redesigned. Bands are told apart by their white cards and their spacing, not by alternating greys. The order of the bands is also the order of the header's links: a menu that promises a different sequence than the scroll delivers reads as broken. The trust bar is the one extra band: the client logos on `neutral-950`, under the products they belong to. It is not a `Section` and has no id or nav link.
 
-### The six layout tokens
+### The three layout tokens
 
-Only the responsive collapses this spec names are tokenised, in the `layout` export: `hero-grid` (12-col, 7/5 split via `hero-col-content` / `hero-col-mockup`), `feature-grid-3` (1 → 2 → 3 columns), `feature-grid-2` (1 → 2), `footer-grid` (2 → 3 → 4; the brand block spans the full row below `lg:`). Every other grid, flex and gap utility is hand-written in section files on purpose — layout beyond these six is **outside the token contract**, and a future change to the band grid system will require section edits.
+Only the responsive collapses this spec names are tokenised, in the `layout` export: `feature-grid-3` (1 → 2 → 3 columns), `feature-grid-2` (1 → 2), `footer-grid` (2 → 3 → 4; the brand block spans the full row below `lg:`). Every other grid, flex and gap utility is hand-written in section files on purpose — layout beyond these three is **outside the token contract**, and a future change to the band grid system will require section edits.
 
 ## Radius & elevation
 
@@ -186,12 +191,12 @@ Only the responsive collapses this spec names are tokenised, in the `layout` exp
 |---|---|---|
 | Focus inline | `rounded-sm` | Default radius on `focus-ring-inline` so inline-link outlines aren't hard rectangles |
 | Inline | `rounded-md` | Browser-frame URL pill |
-| Control | `rounded-lg` | Buttons, browser frame, FAQ summary outline and the header's resume link (`control-radius`) |
-| Card | `rounded-xl` | All cards |
-| Frame | `rounded-2xl` | Terminal frame, about-photo frame |
-| Pill / avatar | `rounded-full` | Badges, avatars, dots, icon buttons |
+| Frame | `rounded-lg` | Browser frame |
+| Card | `rounded-2xl` | All cards; the about-photo frame |
+| Pill card | `rounded-4xl` | The hero's email pill on phones, where it is a card with two rows |
+| Pill / control / avatar | `rounded-full` | Buttons, header links, badges, avatars, dots, icon buttons, the hero's email pill from `sm:`, and through `control-radius` the FAQ summary outline, the header's resume link and the hero's "See my work" link |
 
-Elevation is nearly flat: hairline borders on white cards, no shadow on grey cards, and a single `shadow-md` on the terminal frame. Never go above `shadow-md`; no neumorphism, no glassmorphism. Two structural rules:
+Elevation is nearly flat. White cards carry a hairline and `shadow-xs`; grey cards carry neither. One surface is lifted: the hero's email pill, with `shadow-float`, a custom two-layer shadow in `@theme` tinted with the ink, not black. Nothing else may use it; no neumorphism, no glassmorphism. Two structural rules:
 
 - **A card is either grey with no border, or white with a `gray-200` border — never a grey surface with a border on top.**
 - **Dark surfaces are borderless.** On near-black, contrast does the elevation work and a border reads as a seam; separation inside them comes from `white/10` hairlines.
@@ -202,42 +207,45 @@ Class strings live in the front matter above and in `src/design/tokens.ts` — t
 
 ### Header
 
-Sticky `top-nav` (white, `h-16`). Left: the wordmark (`wordmark` — display face at `font-semibold`, the one non-bold display use, because at 18px bold Bricolage reads clenched). Middle, from `md:`: five `category-tab` links straight on white (Services, Work, About, Testimonials, Experience), each 44px tall. Right: resume `button-text-link` (from `lg:`, in a 44px-tall box like the links) and the CTA (from `xs:`).
+Sticky `top-nav` (`h-16`), spanning the window. Left: the wordmark (`wordmark`, display face at `font-semibold`). Right, from `md:`: five `category-tab` links (Work, Services, About, Testimonials, Experience), each 44px tall; then the resume link (from `lg:`), a raw `<a download>` that wears the same `category-tab` classes, so it reads as the last of them; then the CTA (from `xs:`).
 
 **The header takes over what the hero leaves behind.** It never shows something the hero is still showing:
 
 | | While the hero is in view | Once it has scrolled behind the header |
 |---|---|---|
-| Edge | No line; header and hero are one white surface | `hairline-bottom` |
-| Photo | Not shown; the wordmark sits at the left edge | The hero's photo stays in the header, and the wordmark has moved aside for it |
+| Background and edge | None: the globe's dots run behind the header | The page colour and `hairline-bottom` |
+| Photo | Not shown; the wordmark sits at the left edge | The header's copy of the photo rises in beside the wordmark, which has moved aside for it |
 | Availability | Not shown | `presence-dot` on the photo, only while available |
 | CTA | Outlined (`header-cta`); not shown at all on phones | `button-primary` |
 
-So there is one dark button to press at a time: the hero's, then this one. Browsers without scroll timelines and the 404 page get the line and the dark button from the start, and no photo. Reduced motion also gets the line from the start and no photo, but the button still waits for the hero's own button to leave: that switch (`hero-in-view`) moves nothing, so it runs for everyone.
+So there is one dark button to press at a time: the hero's, then this one. The switch follows the hero's email pill (`hero-status`), which holds that button. Browsers without scroll timelines and the 404 page get the background, the line and the dark button from the start, and no photo. Reduced motion gets no photo, but the background and line still fade in with the scroll, and the button still waits for the hero's own button to leave: a colour change and a switch (`hero-in-view`) move nothing, so they run for everyone. A header with its background from the start would cut the top off the globe.
 
 The "current section" highlight is not a class: each band publishes a CSS view timeline and the matching label runs the `nav-current` colour animation in `globals.css` (with a `:target` fallback for engines without scroll timelines). Under the label, on the header's bottom edge, a 2px line shows how far through the section the page is: `nav-track` is the whole section, `nav-fill` the part already passed. The label's ink carries the meaning; the line only adds to it. Hover ink comes from `category-tab-hover`.
 
-### Hero & terminal
+### Hero
 
-7/5 split (`hero-grid`). The content column is five rows on one left edge:
+One centred column over the globe, in six rows:
 
-1. Avatar + `badge-pill` eyebrow.
-2. The `display-xl` h1 (with the waving 👋, see Motion).
-3. `hero-subhead` (the only 18px-normal text in the system — no ladder token is 18px + normal weight; `gray-700` body tone, like every other subhead), balanced so no line ends on one or two words. It never repeats the role or the city: the eyebrow and the location row already say them.
-4. Actions: primary + secondary buttons and, from `sm:`, the two social icons.
-5. Facts: availability (`availability-dot` emerald with an `animate-ping` ring while available, `availability-dot-muted` grey otherwise) and location — on one line from `sm:`, stacked below it. The dot sits in a box as wide as the location pin, so the two labels start at the same place when stacked.
+1. The `<h1>`. Its first line is the greeting in `hero-greeting`: the photo, "Hi, I'm Sagar" and the waving 👋 (see Motion). Its second is the claim in `display-xl`, held to two lines, "I build web products" and "end to end.", by `measure-claim` (9em).
+2. `hero-subhead`, balanced so no line ends on one or two words. It never repeats the role or the city: the facts row and the globe's label say them.
+3. `hero-rule`, a 64px line.
+4. The email pill (`reach-pill`): the address in `reach-email` as a real `mailto:` link, the copy button, and the primary button. From `sm:` it is one pill; on phones the address and the button do not fit on one line, so it is a card with two rows. It is the page's one lifted surface.
+5. Facts, as `nav-link` text in the body grey: availability (`availability-dot`, emerald with a still halo, or `availability-dot-muted` grey), the role line, and below `xl:` the location with a pin.
+6. Links: "See my work" as a text link with a down arrow, a `hero-divider`, and the two social icons.
 
-On phones the social icons sit at the end of the availability line instead, because next to the buttons there is no room. **Keep the column to five rows:** it is then short enough that the terminal, centred beside it, starts level with the headline. A sixth row pushes the terminal down and the trust bar out of the first screen.
+**Keep the rows in this order and count.** `rise-stagger` in `globals.css` numbers them, and treats the first two differently (see Motion).
 
-The mockup column is `terminal-frame` — the site's second dark surface and the hero's brand artifact: a CLI transcript typed out character by character. It reuses the footer's surface family: `neutral-950` ground, `zinc-400` soft text, `white/10` hairline bar, borderless. Line tones: commands `white`, status/glyphs `emerald-400`. The three bar dots are monochrome `white/15`, not traffic-light colours — decoration must not compete with the page's single accent. The §Colour dark-surface rules apply verbatim: no `gray-500`-based token may appear inside it. The typing animation cuts a line off rather than wrap it, so below `sm:` the terminal's sides are 16px instead of 24px and below `xs:` its text is 12px: every line fits from 320px up.
+**The globe** (the `Globe` primitive) is decoration and hidden from screen readers; the location is always written out as text. Its 2,688 dots are one file, `src/assets/images/globe.svg`, used as a CSS mask over a plain `globe-ink` box. As elements they would be 148 KB of markup, sent twice (the HTML and the React payload); as an `<img>` the browser would count the globe as the page's largest picture and wait for it. The dots are the approved sketch's own (22 Dec 2026), grouped by opacity into 17 paths. The orbit line (`globe-orbit`) and Ahmedabad's marker and ring (`globe-marker`, `globe-ring`) are three inline shapes on the same 1040-unit grid, so they can animate. A second mask clears an oval behind the text and fades the globe out over the hero's last 96px, so it never ends on a hard line. Size and place hang on one custom property, `--globe-size` (520px on phones, 736px from `sm:`, 896px from `lg:`, 1040px from `xl:`), set on the hero by `globe-frame`. From `xl:` the location is a label under the marker (`globe-pin`), placed from the same property; below that it is a row in the facts. Only one of the two is ever displayed.
 
-The trust bar follows the hero as a band of its own (`band-dark`) — the site's third dark surface, on the same `neutral-950` as the footer and the terminal. It holds a `body-sm` label in `zinc-400`, in sentence case like every other label on the page, and the five client logos in white. From `xl:` the label sits left of one row of logos; from `lg:` the logos are one row with the label above them; below that they wrap, three to a row from `sm:` and two on phones, centred in their columns. **The band has no margin of its own: the hero's bottom padding above it and Services' top padding below it are the same 96px (`band-padding`; 48px each on a short window, see §Layout), so the white space over the band and the grey space under it always match.** Never give the band a margin, and never shorten one of those two paddings without the other. Inside the band the space above the first line and under the last logo also measure the same; below `xl:` that takes `pb-6`, because the last row of links is 44px tall and the logos in it are only 20–28px. Each logo is one link to the client's own site, opening in a new tab, in a 44px-tall box: on hover it dims (`client-logo-hover`), on focus it gets the white ring (`focus-ring-dark`). The logo files are drawn in grey; `client-logo-on-dark` turns them white with a filter that keeps any white parts inside a logo dark — read its comment in `tokens.ts` before changing it, and check any new logo file that has more than one tone. From `lg:` the whole logo row is on the first screen of any window from 672px tall (704px from 1052 to 1279 wide, 736px below that), because short windows halve the hero's padding; shorter windows end above the band. The three `client-logo*` heights (20/24/28px) were set by rendering every mark at a common height, measuring its wordmark ink, and scaling to a shared 70% cap — the step is stored per mark in `TRUST_BAR.marks`, not derived at render time. **Change one height and re-measure all three.**
+Small text that sits on the dots carries `dot-shield`, a feathered patch of the page colour: the hero's facts and links rows, and the header's labels while the header has no background. A dot beside a word reads as punctuation.
+
+The trust bar follows Work as a band of its own (`band-dark`), on the same `neutral-950` as the footer. It holds a `body-sm` label in `zinc-400`, in sentence case like every other label on the page, and the five client logos in white. From `xl:` the label sits left of one row of logos; from `lg:` the logos are one row with the label above them; below that they wrap, three to a row from `sm:` and two on phones, centred in their columns. **The band has no margin of its own: Work's bottom padding above it and Services' top padding below it are the same 96px (`band-padding`), so the space over the band and the space under it always match.** Never give the band a margin, and never shorten one of those two paddings without the other. Inside the band the space above the first line and under the last logo also measure the same; below `xl:` that takes `pb-6`, because the last row of links is 44px tall and the logos in it are only 20–28px. Each logo is one link to the client's own site, opening in a new tab, in a 44px-tall box: on hover it dims (`client-logo-hover`), on focus it gets the white ring (`focus-ring-dark`). The logo files are drawn in grey; `client-logo-on-dark` turns them white with a filter that keeps any white parts inside a logo dark — read its comment in `tokens.ts` before changing it, and check any new logo file that has more than one tone. The three `client-logo*` heights (20/24/28px) were set by rendering every mark at a common height, measuring its wordmark ink, and scaling to a shared 70% cap — the step is stored per mark in `TRUST_BAR.marks`, not derived at render time. **Change one height and re-measure all three.**
 
 ### Buttons & links
 
-Four button variants, all from the `Button` primitive: `button-primary`, `button-secondary`, `button-icon-circular`, `button-text-link`. Interactive states are **prefixed delta keys**, not separate full recipes: `button-primary-hover` (`neutral-800`), `button-primary-press` (`neutral-700`), `button-secondary-hover` (`gray-50` fill + `gray-300` border), `button-disabled`. The primary ladder exists because hover occupies the old press colour — see §Interaction states.
+Four button variants, all from the `Button` primitive: `button-primary`, `button-secondary`, `button-icon-circular`, `button-text-link`. Interactive states are **prefixed delta keys**, not separate full recipes: `button-primary-hover` (`gray-800` and a 1px lift), `button-primary-press` (`gray-700`), `button-secondary-hover` (`gray-100` fill + `gray-300` border), `button-disabled`. The primary ladder exists because hover occupies the old press colour — see §Interaction states.
 
-Touch targets: `button-icon-circular` is 36px and reserved for non-tappable/compact contexts; anything actually tappable uses `button-icon-touch` (`size-11`, 44px). 44px is the house rule (WCAG 2.5.5, AAA); AA (2.5.8) asks for 24px. The copy buttons in Contact are the live consumer.
+Touch targets: `button-icon-circular` is 36px, borderless, and reserved for non-tappable/compact contexts; anything actually tappable uses `button-icon-touch` (`size-11`, 44px). 44px is the house rule (WCAG 2.5.5, AAA); AA (2.5.8) asks for 24px. The copy buttons in the hero's email pill and in Contact are the live consumers.
 
 Inline links: `text-link` (via the `Link` primitive) for prose links; `contact-link` adds a **permanent** `underline underline-offset-4` — a link distinguished from surrounding body copy by colour alone fails WCAG 1.4.1 (Use of Colour), so the underline never moves to hover-only. Hover adds a colour shift on top (`link-hover`); it never carries the distinction by itself.
 
@@ -246,11 +254,11 @@ Inline links: `text-link` (via the `Link` primitive) for prose links; `contact-l
 Two card surfaces, one primitive (`Card`):
 
 - **muted** = `feature-card` — `neutral-100`, no border, `p-8`. No consumer on the page today: Stack and Contact dropped their boxes (each Stack group sits under a `hairline-top`, like Testimonials).
-- **outlined** = `feature-icon-card` — white, `gray-200` border, `p-6`. Project cards, experience rows, the finished side of each Services row.
+- **outlined** = `feature-icon-card` — white, `gray-200` border, `shadow-xs`, `p-6`. Project cards, experience rows, the finished side of each Services row.
 
 Padding variants ride `className` and win via `twMerge`: **project cards drop to `p-4` below `md:`**, so the screenshot keeps a little more width on a phone. White outlined cards signal artifacts (real screenshots, real dates); editorial groups (Stack, Testimonials) sit under a `hairline-top` instead of in a box.
 
-Meta text on cards follows the §Colour rule: `card-meta` (`gray-500`) only on white cards; on `neutral-100` use `body-sm` with its `gray-700` default.
+Meta text on cards follows the §Colour rule: `card-meta` (`gray-500`) only on white cards; on `neutral-100` use `body-sm` with its body-grey default.
 
 ### Services rows
 
@@ -278,7 +286,7 @@ Project screenshots sit inside `browser-frame` — fake, `aria-hidden` browser c
 
 ### Badges, avatars, logos, dates
 
-- `badge-pill` — the hero eyebrow, and stack chips on project cards and the Services product row. Band eyebrows are plain `body-sm` text, not pills.
+- `badge-pill` — stack chips on project cards and the Services product row. Band eyebrows are plain `body-sm` text, not pills, and go when their band is redesigned.
 - `avatar-circle` — `size-9` circle: photo, or initials over one of the four measured `avatar-tone-*` fills.
 - `tech-logo*` — three height tiers (24/32/40px against the fixed 40px `tech-logo-slot`) assigned by aspect ratio, because a single height makes wide marks read ~85% larger than tall ones (apparent size ≈ √(width × height)). The tiers were measured together — **change one and re-measure all four.**
 - `company-logo` — experience wordmarks in a fixed 128×40 `object-contain object-left` box, so a 4.4:1 wordmark doesn't render at twice the width of its neighbours.
@@ -294,33 +302,37 @@ Below `md:` the links live in a native `<dialog>` (no React open state) that cov
 
 ### Focus & skip
 
-The spec documents focus states because keyboard users need them: `focus-ring` (2px `neutral-900` outline, offset 2) on light surfaces, `focus-ring-dark` (white) on dark, `focus-ring-inline` (adds `rounded-sm`; a caller's own radius wins via `twMerge`) on inline links. `skip-link` is the sr-only-until-focused jump to `#main`. `skip-target` takes the browser outline off `<main>` once the skip link focuses it: it is not a control, and the default blue ring would frame the whole page.
+The spec documents focus states because keyboard users need them: `focus-ring` (2px `ink` outline, offset 2) on light surfaces, `focus-ring-dark` (white) on dark, `focus-ring-inline` (adds `rounded-sm`; a caller's own radius wins via `twMerge`) on inline links. `skip-link` is the sr-only-until-focused jump to `#main`. `skip-target` takes the browser outline off `<main>` once the skip link focuses it: it is not a control, and the default blue ring would frame the whole page.
 
 ## Motion
 
-All motion is CSS — keyframes and utilities in `globals.css`, applied behind `motion-safe:`; a global reduced-motion kill switch zeroes durations (including the FAQ's `::details-content` slide). It cannot stop a scroll-driven animation, which has no duration — those must sit behind `motion-safe:` or a media query themselves. The one exception is `hero-in-view`, which moves nothing (see Header).
+All motion is CSS — keyframes and utilities in `globals.css`, applied behind `motion-safe:`; a global reduced-motion kill switch zeroes durations (including the FAQ's `::details-content` slide). It cannot stop a scroll-driven animation, which has no duration, and it does not zero delays — those animations must sit behind `motion-safe:` or a media query themselves. The one exception is `hero-in-view`, which moves nothing (see Header).
+
+**The first screen has one authored moment**, in this order: the hero's rows rise, the globe settles, its orbit line draws, and Ahmedabad's ring beats three times as its label rises. Then everything rests: endless motion would break WCAG 2.2.2. With reduced motion nobody gets these classes, and everything is in place at first paint.
 
 | Animation | Consumer | Notes |
 |---|---|---|
+| `rise`, `rise-solid` (through `rise-stagger`) | The hero's six rows | Each row rises 14px, 80ms after the one before. Rows 3 to 6 also fade in. The headline and the subhead do not: a row that starts invisible is not counted as painted until its fade begins, and measured, the largest paint (LCP) then came 134ms after the first paint instead of with it |
+| `globe-settle` | Globe | Fades in and settles from 96% to full size over 1.6s |
+| `orbit-trace` | Orbit line | Draws the 46% of the orbit in front of the globe, from 0.5s |
+| `marker-ping` | Ahmedabad's ring | Three beats from 1.5s, then still. The beat is a second ring (`globe-ping`), invisible at rest, so the still ring never jumps when it ends. It animates the radius, not the scale, so the stroke stays thin |
+| `rise` (through `animate-rise-late`) | The location label, from `xl:` | Rises in at 1.5s, with the first beat |
 | `wave` | Hero 👋 | Runs 3× on load, replays on hover; `wave-origin` pivots at the wrist (70%/70%), not the glyph centre |
-| `typewriter-*` | Terminal lines | Per-line reveal: width animates 0 → `chars × 1ch` with `steps(chars)`, driven by `--typewriter-delay/duration/steps` custom properties `TerminalFrame` sets inline. `backwards` fill (not `both`) on purpose: Geist Mono loads `preload: false`, and a persisted end width would freeze a `ch` value snapshotted against the fallback font |
-| `terminal-blink` | Terminal cursor | `step-end` — the hard on/off is what reads as a cursor. Blinks 4 times, then stays solid: endless blinking would break WCAG 2.2.2 |
 | `icon-pop` | Copy button ✓ | Overshoots to 1.15 before settling; a plain scale-to-1 reads as a fade, not a confirmation |
-| `animate-ping` (built-in) | Availability dot | Only while available |
 | `::details-content` transition | FAQ accordion | `interpolate-size: allow-keywords`; Chromium animates, elsewhere it snaps — acceptable degradation |
 | `hand-back` | Finished cards in the Services rows, from `md:` | Scroll-driven by each card's own `view()`: slides 24px in from the left and is at rest once fully on screen; static where unsupported |
 | `nav-current`, `nav-track`, `nav-fill` | Header labels and the line under them | Scroll-driven view-timeline scroll-spy; `:target` fallback for Firefox / reduced motion |
-| `header-line`, `brand-name`, `brand-photo` | Header | Scroll-driven by the hero photo: the line fades in, the wordmark moves 48px aside, then the header's copy of the photo rises at exactly scroll speed, so it and the hero's copy look like one photo that stays |
-| `hero-in-view` | Header row | Moves nothing; it sets a flag. While the hero's "available" row is in view, the `hero-in-view:` variant keeps the CTA outlined and the dot hidden |
+| `header-line`, `brand-name`, `brand-photo` | Header | Scroll-driven by the hero photo: the background and line fade in, the wordmark moves 48px aside, then the header's copy of the photo rises at scroll speed and arrives as the hero's copy leaves |
+| `hero-in-view` | Header row | Moves nothing; it sets a flag. While the hero's email pill is in view, the `hero-in-view:` variant keeps the CTA outlined and the dot hidden |
 
-Reserve keyframes — defined in `@theme`, unreferenced by any TSX: `sheet-in`, `sheet-out`, `fade-out`, `marquee` (the phone menu uses a discrete transition instead; there is no marquee). `fade-in` looks unreferenced too but is consumed inside the typewriter utilities.
+Reserve keyframes — defined in `@theme`, unreferenced by any TSX: `sheet-in`, `sheet-out`, `fade-in`, `fade-out`, `marquee` (the phone menu uses a discrete transition instead; there is no marquee).
 
 ## Interaction states
 
 Hover feedback follows three hard rules:
 
-1. **Colour (or opacity) shifts only.** No `hover:scale-*`, no `hover:-translate-*`, no `hover:shadow-*`. Nothing moves, lifts, or grows. One exception: the hero 👋 replays its wave on hover — it is decoration, not feedback on a control.
-2. **Every hover token carries its own transition** — `transition-colors`, or the matching one where the shift is not a colour property (`wordmark-hover`, `client-logo-hover`). The reduced-motion kill switch zeroes the transition; Tailwind v4 gates `hover:` behind `@media (hover: hover)`, so touch devices never see a stuck state.
+1. **Colour (or opacity) shifts, and one 1px lift.** No `hover:scale-*`, no `hover:shadow-*`. The dark button alone lifts 1px on hover (`button-primary-hover`), behind `motion-safe:`; nothing else moves or grows. The hero 👋 replays its wave on hover — it is decoration, not feedback on a control.
+2. **Every hover token carries its own transition** — `transition-colors`, or the matching one where the shift is not a colour property (`button-primary-hover`, `wordmark-hover`, `client-logo-hover`). The reduced-motion kill switch zeroes the transition; Tailwind v4 gates `hover:` behind `@media (hover: hover)`, so touch devices never see a stuck state.
 3. **Hover never carries meaning alone.** Underlines that distinguish links stay permanent; hover only reinforces.
 
 | Key | Consumers |
@@ -328,59 +340,62 @@ Hover feedback follows three hard rules:
 | `button-primary-hover` | Primary buttons |
 | `button-secondary-hover` | Secondary + icon buttons |
 | `link-hover` | Nav/inline links, text-link buttons, social icons (light) |
-| `category-tab-hover` | Header nav links |
+| `category-tab-hover` | Header nav links and the resume link |
 | `header-cta` | Header CTA while it is outlined — the secondary button's hover; once dark it uses the primary ladder |
 | `footer-link-hover` | Footer links, social icons (dark) |
-| `wordmark-hover` | Header wordmark — opacity, not colour: it is already ink-black, and a grey step would read as a weight change |
+| `wordmark-hover` | Header wordmark — opacity, not colour: it is already ink, and a grey step would read as a weight change |
 | `client-logo-hover` | Trust-bar logos — opacity, the same step as `wordmark-hover`: the marks are image files that a filter has already turned white, so there is no colour left to step |
 
-Because hover took `neutral-800`, press moved one step further down the ladder: rest `900` → hover `800` → press `700`. The copy button's `icon-pop` is a state-change confirmation, not a hover — same feedback budget, different trigger.
+Because hover took `gray-800`, press moved one step further down the ladder: rest `ink` → hover `gray-800` → press `gray-700`. The copy button's `icon-pop` is a state-change confirmation, not a hover — same feedback budget, different trigger.
 
 ## Accessibility rules
 
 The consolidated hard rules, each grounded in a measurement or WCAG criterion above:
 
-- `gray-500` only on white, never below `text-sm`, never on dark surfaces (§Colour).
-- Muted terminal/footer text is `zinc-400`; the accent on dark is `emerald-400`, not 500.
-- Tappable targets are ≥ 44px (primary and secondary buttons, `button-icon-touch`, social links, trust-bar links, the header's resume link); the 36px `button-icon-circular` is for non-tappable/compact contexts only.
+- `gray-500` only on the page and on white, never below `text-sm`, never on dark surfaces (§Colour).
+- Muted text on the logo band and in the footer is `zinc-400`.
+- Tappable targets are ≥ 44px (primary and secondary buttons, `button-icon-touch`, social links, trust-bar links, the header's resume link, the hero's "See my work" link); the 36px `button-icon-circular` is for non-tappable/compact contexts only.
 - Links inside body copy carry a permanent underline (WCAG 1.4.1).
 - Every focusable element gets a visible `focus-visible` outline from the `focus-ring` family; the page starts with `skip-link`.
-- `colorScheme` stays `light` — the three dark surfaces are content, not a theme.
+- `colorScheme` stays `light` — the two dark surfaces are content, not a theme.
 - The big-screen root size is in %, so a bigger browser default font still wins, and browser zoom still enlarges text: on big screens text reaches 2× by 250–300% zoom, inside every browser's range. Check Safari's zoom by hand after changing that rule.
 
 ## Do / Don't
 
 **Do**
 
-- Keep the action layer monochrome: `neutral-900` buttons, `neutral-900` ink.
-- Put every display headline in `font-display font-bold`; body in `font-sans`. Bigger before bolder.
-- Alternate band surfaces; end with the dark footer.
+- Keep the action layer monochrome: `ink` buttons, `ink` headlines.
+- Put every display headline in `font-display font-semibold`; body in `font-sans`. Bigger before bolder.
+- Keep every band on the one page colour; end with the dark footer.
 - Show real artifacts — screenshots in browser frames, real dates, real logos — instead of decoration.
 - Measure contrast before introducing any new tone/surface pair; record the ratio in `tokens.ts`.
+- Let motion come to rest: the first screen's moment plays once.
 
 **Don't**
 
-- Don't add a fourth dark surface, or accent colour on any CTA.
-- Don't use `font-extrabold`/`font-black` or `tracking-tighter` anywhere.
-- Don't exceed `rounded-2xl` or `shadow-md`.
-- Don't put two same-surface bands in a row.
-- Don't move, lift, or grow anything on hover (the hero 👋's wave is the one named exception).
-- Don't hand-write colour/type/radius/shadow/border utilities in sections or data-display files, and never write hex, `oklch()`, or arbitrary values (`p-[13px]`) anywhere in `src/` — `check-tokens` fails the build.
+- Don't add a third dark surface, or accent colour on any CTA.
+- Don't use `font-bold` or heavier for display type, or `tracking-tighter` anywhere.
+- Don't use `shadow-float` on anything but the hero's email pill.
+- Don't put a small label above a heading in a redesigned band.
+- Don't move or grow anything on hover, apart from the dark button's 1px lift and the hero 👋's wave.
+- Don't let the hero's headline or subhead start invisible: it delays the page's largest paint.
+- Don't hand-write colour/type/radius/shadow/border utilities in sections or data-display files, and never write hex, `oklch()`, or arbitrary values (`p-[13px]`) anywhere in `src/` — `check-tokens` fails the build. Custom values get a name in `@theme` in `globals.css`.
 
 ## Responsive behavior
 
-Tailwind's default breakpoints, plus `xs` (352px), which the header's CTA and the hero terminal use.
+Tailwind's default breakpoints, plus `xs` (352px), which the header's CTA and the hero headline use.
 
 | Range | What changes |
 |---|---|
-| < `md` | Header links move into the phone menu; hero stacks (content first, terminal below) with half the top padding, and below `sm:` its two facts stack and its social icons sit at the end of the availability line; trust-bar logos two to a row, three from `sm:`; all grids 1-up; footer two columns under a full-width brand block |
-| ≥ `xs` | The header's CTA shows once the hero has passed; on narrower phones it stays in the menu only, because photo, wordmark, button and menu icon do not fit on one line. The terminal's text steps from 12px to 14px |
-| ≥ `sm` | Hero headline 36px; its social icons join the buttons and its two facts share a line; the terminal gets 24px sides |
-| ≥ `md` | Header links appear and the CTA is always there; `feature-grid-2` → 2-up; testimonials stay one column, capped at `max-w-2xl`; Services rows put their two sides next to each other; experience cards put the logo beside the words; hero still stacked; footer brand on top of three link columns |
-| ≥ `lg` | Hero 7/5 split; trust-bar logos in one row; experience cards get their dates column; testimonials go three-up; resume link appears and the header links sit on the page's centre; footer 4-col; on a short window the hero halves its padding and Services its top padding (`short:`) |
-| ≥ `xl` | Services rows move the title beside the two sides (3/4/5 of 12 columns — any earlier and the titles take three lines); the trust bar's label moves beside its logos; header links get more space; and the whole page grows with the window: root font size 16px at 1280, 18px at 1920, 20px at 2560, at most 24px from 3840, less on wide but short windows (§Layout) |
+| < `md` | Header links move into the phone menu; trust-bar logos two to a row, three from `sm:`; all grids 1-up; footer two columns under a full-width brand block |
+| < `sm` | The hero's email pill is a card with two rows, and its facts stack |
+| ≥ `xs` | The header's CTA shows once the hero has passed; on narrower phones it stays in the menu only, because photo, wordmark, button and menu icon do not fit on one line. The hero headline steps from 30px to 36px |
+| ≥ `sm` | Hero headline 48px; its email pill is one pill and its facts share a line; the globe grows from 520px to 736px |
+| ≥ `md` | Header links appear and the CTA is always there; hero headline 60px; `feature-grid-2` → 2-up; testimonials stay one column, capped at `max-w-2xl`; Services rows put their two sides next to each other; experience cards put the logo beside the words; footer brand on top of three link columns |
+| ≥ `lg` | Hero headline 72px and the globe 896px; the resume link appears and the header takes 40px side margins; trust-bar logos in one row; experience cards get their dates column; testimonials go three-up; footer 4-col |
+| ≥ `xl` | Hero headline 84px, the globe 1040px, and the location becomes a label on the globe; Services rows move the title beside the two sides (3/4/5 of 12 columns — any earlier and the titles take three lines); the trust bar's label moves beside its logos; header links get more space; and the whole page grows with the window: root font size 16px at 1280, 18px at 1920, 20px at 2560, at most 24px from 3840, less on wide but short windows (§Layout) |
 
-Display type never changes at call sites — the ladder lives inside `typographyResponsive`. Images are static imports; `ProjectCard` requires an explicit `sizes` (only the layout knows the slot); screenshots keep 16:9; avatars stay circles.
+Display type never changes at call sites — the ladder lives inside `typographyResponsive`. Images are static imports; `ProjectCard` requires an explicit `sizes` (only the layout knows the slot, and the numbers in `work.tsx` are measured); screenshots keep 16:9; avatars stay circles.
 
 ## Iteration guide
 
@@ -394,13 +409,15 @@ Display type never changes at call sites — the ladder lives inside `typography
 
 Purpose index for the keys outside the machine-checked maps. Class strings and their rationale comments live in `src/design/tokens.ts`.
 
-### `overrides` (86)
+### `overrides` (89)
 
-**Bands & shell** — `band-canvas` / `band-soft` / `band-dark` band surfaces · `band-padding` / `band-padding-compact` band rhythm · `container` the page column (80rem: 1280px at the 16px base, larger on big screens).
+**Bands & shell** — `band-canvas` / `band-soft` / `band-dark` band surfaces · `band-padding` / `band-padding-compact` band rhythm · `container` the page column (72rem: 1152px at the 16px base, larger on big screens).
 
-**Text roles** — `text-ink` / `text-body` / `text-muted` / `text-on-dark` / `text-on-dark-soft` the colour roles as classes (so `Text` never hard-codes one) · `wordmark` / `wordmark-dark` header/footer brand marks · `caption-muted` 12px meta at the `gray-700` floor · `trust-wordmark` the trust bar's stand-in for a mark without a logo file · `hero-subhead` the 18px subhead · `card-meta` white-card meta (see §Colour) · `testimonial-quote` the testimonials' quotes, a step above body text and in ink · `date-range` / `date-length` tenure dates and the length beside them · `contact-link` permanently underlined contact links.
+**Text roles** — `text-ink` / `text-body` / `text-muted` / `text-on-dark` / `text-on-dark-soft` the colour roles as classes (so `Text` never hard-codes one) · `wordmark` / `wordmark-dark` header/footer brand marks · `caption-muted` 12px meta at the `gray-700` floor · `trust-wordmark` the trust bar's stand-in for a mark without a logo file · `card-meta` white-card meta (see §Colour) · `testimonial-quote` the testimonials' quotes, a step above body text and in ink · `date-range` / `date-length` tenure dates and the length beside them · `contact-link` permanently underlined contact links.
 
-**Interaction deltas** — `button-primary-hover` / `button-primary-press` / `button-secondary-hover` / `button-disabled` button states · `link-hover` / `category-tab-hover` / `footer-link-hover` / `wordmark-hover` / `client-logo-hover` link states · `control-radius` the control radius as a standalone key (FAQ summary outline, the header's resume link).
+**Hero & globe** — `hero-greeting` / `hero-subhead` the greeting line of the `<h1>` and the subhead · `hero-rule` / `hero-divider` the short rule and the divider in the links row · `reach-pill` / `reach-email` the email pill and the address in it · `globe-ink` / `globe-orbit` / `globe-ring` / `globe-marker` the globe's dots, its orbit line and Ahmedabad's ring and marker · `globe-ping` the ring's three beats · `globe-pin` the location label on the globe · `dot-shield` the page-coloured patch behind small text on the dots.
+
+**Interaction deltas** — `button-primary-hover` / `button-primary-press` / `button-secondary-hover` / `button-disabled` button states · `link-hover` / `category-tab-hover` / `footer-link-hover` / `wordmark-hover` / `client-logo-hover` link states · `control-radius` the control radius as a standalone key (FAQ summary outline, the header's resume link, the hero's "See my work" link).
 
 **Focus & touch** — `focus-ring` / `focus-ring-dark` / `focus-ring-inline` visible focus · `skip-link` skip to content · `skip-target` no outline on `<main>` after the skip · `button-icon-touch` the 44px tappable icon button.
 
@@ -416,8 +433,6 @@ Purpose index for the keys outside the machine-checked maps. Class strings and t
 
 **Services rows** — `rough-sheet` / `rough-divider` the dashed handed-over side · `wireframe-line` / `wireframe-box` / `wireframe-photo` the parts drawn on it · `connector` the line between the two sides · `source-mark` words an answer was built from · `chat-bubble` the question.
 
-**Terminal** — `terminal-frame` / `terminal-bar` / `terminal-dot` / `terminal-title` / `terminal-body` / `terminal-line-command` / `terminal-line-status` / `terminal-glyph` / `terminal-cursor` the hero terminal family.
+### `layout` (3)
 
-### `layout` (6)
-
-`hero-grid` + `hero-col-content` + `hero-col-mockup` — the hero's 12-column 7/5 split · `feature-grid-2` — the Work card grid and the Stack groups · `feature-grid-3` — the same collapse to three columns, used today only by the `/tokens` gallery · `footer-grid` — the footer's 2→3→4 columns.
+`feature-grid-2` — the Work card grid and the Stack groups · `feature-grid-3` — the same collapse to three columns, used today only by the `/tokens` gallery · `footer-grid` — the footer's 2→3→4 columns.

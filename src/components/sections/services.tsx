@@ -62,13 +62,10 @@ function ServiceRow({ item }: { readonly item: Capability }) {
 
 export function Services() {
   return (
-    // lg:short:pt-12 matches the hero's lg:short:pb-12: on a short laptop
-    // window the grey under the logo band stays as tall as the white above it.
     <Section
       id="services"
       surface="soft"
       labelledBy={headingId("services")}
-      className="lg:short:pt-12"
     >
       <Container>
         <BandHeader

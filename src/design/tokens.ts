@@ -7,11 +7,18 @@
  * globals.css, run `npm run verify`.
  */
 
+// text-hero and tracking-display are custom values from @theme in globals.css.
+// src/lib/cn.ts names them for tailwind-merge, which would otherwise read
+// text-hero as a text colour and drop it next to one.
 export const typography = {
-  "display-xl": "font-display text-6xl font-bold leading-none tracking-tight",
-  "display-lg": "font-display text-5xl font-bold leading-none tracking-tight",
-  "display-md": "font-display text-4xl font-bold leading-tight tracking-tight",
-  "display-sm": "font-display text-3xl font-bold leading-tight tracking-normal",
+  "display-xl":
+    "font-display text-hero font-semibold leading-none tracking-display",
+  "display-lg":
+    "font-display text-3xl font-semibold leading-tight tracking-tight",
+  "display-md":
+    "font-display text-2xl font-semibold leading-tight tracking-tight",
+  "display-sm":
+    "font-display text-xl font-semibold leading-tight tracking-tight",
   "title-lg": "text-2xl font-semibold leading-tight tracking-tight",
   "title-md": "text-lg font-semibold leading-snug",
   "title-sm": "text-base font-semibold leading-snug",
@@ -27,16 +34,16 @@ export const typography = {
  *  display sizes already include their mobile-to-desktop steps, so components
  *  never write breakpoint prefixes like `md:text-5xl` themselves. */
 export const typographyResponsive = {
-  // sm:text-4xl because the hero takes its tablet layout from 640px wide. At
-  // 30px the headline there was narrower than its own 18px subhead.
+  // Every step keeps "I build web products" on one line inside the page's side
+  // padding: 30px below 352px wide (xs), where 36px is 10px too wide.
   "display-xl":
-    "font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-none tracking-tight",
+    "font-display text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-hero font-semibold leading-none tracking-display",
   "display-lg":
-    "font-display text-3xl md:text-4xl lg:text-5xl font-bold leading-none tracking-tight",
+    "font-display text-2xl md:text-3xl font-semibold leading-tight tracking-tight",
   "display-md":
-    "font-display text-2xl md:text-4xl font-bold leading-tight tracking-tight",
+    "font-display text-xl md:text-2xl font-semibold leading-tight tracking-tight",
   "display-sm":
-    "font-display text-2xl md:text-3xl font-bold leading-tight tracking-normal",
+    "font-display text-lg md:text-xl font-semibold leading-tight tracking-tight",
   "title-lg": "text-2xl font-semibold leading-tight tracking-tight",
   "title-md": "text-lg font-semibold leading-snug",
   "title-sm": "text-base font-semibold leading-snug",
@@ -53,24 +60,23 @@ export const typographyResponsive = {
  *  prefixed delta keys in `overrides` (hover/press/disabled). */
 export const components = {
   "button-primary":
-    "bg-neutral-900 text-white text-sm font-semibold leading-none px-5 py-3 h-11 rounded-lg",
+    "bg-ink text-white text-sm font-semibold leading-none px-5 py-3 h-11 rounded-full",
   "button-secondary":
-    "bg-white text-neutral-900 border border-gray-200 text-sm font-semibold leading-none px-5 py-3 h-11 rounded-lg",
-  "button-icon-circular":
-    "bg-white text-neutral-900 border border-gray-200 size-9 rounded-full",
+    "bg-white text-ink border border-gray-200 text-sm font-semibold leading-none px-5 py-3 h-11 rounded-full",
+  "button-icon-circular": "bg-transparent text-ink size-9 rounded-full",
   "button-text-link":
-    "bg-transparent text-neutral-900 text-sm font-semibold leading-none",
+    "bg-transparent text-ink text-sm font-semibold leading-none",
   "text-link":
-    "bg-transparent text-neutral-900 text-base font-normal leading-normal",
-  "top-nav": "bg-white text-neutral-900 text-sm font-medium leading-snug h-16",
-  "feature-card": "bg-neutral-100 text-neutral-900 rounded-xl p-8",
+    "bg-transparent text-ink text-base font-normal leading-normal",
+  "top-nav": "bg-gray-50 text-ink text-sm font-medium leading-snug h-16",
+  "feature-card": "bg-neutral-100 text-ink rounded-2xl p-8",
   "feature-icon-card":
-    "bg-white text-neutral-900 border border-gray-200 rounded-xl p-6",
+    "bg-white text-ink border border-gray-200 rounded-2xl p-6 shadow-xs",
   "category-tab":
-    "bg-transparent text-gray-500 text-sm font-medium leading-snug px-3.5 py-2 rounded-lg",
-  "avatar-circle": "bg-neutral-100 text-neutral-900 size-9 rounded-full",
+    "bg-transparent text-gray-600 text-sm font-medium leading-snug px-3.5 py-2 rounded-full",
+  "avatar-circle": "bg-gray-100 text-ink size-9 rounded-full",
   "badge-pill":
-    "bg-neutral-100 text-neutral-900 text-xs font-medium leading-snug px-3 py-1 rounded-full",
+    "bg-gray-100 text-ink text-xs font-medium leading-snug px-3 py-1 rounded-full",
   footer:
     "bg-neutral-950 text-zinc-400 text-sm font-normal leading-normal py-16",
 } as const;
@@ -80,7 +86,7 @@ export const components = {
  *  class strings — check-tokens does not diff this map. */
 export const overrides = {
   wordmark:
-    "font-display text-lg font-semibold tracking-tight text-neutral-900",
+    "font-display text-xl font-semibold tracking-tight text-ink",
   "wordmark-dark":
     "font-display text-2xl font-semibold tracking-tight text-white",
   // gray-500 on white measures 4.84:1 — it only just passes the WCAG AA
@@ -90,11 +96,38 @@ export const overrides = {
   // to it: the band it sits on is black, where gray-500 is 4.1:1 and fails.
   "trust-wordmark":
     "font-display text-lg font-semibold tracking-tight text-white",
+  // The greeting is the first line of the <h1>, so it has to undo every part of
+  // display-xl it sits inside: face, size, weight, tracking and ink.
+  "hero-greeting":
+    "font-sans text-lg md:text-xl font-medium leading-snug tracking-normal text-gray-600",
   // No other token is 18px + normal weight (title-md is 18px but bold). Body
   // tone, like every other subhead: it is the sentence that says what I do.
-  "hero-subhead": "text-lg font-normal leading-normal text-gray-700",
+  "hero-subhead": "text-lg md:text-xl font-normal leading-normal text-gray-600",
+  "hero-rule": "h-0.5 w-16 rounded-full bg-gray-300",
+  "hero-divider": "h-4 w-px bg-gray-300",
+  // The page's one lifted surface. On phones it is a two-row card, so the
+  // corner is 32px there and a full pill from sm.
+  "reach-pill":
+    "rounded-4xl sm:rounded-full border border-gray-200 bg-white shadow-float",
+  // wrap-anywhere: with a bigger default font in the browser the address is
+  // wider than a 320px phone; it then breaks instead of pushing the page wide.
+  "reach-email":
+    "font-mono text-sm font-normal leading-snug text-ink wrap-anywhere",
+  // The globe is decoration: dots at 8 to 40% of the ink, an orbit line at 20%.
+  // Emerald marks the one live thing on it, Ahmedabad, as it marks "available".
+  "globe-ink": "bg-ink",
+  "globe-orbit": "stroke-ink/20",
+  "globe-ring": "stroke-emerald-500/45",
+  "globe-ping": "stroke-emerald-500",
+  // Behind small text that sits on the globe. The same colour as band-canvas,
+  // so it is invisible wherever there are no dots.
+  "dot-shield": "rounded-full bg-gray-50 shadow-shield",
+  "globe-marker": "fill-emerald-500",
+  // 12px, so gray-600 and not the muted grey: 7.23:1 on the page behind it.
+  "globe-pin":
+    "h-7 items-center rounded-full border border-gray-200 bg-white/90 px-3 font-mono text-xs font-normal whitespace-nowrap text-gray-600",
   // WHITE BACKGROUNDS ONLY: gray-500 is 4.83:1 on white (passes AA) but 4.43:1
-  // on neutral-100 (fails). On grey cards use the default gray-700 instead.
+  // on neutral-100 (fails). On grey cards use the default body grey instead.
   "card-meta": "text-sm font-normal leading-normal text-gray-500",
   // The testimonials' quotes: a step above body text, and ink instead of
   // gray-700, because the words are what that band is for. 20px from xl is the
@@ -104,40 +137,45 @@ export const overrides = {
     "text-lg font-normal leading-normal text-neutral-900 xl:text-xl",
   // DESIGN.md names text colours as roles. These five carry those roles so the
   // Text component never hard-codes a colour.
-  "text-ink": "text-neutral-900",
-  "text-body": "text-gray-700",
-  // Banned below 14px text (same 4.84:1 measurement as caption-muted). The
-  // Text component's props make that combination a compile error.
+  // ink is a custom colour from @theme in globals.css. Measured on the gray-50
+  // page: ink is 17.14:1 and gray-600 7.23:1 (7.56:1 on a white card).
+  "text-ink": "text-ink",
+  "text-body": "text-gray-600",
+  // Banned below 14px text (same 4.84:1 measurement as caption-muted, and
+  // only 4.63:1 on the gray-50 page). The Text component's props make that
+  // combination a compile error.
   "text-muted": "text-gray-500",
   "text-on-dark": "text-white",
   "text-on-dark-soft": "text-zinc-400",
-  "band-canvas": "bg-white",
+  "band-canvas": "bg-gray-50",
   "band-soft": "bg-gray-50",
   "band-dark": "bg-neutral-950",
   "band-padding": "py-24",
   "band-padding-compact": "py-12",
-  container: "mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8",
+  container: "mx-auto w-full max-w-6xl px-5 sm:px-8 xl:px-5",
   "focus-ring":
-    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900",
+    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
   "focus-ring-dark":
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
   // Has a radius because a focus outline on a square inline element draws a
   // hard rectangle. A caller can pass its own radius; twMerge keeps the last.
   "focus-ring-inline":
-    "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900",
+    "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
   // The control radius as its own key, because section files are banned from
   // writing rounded classes directly.
-  "control-radius": "rounded-lg",
-  // Press is neutral-700, one step past hover's neutral-800 — a press that
+  "control-radius": "rounded-full",
+  // Press is gray-700, one step past hover's gray-800 — a press that
   // matches hover would be invisible while the pointer is on the button.
-  "button-primary-press": "active:bg-neutral-700",
-  // Hovers change colour only — no movement, no shadow. globals.css switches
-  // the transition off for people who prefer reduced motion.
-  "button-primary-hover": "transition-colors hover:bg-neutral-800",
+  "button-primary-press": "active:bg-gray-700",
+  // Hovers change colour. The dark button also lifts 1px, and only for people
+  // who have not asked for reduced motion; globals.css switches the transition
+  // off for those who have.
+  "button-primary-hover":
+    "transition hover:bg-gray-800 motion-safe:hover:-translate-y-px",
   "button-secondary-hover":
-    "transition-colors hover:bg-gray-50 hover:border-gray-300",
-  "link-hover": "transition-colors hover:text-neutral-600",
-  "category-tab-hover": "transition-colors hover:text-neutral-900",
+    "transition-colors hover:bg-gray-100 hover:border-gray-300",
+  "link-hover": "transition-colors hover:text-gray-600",
+  "category-tab-hover": "transition-colors hover:text-ink",
   "footer-link-hover": "transition-colors hover:text-zinc-100",
   "wordmark-hover": "transition-opacity hover:opacity-75",
   // pointer-events-none only stops the cursor changing over the padding; a
@@ -147,7 +185,7 @@ export const overrides = {
   // DESIGN.md's circular icon button is 36px — under the house 44px
   // touch-target rule (WCAG 2.5.5). Anything tappable uses this 44px version.
   "button-icon-touch":
-    "inline-flex items-center justify-center size-11 rounded-full text-neutral-900",
+    "inline-flex items-center justify-center size-11 rounded-full text-ink",
   "browser-frame": "rounded-lg border border-gray-200 overflow-hidden",
   "browser-frame-bar": "h-9 bg-gray-50 border-b border-gray-200 px-3",
   "browser-frame-dot": "size-2.5 rounded-full bg-gray-300",
@@ -159,12 +197,12 @@ export const overrides = {
   // globals.css. The border is always there, transparent when dark, so the
   // button keeps its width when it changes.
   "header-cta":
-    "border border-transparent hero-in-view:bg-white hero-in-view:text-neutral-900 hero-in-view:border-gray-200 hero-in-view:hover:bg-gray-50 hero-in-view:hover:border-gray-300 hero-in-view:active:bg-gray-100",
+    "border border-transparent hero-in-view:bg-white hero-in-view:text-ink hero-in-view:border-gray-200 hero-in-view:hover:bg-gray-100 hero-in-view:hover:border-gray-300 hero-in-view:active:bg-gray-200",
   // The line under the nav label of the section in view. The grey part is the
   // whole section, the ink part is how far through it the page is. Without the
   // grey, a half-filled line looks like an underline in the wrong place.
   "nav-track": "bg-gray-300",
-  "nav-fill": "bg-neutral-900",
+  "nav-fill": "bg-ink",
   "hairline-top": "border-t border-gray-200",
   "hairline-bottom": "border-b border-gray-200",
   // 10% white, never solid grey: a grey line on near-black looks like a gap
@@ -177,7 +215,7 @@ export const overrides = {
   // whole page — the only blue anywhere on it.
   "skip-target": "focus:outline-none",
   "skip-link":
-    "sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-3 focus:rounded-lg focus:bg-neutral-900 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white",
+    "sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-3 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white",
   // Text colour picked by measurement, not taste: dark ink beats white on
   // orange-400 (7.54:1 vs 2.38), pink-500 (5.00 vs 3.58) and emerald-400
   // (9.25 vs 1.94). On violet-500 neither passes AA, so the background itself
@@ -186,11 +224,14 @@ export const overrides = {
   "avatar-tone-pink": "bg-pink-500 text-neutral-900",
   "avatar-tone-violet": "bg-violet-600 text-white",
   "avatar-tone-emerald": "bg-emerald-400 text-neutral-900",
-  "availability-dot": "size-2 rounded-full bg-emerald-500",
+  // A still halo, not a pulse: the one pulse on the page is the globe's marker,
+  // and that stops after three beats.
+  "availability-dot":
+    "size-2 rounded-full bg-emerald-500 ring-3 ring-emerald-500/20",
   "availability-dot-muted": "size-2 rounded-full bg-gray-400",
   // The same green on the header photo. One step bigger than availability-dot
   // and ringed in white, or it disappears into the picture behind it.
-  "presence-dot": "size-2.5 rounded-full bg-emerald-500 ring-2 ring-white",
+  "presence-dot": "size-2.5 rounded-full bg-emerald-500 ring-2 ring-gray-50",
   // The clip and the radius must travel together: without overflow-hidden the
   // image's square corners sit on top of the rounded frame.
   "photo-frame": "overflow-hidden rounded-2xl",
@@ -244,35 +285,10 @@ export const overrides = {
   // on a 320px phone is wider than the screen and pushed the page sideways.
   // Now it breaks instead. Nothing changes while it fits.
   "contact-link":
-    "bg-transparent text-neutral-900 text-base font-normal leading-normal underline underline-offset-4 wrap-anywhere",
+    "bg-transparent text-ink text-base font-normal leading-normal underline underline-offset-4 wrap-anywhere",
   // Carries no text colour on purpose — it inherits the footer's zinc-400.
   "availability-pill-dark":
     "inline-flex items-center gap-2 rounded-full bg-neutral-900 px-3 py-1",
-  // The site's second dark surface (after the footer). Measured on
-  // neutral-950: zinc-400 is 7.5:1, white 19.8:1, emerald-400 11.4:1
-  // (emerald-500 is only 8.0:1 — that is why the accent steps to 400 here).
-  // gray-500 measures 4.1:1 and FAILS — never use text-muted or card-meta
-  // tones inside the terminal. No border: on near-black it reads as a seam.
-  "terminal-frame": "bg-neutral-950 rounded-2xl shadow-md",
-  // The same sides as terminal-body (px-4 sm:px-6), so the dots line up with
-  // the text below at every width. 10% white line for the same reason as
-  // footer-divider.
-  "terminal-bar": "h-9 border-b border-white/10 px-4 sm:px-6",
-  // Monochrome on purpose, not red/yellow/green traffic lights — emerald is
-  // the page's only accent and decoration must not compete with it.
-  "terminal-dot": "size-2.5 rounded-full bg-white/15",
-  "terminal-title": "font-mono text-xs font-medium leading-snug text-zinc-400",
-  // The typing animation cuts a line off rather than wrap it, and at 360px wide
-  // the longest line lost its last letter. So the sides are 16px below 640px
-  // and the text is 12px below 352px (xs): every line fits from 320px up.
-  // wrap-anywhere only matters when the lines do wrap (reduced motion) and the
-  // browser's default font is bigger than usual.
-  "terminal-body":
-    "px-4 py-6 sm:px-6 font-mono text-xs xs:text-sm font-normal leading-normal text-zinc-400 wrap-anywhere",
-  "terminal-line-command": "text-white",
-  "terminal-line-status": "text-emerald-400",
-  "terminal-glyph": "text-emerald-400",
-  "terminal-cursor": "select-none text-white",
   // Services rows: what a client hands over is a dashed sheet drawn straight
   // on the band, what they get back is a white card. Never swap the two.
   // The grey parts are decoration — gray-400 measures only 2.49:1 on gray-50 —
@@ -290,12 +306,9 @@ export const overrides = {
     "bg-neutral-100 text-neutral-900 text-base font-normal leading-normal rounded-xl px-4 py-2",
 } as const;
 
-/** Only the six responsive collapses DESIGN.md itself names. Every other grid,
+/** Only the three responsive collapses DESIGN.md itself names. Every other grid,
  *  flex and gap class is written directly in section files, on purpose. */
 export const layout = {
-  "hero-grid": "grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16",
-  "hero-col-content": "lg:col-span-7",
-  "hero-col-mockup": "lg:col-span-5",
   "feature-grid-3": "grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3",
   "feature-grid-2": "grid grid-cols-1 gap-6 md:grid-cols-2",
   "footer-grid": "grid grid-cols-2 gap-10 md:grid-cols-3 lg:grid-cols-4",

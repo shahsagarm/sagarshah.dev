@@ -129,23 +129,6 @@ export interface NavContent {
   readonly menuTitle: string;
 }
 
-export type TerminalLineKind = "prompt" | "result" | "branch" | "status";
-
-// Data only — the glyph each kind renders as (">", "✓", tree bars) lives in
-// the TerminalFrame primitive.
-export interface TerminalLine {
-  readonly kind: TerminalLineKind;
-  readonly text: string;
-  readonly cursor?: boolean;
-}
-
-export interface HeroTerminal {
-  readonly title: string;
-  // Line count is free — typewriter timing is computed per line from text
-  // length — but keep around 8 lines so the hero columns stay balanced.
-  readonly lines: readonly TerminalLine[];
-}
-
 export interface HeroContent {
   readonly id: SectionId;
   readonly eyebrow: string;
@@ -157,7 +140,6 @@ export interface HeroContent {
   readonly secondary: LinkItem;
   readonly location: string;
   readonly portrait: Photo;
-  readonly terminal: HeroTerminal;
 }
 
 // Logo files crop very differently — shosho is edge-to-edge letters, wingie

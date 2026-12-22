@@ -15,8 +15,8 @@ export const FOOTER = {
       // the site — remove a row and that section becomes unreachable
       // (check-anchors fails).
       links: [
-        { label: "Services", href: "#services" },
         { label: "Work", href: "#work" },
+        { label: "Services", href: "#services" },
         { label: "About", href: "#about" },
         { label: "Testimonials", href: "#testimonials" },
         { label: "Experience", href: "#experience" },

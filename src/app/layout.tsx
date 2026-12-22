@@ -82,7 +82,13 @@ export default function RootLayout({
       lang="en"
       className={`${fontDisplay.variable} ${fontSans.variable} ${fontMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-white font-sans text-gray-700">
+      <body
+        className={cn(
+          "flex min-h-full flex-col font-sans",
+          tokens.overrides["band-canvas"],
+          tokens.overrides["text-body"],
+        )}
+      >
         <SkipLink />
         <SiteHeader />
         {/* tabIndex={-1}: without it the skip link moves the scroll position but
