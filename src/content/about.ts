@@ -1,16 +1,24 @@
-import familyPhoto from "@/assets/images/sagar-family.jpg";
+import familyPrint from "@/assets/images/sagar-family-print.jpg";
+import posePrint from "@/assets/images/sagar-pose-print.jpg";
 
 import type { AboutContent } from "./types";
 
 export const ABOUT = {
   header: {
     id: "about",
-    eyebrow: "About",
     heading: "A decade of building for the web. Still not bored.",
   },
-  photo: {
-    src: familyPhoto,
-    alt: "Sagar Shah, on the right, standing outdoors in the evening with his family in front of a floodlit stone wall, wearing a brown-striped shirt and white trousers.",
+  // Cropped copies of sagar-family.jpg and sagar-full-pose.jpg. Those show the
+  // whole scene, and at the size of a print a face in them is about 40px wide.
+  photos: {
+    large: {
+      src: familyPrint,
+      alt: "Sagar Shah, on the right, standing outdoors in the evening with his family in front of a floodlit stone wall, wearing a brown-striped shirt and white trousers.",
+    },
+    small: {
+      src: posePrint,
+      alt: "Sagar Shah standing outdoors under trees, smiling, in a red shirt with white dots and sunglasses.",
+    },
   },
   paragraphs: [
     [

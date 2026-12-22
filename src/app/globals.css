@@ -331,8 +331,31 @@
   }
 }
 
-/* Work: for the page's first four seconds a product screenshot is skipped (not
-   drawn, so not fetched) unless its box reaches the screen. After that it is
+/* About: each print turns into its tilt and rises its last 16px as it scrolls
+   in, and rests once it is fully on screen. Driven by the print's own view(),
+   like hand-back above, and under the same rules: call sites MUST write
+   motion-safe:, the timeline and the range come AFTER the shorthand, and no
+   ancestor of a print may clip with overflow-hidden. The tilt it ends on is
+   the print's own rotate class, so an engine without view() shows it at
+   rest. */
+@keyframes print-settle {
+  from {
+    rotate: 0deg;
+    translate: 0 calc(var(--spacing) * 4);
+  }
+}
+
+@utility print-settle {
+  @supports (animation-timeline: view()) {
+    animation: print-settle linear backwards;
+    animation-timeline: view();
+    animation-range: entry;
+  }
+}
+
+/* Work, and About's two photos: for the page's first four seconds a picture is
+   skipped (not drawn, so not fetched) unless its box reaches the screen. After
+   that it is
    an ordinary loading="lazy" picture, fetched well ahead of the reader.
    Both halves are measured:
    - loading="lazy" alone: Chrome fetches a lazy picture from far away. In
@@ -365,17 +388,6 @@
    its transition. Never true without scroll timelines. */
 @custom-variant hero-in-view {
   @container style(--hero-in-view: 1) {
-    @slot;
-  }
-}
-
-/* photo-fits: a window tall enough for the About photo to stick whole: 96px
-   from the top (top-24) plus the photo at its tallest, 587px at the 16px base.
-   On a shorter window a stuck photo would stay cut off at the bottom edge, so
-   there it scrolls past like any other picture. Where the page grows, the
-   1.8vh limit on the root size keeps it fitting. */
-@custom-variant photo-fits {
-  @media (height >= 42.75rem) {
     @slot;
   }
 }

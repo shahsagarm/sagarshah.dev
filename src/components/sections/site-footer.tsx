@@ -140,7 +140,11 @@ export function SiteFooter() {
                   key={segment.href}
                   href={segment.href}
                   variant="unstyled"
-                  className={cn(ROW_CLASS, "underline underline-offset-4")}
+                  className={cn(
+                    ROW_CLASS,
+                    tokens.overrides["focus-ring-prose"],
+                    "underline underline-offset-4",
+                  )}
                 >
                   {segment.text}
                 </Link>

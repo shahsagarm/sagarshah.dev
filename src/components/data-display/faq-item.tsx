@@ -64,6 +64,7 @@ export function FaqItem({ item, groupName, open }: FaqItemProps) {
                     tokens.overrides["contact-link"],
                     tokens.overrides["link-hover"],
                     tokens.overrides["focus-ring-inline"],
+                    tokens.overrides["focus-ring-prose"],
                   )}
                 >
                   {segment.text}

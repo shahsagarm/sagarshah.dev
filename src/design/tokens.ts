@@ -99,6 +99,9 @@ export const overrides = {
   // No other token is 18px + normal weight (title-md is 18px but bold). Body
   // tone, like every other subhead: it is the sentence that says what I do.
   "hero-subhead": "text-lg md:text-xl font-normal leading-normal text-gray-600",
+  // About opens and closes in this: its first paragraph and its last line.
+  // hero-subhead in ink (17.14:1 on the page), because it is the statement.
+  "about-lead": "text-lg md:text-xl font-normal leading-normal text-ink",
   "hero-rule": "h-0.5 w-16 rounded-full bg-gray-300",
   "hero-divider": "h-4 w-px bg-gray-300",
   // The page's one surface that is lifted at rest. On phones it is a two-row
@@ -158,6 +161,10 @@ export const overrides = {
   // hard rectangle. A caller can pass its own radius; twMerge keeps the last.
   "focus-ring-inline":
     "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
+  // On top of focus-ring-inline, for a link inside a sentence. At offset 2 the
+  // outline reaches 4px out, and a word space is about 4px wide, so it touched
+  // the word before the link.
+  "focus-ring-prose": "focus-visible:outline-offset-0",
   // The control radius as its own key, because section files are banned from
   // writing rounded classes directly.
   "control-radius": "rounded-full",
@@ -246,9 +253,13 @@ export const overrides = {
   // The same green on the header photo. One step bigger than availability-dot
   // and ringed in white, or it disappears into the picture behind it.
   "presence-dot": "size-2.5 rounded-full bg-emerald-500 ring-2 ring-gray-50",
+  // About's photos are prints: a white edge around the picture. A white
+  // surface with a hairline is how the page shows a real thing.
+  "photo-print": "bg-white border border-gray-200 rounded-2xl p-2 shadow-xs",
   // The clip and the radius must travel together: without overflow-hidden the
-  // image's square corners sit on top of the rounded frame.
-  "photo-frame": "overflow-hidden rounded-2xl",
+  // image's square corners sit on top of the rounded frame. 8px is the print's
+  // 16px corner less its 8px edge.
+  "photo-frame": "overflow-hidden rounded-lg",
   // Brand logos come in wildly different shapes, so one shared height would
   // make some read much bigger than others. These four heights were measured
   // together against the 40px slot — change one, re-check all four.

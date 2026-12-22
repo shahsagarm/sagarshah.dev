@@ -187,6 +187,7 @@ function ChatAnswer() {
               tokens.overrides["contact-link"],
               tokens.overrides["link-hover"],
               tokens.overrides["focus-ring-inline"],
+              tokens.overrides["focus-ring-prose"],
               tokens.typographyResponsive["body-sm"],
             )}
           >

@@ -59,6 +59,7 @@ export function Experience() {
               tokens.overrides["contact-link"],
               tokens.overrides["link-hover"],
               tokens.overrides["focus-ring-inline"],
+              tokens.overrides["focus-ring-prose"],
             )}
           >
             {EXPERIENCE.resumeLine.link.label}
