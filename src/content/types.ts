@@ -35,11 +35,8 @@ export interface Photo {
   readonly alt: string;
 }
 
-export type AvatarTone = "orange" | "pink" | "violet" | "emerald";
-
 export interface InitialsAvatar {
   readonly initials: string;
-  readonly tone: AvatarTone;
 }
 
 export type AvatarSource = Photo | InitialsAvatar;

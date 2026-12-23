@@ -129,12 +129,10 @@ export const overrides = {
   // WHITE BACKGROUNDS ONLY: gray-500 is 4.83:1 on white (passes AA) but 4.43:1
   // on neutral-100 (fails). On grey cards use the default body grey instead.
   "card-meta": "text-sm font-normal leading-normal text-gray-500",
-  // The testimonials' quotes: a step above body text, and ink instead of
-  // gray-700, because the words are what that band is for. 20px from xl is the
-  // one size off DESIGN.md's ladder: 24px in a column a third of the page wide
-  // would leave about 30 characters to a line.
-  "testimonial-quote":
-    "text-lg font-normal leading-normal text-neutral-900 xl:text-xl",
+  // The testimonials' quotes: a step above body text, and ink instead of the
+  // body grey, because the words are what that band is for. One size at every
+  // width: the cards' widths in testimonials.tsx are measured for it.
+  "testimonial-quote": "text-lg font-normal leading-normal text-ink",
   // DESIGN.md names text colours as roles. These five carry those roles so the
   // Text component never hard-codes a colour.
   // ink is a custom colour from @theme in globals.css. Measured on the gray-50
@@ -236,14 +234,6 @@ export const overrides = {
   "skip-target": "focus:outline-none",
   "skip-link":
     "sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-3 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white",
-  // Text colour picked by measurement, not taste: dark ink beats white on
-  // orange-400 (7.54:1 vs 2.38), pink-500 (5.00 vs 3.58) and emerald-400
-  // (9.25 vs 1.94). On violet-500 neither passes AA, so the background itself
-  // steps to violet-600, where white reads 5.89:1.
-  "avatar-tone-orange": "bg-orange-400 text-neutral-900",
-  "avatar-tone-pink": "bg-pink-500 text-neutral-900",
-  "avatar-tone-violet": "bg-violet-600 text-white",
-  "avatar-tone-emerald": "bg-emerald-400 text-neutral-900",
   // A still halo, not a pulse: the one pulse on the page is the globe's marker,
   // and that stops after three beats. Also the dot before a product's address:
   // green means live right now, wherever it appears.
