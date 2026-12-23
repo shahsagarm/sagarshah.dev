@@ -37,7 +37,7 @@ Every colour, type-size, radius, shadow, and border class string lives **only** 
 - **`src/lib/`:** `cn.ts` (clsx+twMerge), `now.ts` (`NOW` — the only permitted `new Date()`, prevents hydration mismatch), `duration.ts` (kept import-free so the check script can load it), `json-ld.ts`, `llms.ts` (builds `/llms.txt` from content).
 - **Images:** always static imports from `src/assets/`; `sizes` is required on `ProjectCard` (no default — only the layout knows the slot). Work's screenshots sit in a `shot-defer` box (`globals.css`) so they do not load with the first screen: never give them `loading="eager"` or `preload`, and keep `aspect-video` on that box. About's two photos sit in the same kind of box, with `aspect-4/5`. `public/` holds only PWA icons and the resume PDF.
 - **No dark mode.** `colorScheme` is hard-set to light; "dark" is one dark surface, the footer, with its own measured-contrast token set.
-- **Redesign in progress ("Quiet globe", branch `redesign`).** The shared tokens, the header, the hero, Work, Services, About, Testimonials and Experience carry the new look; the other bands are redesigned one per session and look half-way until then. `DESIGN.md`'s Overview lists which.
+- **Redesign in progress ("Quiet globe", branch `redesign`).** The shared tokens, the header, the hero, Work, Services, About, Testimonials, Experience and Stack carry the new look; the other bands are redesigned one per session and look half-way until then. `DESIGN.md`'s Overview lists which.
 
 ## Gotchas
 

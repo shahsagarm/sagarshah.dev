@@ -251,12 +251,20 @@ export const overrides = {
   // 16px corner less its 8px edge.
   "photo-frame": "overflow-hidden rounded-lg",
   // Brand logos come in wildly different shapes, so one shared height would
-  // make some read much bigger than others. These four heights were measured
-  // together against the 40px slot — change one, re-check all four.
+  // make some read much bigger than others. These three heights were measured
+  // together, and against the 64px square they sit in — change one, re-check
+  // all four. Measured there: every logo keeps at least 12px clear of the
+  // square's edge.
   "tech-logo": "h-8 w-auto",
   "tech-logo-wide": "h-6 w-auto",
   "tech-logo-narrow": "h-10 w-auto",
-  "tech-logo-slot": "flex size-10 shrink-0 items-center justify-center",
+  // The square under a tool's logo in Stack: the white surface with a
+  // hairline that the page keeps for real things, at the size of an app icon.
+  // No colour for the logo on purpose: the marks keep their brand colours.
+  // The green of Node.js and MongoDB belongs to real logos; it is not the
+  // page's accent.
+  "tech-tile":
+    "flex size-16 items-center justify-center rounded-xl border border-gray-200 bg-white shadow-xs",
   // These are wide wordmarks, so height alone is not enough — greenapex would
   // render 124px wide next to an 80px dotnpixel. object-left keeps each one
   // flush with the card's text edge. No colour class on purpose: the marks
@@ -321,10 +329,9 @@ export const overrides = {
     "bg-gray-100 text-ink text-base font-normal leading-normal rounded-xl px-4 py-2",
 } as const;
 
-/** Only the three responsive collapses DESIGN.md itself names. Every other grid,
+/** Only the two responsive collapses DESIGN.md itself names. Every other grid,
  *  flex and gap class is written directly in section files, on purpose. */
 export const layout = {
   "feature-grid-3": "grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3",
-  "feature-grid-2": "grid grid-cols-1 gap-6 md:grid-cols-2",
   "footer-grid": "grid grid-cols-2 gap-10 md:grid-cols-3 lg:grid-cols-4",
 } as const;

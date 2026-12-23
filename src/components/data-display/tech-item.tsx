@@ -28,12 +28,12 @@ export function TechItem({ item }: TechItemProps) {
         : tokens.overrides["tech-logo"];
 
   return (
-    <li className="flex items-center gap-2.5">
-      {/* Empty alt: the name is printed right beside the logo, and a named
+    <li className="flex flex-col items-start gap-2">
+      {/* Empty alt: the name is printed right under the logo, and a named
           image would make a screen reader say every label twice. sizes does
           nothing while the file is an SVG but stays correct if one of these
           is ever replaced by a PNG. */}
-      <span className={tokens.overrides["tech-logo-slot"]}>
+      <span className={tokens.overrides["tech-tile"]}>
         <Image src={item.logo} alt="" sizes="40px" className={optical} />
       </span>
       <Text as="span" variant="body-sm" tone="ink">
