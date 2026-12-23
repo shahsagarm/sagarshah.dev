@@ -393,6 +393,101 @@
   }
 }
 
+/* FAQ: one question. A closed row shows the first words of its answer in grey
+   (faq-peek), and the answer unrolls from that same line. ::details-content is
+   the box the browser keeps the answer in: it lies over the grey line and is
+   one line tall until the row opens. The first line must not move on opening,
+   so both take their place, width and offset from the same rules here, and
+   neither may use text-pretty or text-balance, which break lines differently.
+   The grey line is generated content, so find-in-page, copying and screen
+   readers meet each answer once.
+   @supports, because an engine that does not know ::details-content would
+   squeeze the answer into one column of the grid. There a row is a plain
+   accordion without the grey line. */
+@utility faq-row {
+  & .faq-peek {
+    display: none;
+  }
+
+  @supports selector(::details-content) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+
+    & > summary {
+      display: grid;
+      grid-area: 1 / 1 / span 2 / -1;
+      grid-template: subgrid / subgrid;
+    }
+
+    & .faq-peek,
+    &::details-content {
+      display: block;
+      box-sizing: content-box;
+      grid-area: 2 / 1;
+      max-inline-size: 32rem;
+      block-size: 1.5rem;
+      padding-block-start: 0.25rem;
+      /* clip, and only top to bottom: the email link's focus outline reaches
+         past the sides of the answer. */
+      overflow-y: clip;
+    }
+
+    & .faq-peek::before {
+      content: attr(data-peek);
+      hyphenate-character: "…";
+    }
+
+    /* A click on the grey line has to reach the summary under this box. */
+    &::details-content {
+      pointer-events: none;
+    }
+
+    &[open] .faq-peek {
+      visibility: hidden;
+    }
+
+    &[open]::details-content {
+      block-size: auto;
+      pointer-events: auto;
+    }
+
+    @media (width >= 64rem) {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+
+      & > summary {
+        grid-row: 1;
+      }
+
+      /* 0.125rem puts the answer on the question's baseline: exact at the
+         16px root, at most 2px off on the largest screens. */
+      & .faq-peek,
+      &::details-content {
+        grid-area: 1 / 6 / auto / span 6;
+        max-inline-size: none;
+        padding-block-start: 0.125rem;
+      }
+    }
+
+    /* Only where a height can animate to auto; elsewhere the row snaps. The
+       grey line comes back once the answer has rolled up, or the two would
+       overlap. That wait is a delay, which the kill switch at the end of this
+       file does not zero, hence the media query. */
+    @supports (interpolate-size: allow-keywords) {
+      @media (prefers-reduced-motion: no-preference) {
+        &::details-content {
+          transition:
+            block-size 0.3s,
+            content-visibility 0.3s allow-discrete;
+        }
+
+        &:not([open]) .faq-peek {
+          transition: visibility 0s 0.3s;
+        }
+      }
+    }
+  }
+}
+
 /* Work, and About's two photos: for the page's first four seconds a picture is
    skipped (not drawn, so not fetched) unless its box reaches the screen. After
    that it is
@@ -433,9 +528,8 @@
 }
 
 :root {
-  /* Lets `block-size: 0` -> `block-size: auto` animate, which is what makes the
-     FAQ accordion open smoothly instead of snapping. Chromium-only; elsewhere it
-     is inert and the accordion simply snaps. */
+  /* Lets a height animate to `auto`, which is what makes an FAQ answer unroll
+     (faq-row) instead of snapping open. Chromium-only; elsewhere it snaps. */
   interpolate-size: allow-keywords;
 }
 
@@ -755,24 +849,13 @@ body:has(dialog[open]) {
   }
 }
 
-::details-content {
-  block-size: 0;
-  overflow: hidden;
-  transition:
-    block-size 0.3s,
-    content-visibility 0.3s allow-discrete;
-}
-
-[open]::details-content {
-  block-size: auto;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  /* ::details-content is not matched by * — without it the FAQ still slides. */
+  /* Never add ::details-content to this list, although * does not match it: an
+     engine that does not know it drops the whole rule. faq-row holds its own
+     motion back. */
   *,
   *::before,
-  *::after,
-  *::details-content {
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

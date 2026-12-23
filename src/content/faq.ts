@@ -5,7 +5,6 @@ import type { FaqContent } from "./types";
 export const FAQ = {
   header: {
     id: "faq",
-    eyebrow: "FAQ",
     heading: "Questions people ask before hiring me.",
     subhead: "Short answers. Anything else, email me.",
   },

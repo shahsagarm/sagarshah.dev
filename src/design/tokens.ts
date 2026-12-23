@@ -161,7 +161,8 @@ export const overrides = {
     "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
   // On top of focus-ring-inline, for a link inside a sentence. At offset 2 the
   // outline reaches 4px out, and a word space is about 4px wide, so it touched
-  // the word before the link.
+  // the word before the link. An FAQ row wears it too: at offset 2 the row's
+  // hairline would show inside the outline.
   "focus-ring-prose": "focus-visible:outline-offset-0",
   // The control radius as its own key, because section files are banned from
   // writing rounded classes directly.
@@ -293,6 +294,11 @@ export const overrides = {
   // row.
   "career-tick": "border-l border-gray-300",
   "career-end": "font-mono text-xs font-normal leading-snug text-gray-700",
+  // The arrow at the end of an FAQ row: the light button's look, at 32px. The
+  // control is the whole row except an open answer (well over 44px tall), so
+  // the circle answers a pointer anywhere on it.
+  "faq-toggle":
+    "flex size-8 items-center justify-center rounded-full border border-gray-200 bg-white text-ink transition duration-200 group-open:rotate-180 group-hover/question:border-gray-300 group-hover/question:bg-gray-100",
   // Underlined on purpose: a link told apart from body text by colour alone
   // fails WCAG 1.4.1 — some people cannot see the colour difference.
   // wrap-anywhere: with a bigger default font in the browser, an email address
