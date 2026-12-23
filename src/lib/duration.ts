@@ -85,3 +85,20 @@ export function placeInSpan(
   const after = monthsBetween(spanStartISO, "present", now) - before - during;
   return { before, during, after };
 }
+
+// The calendar years a span touches, from spanStartISO to `now`, each with
+// the months of it that fall inside the span. The counts add up to the whole
+// span, so they can be the parts of a ruler drawn to the scale of placeInSpan.
+export function yearsInSpan(
+  spanStartISO: IsoMonth,
+  now: Date,
+): readonly { readonly year: number; readonly months: number }[] {
+  const [startYear, startMonth] = parse(spanStartISO);
+  const nowYear = now.getUTCFullYear();
+  return Array.from({ length: nowYear - startYear + 1 }, (_, index) => {
+    const year = startYear + index;
+    const from = year === startYear ? startMonth : 1;
+    const to = year === nowYear ? now.getUTCMonth() + 1 : 12;
+    return { year, months: to - from + 1 };
+  });
+}

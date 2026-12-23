@@ -309,6 +309,23 @@
   background-position: center top;
 }
 
+/* Experience: the line a role is drawn on. One row of the page's fine dots,
+   set closer and darker than dot-grid, because a single row has to read as a
+   line: a dot every 0.5rem, the ink at 30%. The row is 1rem tall, so the box
+   that wears it is h-4. `space`, not `repeat`: it spreads whole dots from
+   edge to edge, where repeat cut the last one in half. Decoration only: the
+   dates are written out under it. */
+@utility dot-rule {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--color-ink) 30%, transparent) 0.0625rem,
+    transparent 0.09rem
+  );
+  background-size: 0.5rem 1rem;
+  background-repeat: space no-repeat;
+  background-position: left center;
+}
+
 /* Services: each finished card slides out from the side of the thing it was
    made from, scrubbed by its own place in the viewport and at rest once it is
    fully on screen. Every card drives itself through an anonymous view(), so a
@@ -350,6 +367,29 @@
     animation: print-settle linear backwards;
     animation-timeline: view();
     animation-range: entry;
+  }
+}
+
+/* Experience: the ink part of a role's line draws from its first month to its
+   last as the row scrolls in, and is whole once the line is a quarter of the
+   way up the window. Driven by the line's own view(), like hand-back above,
+   and under the same rules: call sites MUST write motion-safe:, the timeline
+   and the range come AFTER the shorthand, and no ancestor may clip with
+   overflow-hidden. The range is not `entry`: the line is 6px tall, so its
+   whole entry is over in 6px of scrolling. Engines without view() show the
+   line whole. */
+@keyframes span-draw {
+  from {
+    scale: 0 1;
+  }
+}
+
+@utility span-draw {
+  transform-origin: left;
+  @supports (animation-timeline: view()) {
+    animation: span-draw linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 25%;
   }
 }
 

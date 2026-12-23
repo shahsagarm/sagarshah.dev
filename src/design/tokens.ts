@@ -258,23 +258,33 @@ export const overrides = {
   "tech-logo-narrow": "h-10 w-auto",
   "tech-logo-slot": "flex size-10 shrink-0 items-center justify-center",
   // These are wide wordmarks, so height alone is not enough — greenapex would
-  // render 142px wide next to a 91px dotnpixel. object-left keeps each one
-  // flush with the card edge.
-  "company-logo": "h-10 w-32 object-contain object-left",
-  // tabular-nums gives every digit the same width, so the three date columns
-  // line up. gray-700 because tenure is real information, not fine print.
-  "date-range": "text-sm font-normal leading-normal tabular-nums text-gray-700",
-  // The length at the end of that line of dates. Ink and semibold, because it
-  // is the one figure the career line above it draws.
-  "date-length": "font-semibold text-neutral-900",
-  // A role's place in the whole career, to scale: the grey line is the career,
-  // the ink part is this role. The same pair as the header's nav-track and
-  // nav-fill. Measured on the white card: gray-300 is 1.47:1, so the grey is
-  // decoration and only has to be there; neutral-900 is 17.93:1, and 12.18:1
-  // against the grey. Never the only place a date is given: the dates and the
-  // length are written out right under the line.
-  "career-track": "rounded-full bg-gray-300",
-  "career-fill": "rounded-full bg-neutral-900",
+  // render 124px wide next to an 80px dotnpixel. object-left keeps each one
+  // flush with the card's text edge. No colour class on purpose: the marks
+  // keep their brand colours (Sagar, 23 Dec 2026). Upwork's green and
+  // GreenApex's belong to real logos; they are not the page's accent.
+  "company-logo": "h-7 w-28 object-contain object-left",
+  // Geist Mono, like every address and measurement on the page: in it the
+  // three rows of dates line up letter for letter. gray-700 because tenure is
+  // real information, not fine print (10.3:1 on the white card).
+  "date-range": "font-mono text-sm font-normal leading-normal text-gray-700",
+  // The length at the end of that line of dates. Ink and a step heavier,
+  // because it is the one figure the line above it draws. Medium, not
+  // semibold: semibold Geist Mono at 14px looked heavy beside the dates.
+  "date-length": "font-medium text-ink",
+  // A role's place in the whole career, to scale: the row of dots is the
+  // career (dot-rule, globals.css), the ink part is this role. career-track
+  // goes on each of the line's three parts, never on the line as a whole (see
+  // experience-row.tsx). The dots are decoration and only have to be there;
+  // ink measures 17.92:1 on the white card. Never the only place a date is
+  // given: the dates and the length are written out right under the line.
+  "career-track": "dot-rule",
+  "career-fill": "rounded-full bg-ink",
+  // The ruler under the last role: a tick where each year begins, and the
+  // month at each of its two ends in Geist Mono. 12px, so gray-700 and not
+  // the body grey. The ticks are decoration: the dates are written in every
+  // row.
+  "career-tick": "border-l border-gray-300",
+  "career-end": "font-mono text-xs font-normal leading-snug text-gray-700",
   // Underlined on purpose: a link told apart from body text by colour alone
   // fails WCAG 1.4.1 — some people cannot see the colour difference.
   // wrap-anywhere: with a bigger default font in the browser, an email address
