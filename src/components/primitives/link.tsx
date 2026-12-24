@@ -45,6 +45,7 @@ export function Link({
   const classes = cn(
     VARIANT[variant],
     tokens.overrides["focus-ring-inline"],
+    variant === "inline" && tokens.overrides["focus-ring-prose"],
     className,
   );
 

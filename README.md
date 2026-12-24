@@ -1,65 +1,55 @@
-# sagarshah.dev
+<h1 align="center">sagarshah.dev</h1>
 
-Personal site of Sagar Shah — full stack AI engineer in Ahmedabad, India.
+<p align="center">
+  <b>I'm Sagar. I build web products end to end.</b><br>
+  This is my site, and all the code behind it.
+</p>
 
-**Live:** [sagarshah.dev](https://sagarshah.dev)
+<p align="center">
+  <a href="https://sagarshah.dev">See it live</a> ·
+  <a href="https://sagarshah.dev/#contact">Work with me</a> ·
+  <a href="#make-it-yours">Make it yours</a>
+</p>
 
-![sagarshah.dev — hero](.github/screenshot.png)
+<a href="https://sagarshah.dev"><img src=".github/screenshot.png" width="100%" alt="The first screen: Hi, I'm Sagar. I build web products end to end. Under it my email address, two buttons, and a dotted globe with a pin on Ahmedabad, India."></a>
 
-| | |
-|---|---|
-| Lighthouse (desktop) | **99** performance · **100** accessibility · **100** SEO |
-| Lighthouse (mobile) | 86 performance · **100** accessibility · **100** SEO |
-| Layout shift (CLS) | **0** |
-| Client-side JavaScript | **3** small components in the whole site |
-| Dependencies beyond React/Next | **6** |
-| License | MIT |
+## One message in, a finished website out
 
-## What makes it different
+You write a few sentences. Within a day there's a draft you can click through, every week something new that works, and then it's live. [Press Send and watch it happen](https://sagarshah.dev/#services).
 
-- **All styling lives in one file.** Every colour, font size, radius and shadow is defined in
-  [`src/design/tokens.ts`](src/design/tokens.ts). If a style is written anywhere else, the
-  build fails. Restyling the entire site means editing that one file — and a commit in the
-  git history proves it: fonts, weights and surfaces were swapped without touching a single
-  section file.
+<a href="https://sagarshah.dev/#services"><img src=".github/send.gif" width="100%" alt="A short clip in four steps. Somebody sends a message about a fitness studio. It becomes a grey draft, then a first class in colour, then the finished booking page, live at mokoboko.xyz."></a>
 
-- **Almost no JavaScript in the browser.** The mobile menu, the FAQ accordion and the
-  navigation highlighting all use built-in browser features instead of React code. Only
-  three client components exist: the mobile nav, a copy button, and the error screen.
+## Products I helped build
 
-- **The build checks the copy.** A link to a section that doesn't exist fails the build.
-  The day "over a decade of experience" stops being true, the build fails and says so —
-  the words on the page can't quietly go stale.
+[MokoBoko](https://mokoboko.xyz) takes class bookings for a fitness studio in Lisbon. [Fiskil](https://www.fiskil.com) lets banks and energy providers share customer data safely. [Lantern](https://withlantern.com) is an AI marketing platform. [Wingie](https://www.wingie.com) compares and books flights. All four are live, with real users.
 
-- **Accessibility is measured, not assumed.** Colour-contrast numbers are recorded next to
-  the colours they justify, and combinations that fail the standard are blocked — some of
-  them by the type checker itself.
+<p align="center">
+  <a href="https://sagarshah.dev/#work"><img src=".github/work.png" width="61.8%" alt="The four products on my site, each with a picture, what it does and what I built."></a>
+  <a href="https://sagarshah.dev"><img src=".github/phone.png" width="35.2%" alt="The first screen on a phone."></a>
+</p>
 
-- **Minimal on purpose.** No UI library, no animation library, no state library. Decisions
-  that were tried and rejected are written down in the code as comments, with the numbers
-  that justified them.
+> Great guy, highly recommended for any COMPLEX front-end development job! His skills are top-notch and he will be an amazing addition to any team.
+>
+> **Eugen Esanu**, founder of shosho.design
 
-## Built with
+## Built the way I'd build yours
 
-[Next.js 16](https://nextjs.org) · [React 19](https://react.dev) ·
-[TypeScript](https://typescriptlang.org) · [Tailwind CSS v4](https://tailwindcss.com) ·
-[Lucide](https://lucide.dev) icons
+| Accessibility | SEO | Speed, desktop | Speed, phone |
+|:-:|:-:|:-:|:-:|
+| **100** | **100** | **100** | **89** |
 
-## Project layout
+Measured with Google Lighthouse on 24 December 2026. Nothing jumps while the page loads.
 
-```
-src/
-├── content/     all the words on the page, in typed files
-├── design/      tokens.ts — every style decision in the project
-├── components/  building blocks → cards → page sections → the 3 client components
-├── lib/         small helpers
-└── app/         the page itself, plus icons, sitemap and social-preview image
-```
+- **Only three small parts need JavaScript.** The FAQ, the demos and the animations are plain HTML and CSS.
+- **The look lives in one file.** Change [`tokens.ts`](src/design/tokens.ts) and the whole page follows. A section that brings its own colours fails the check.
+- **The words are checked too.** A dead link fails the check, and so does "a decade of experience" once it's out of date.
+- **One person, with AI in the loop.** AI agents work in this code under [written rules](AGENTS.md), and the same check holds them to it.
 
-To change what the site says, edit `src/content/`. To change how it looks, edit
-`src/design/tokens.ts`. The two never mix.
+**Got something you want built?** [Tell me what you're working on](https://sagarshah.dev/#contact).
 
-## Running locally
+## Make it yours
+
+The code is free to use. You need Node 22.18 or newer.
 
 ```bash
 git clone https://github.com/shahsagarm/sagarshah.dev.git
@@ -68,36 +58,18 @@ npm install
 npm run dev
 ```
 
-Requires **Node 22.18 or newer**. One optional environment variable:
-`GOOGLE_ANALYTICS_ID` (analytics only load when it is set).
-
-| Script | What it does |
+| To change | Open |
 |---|---|
-| `npm run dev` | Development server |
-| `npm run build` | Production build |
-| `npm run verify` | Every check plus the build — the single gate before shipping |
+| The words | [`src/content/`](src/content/) |
+| The look | [`src/design/tokens.ts`](src/design/tokens.ts) |
+| The fonts | [`src/app/fonts.ts`](src/app/fonts.ts) |
+| The pictures | [`src/assets/images/`](src/assets/images/) |
+| The resume | [`public/files/`](public/files/) |
 
-## Make it yours
+Then run `npm run verify`. When it passes, put it online. Google Analytics stays off until you set `GOOGLE_ANALYTICS_ID`.
 
-MIT-licensed, so fork away. The build catches most mistakes for you:
+The code is [MIT](LICENSE). My words, photos, resume, client logos and quotes are about real people, so please replace them.
 
-1. **Content** — edit the files in [`src/content/`](src/content/). Dead links and stale
-   dates fail the build on their own.
-2. **Images** — replace the files in `src/assets/`; the resume PDF lives in `public/`.
-3. **Restyle** — change [`src/design/tokens.ts`](src/design/tokens.ts) and the three font
-   lines in `src/app/globals.css`. Nothing else to hunt down.
-4. **Verify** — `npm run verify`. If it passes, ship it.
+Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 · [design rules](DESIGN.md)
 
-[`DESIGN.md`](DESIGN.md) is the full design spec. [`AGENTS.md`](AGENTS.md) briefs AI coding
-agents on the house rules.
-
-## Versions
-
-- **v2** (this branch) — live at [sagarshah.dev](https://sagarshah.dev)
-- **v1** — preserved on the [`v1` branch](https://github.com/shahsagarm/sagarshah.dev/tree/v1)
-  and live at [v1.sagarshah.dev](https://v1.sagarshah.dev)
-
-## License
-
-Code is [MIT](LICENSE). The content is personal — copy, images, resume, client logos and
-testimonials describe a real person and real work; please replace them with your own.
+This is version 3. The first two are still online: v1 ([site](https://v1.sagarshah.dev), [code](https://github.com/shahsagarm/sagarshah.dev/tree/v1)) and v2 ([site](https://v2.sagarshah.dev), [code](https://github.com/shahsagarm/sagarshah.dev/tree/v2)).

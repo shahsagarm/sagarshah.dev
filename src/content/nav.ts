@@ -11,8 +11,8 @@ export const NAV = {
   // left out here but stay in the footer, which keeps every section linked
   // (check-anchors verifies this).
   links: [
-    { label: "Services", href: "#services" },
     { label: "Work", href: "#work" },
+    { label: "Services", href: "#services" },
     { label: "About", href: "#about" },
     { label: "Testimonials", href: "#testimonials" },
     { label: "Experience", href: "#experience" },

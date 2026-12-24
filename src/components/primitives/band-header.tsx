@@ -1,5 +1,6 @@
 import { Text } from "@/components/primitives/text";
 import type { SectionId } from "@/content/types";
+import * as tokens from "@/design/tokens";
 import { cn } from "@/lib/cn";
 
 // The <h2> id and the <section> aria-labelledby both come from this one
@@ -9,7 +10,6 @@ export const headingId = (id: SectionId): `${SectionId}-heading` =>
 
 export type BandHeaderProps = {
   id: SectionId;
-  eyebrow: string;
   heading: string;
   subhead?: string;
   className?: string;
@@ -17,31 +17,24 @@ export type BandHeaderProps = {
 
 export function BandHeader({
   id,
-  eyebrow,
   heading,
   subhead,
   className,
 }: BandHeaderProps) {
   return (
-    // The eyebrow is plain text, not a pill: it is the band's own name, as in
-    // the footer's Sections column, and a grey pill on every band only added a
-    // box.
-    <div className={cn("flex flex-col items-center text-center", className)}>
-      <Text variant="body-sm" tone="body">
-        {eyebrow}
-      </Text>
-      <Text
-        as="h2"
-        id={headingId(id)}
-        variant="display-lg"
-        className="mt-4 text-balance"
-      >
+    // text-balance, because on a phone most headings and sentences take two or
+    // three lines, and unbalanced the last one is often a single word.
+    <div
+      className={cn(
+        "mb-10 flex max-w-4xl flex-col gap-3 text-balance md:mb-14 md:gap-4 lg:mb-16",
+        className,
+      )}
+    >
+      <Text as="h2" id={headingId(id)} variant="display-lg">
         {heading}
       </Text>
       {subhead ? (
-        <Text variant="body-md" className="mt-4 max-w-2xl text-balance">
-          {subhead}
-        </Text>
+        <p className={tokens.overrides["hero-subhead"]}>{subhead}</p>
       ) : null}
     </div>
   );

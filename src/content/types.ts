@@ -35,18 +35,14 @@ export interface Photo {
   readonly alt: string;
 }
 
-export type AvatarTone = "orange" | "pink" | "violet" | "emerald";
-
 export interface InitialsAvatar {
   readonly initials: string;
-  readonly tone: AvatarTone;
 }
 
 export type AvatarSource = Photo | InitialsAvatar;
 
 export interface BandHeaderContent {
   readonly id: SectionId;
-  readonly eyebrow: string;
   readonly heading: string;
   readonly subhead?: string;
 }
@@ -129,23 +125,6 @@ export interface NavContent {
   readonly menuTitle: string;
 }
 
-export type TerminalLineKind = "prompt" | "result" | "branch" | "status";
-
-// Data only — the glyph each kind renders as (">", "✓", tree bars) lives in
-// the TerminalFrame primitive.
-export interface TerminalLine {
-  readonly kind: TerminalLineKind;
-  readonly text: string;
-  readonly cursor?: boolean;
-}
-
-export interface HeroTerminal {
-  readonly title: string;
-  // Line count is free — typewriter timing is computed per line from text
-  // length — but keep around 8 lines so the hero columns stay balanced.
-  readonly lines: readonly TerminalLine[];
-}
-
 export interface HeroContent {
   readonly id: SectionId;
   readonly eyebrow: string;
@@ -155,77 +134,93 @@ export interface HeroContent {
   readonly subhead: string;
   readonly primary: LinkItem;
   readonly secondary: LinkItem;
-  readonly location: string;
+  readonly location: { readonly place: string; readonly zone: string };
   readonly portrait: Photo;
-  readonly terminal: HeroTerminal;
-}
-
-// Logo files crop very differently — shosho is edge-to-edge letters, wingie
-// has tall padding — so equal file height does not look equal on screen. Each
-// mark's size is measured by eye, not computed.
-export type TrustMarkSize = "sm" | "md" | "lg";
-
-export interface TrustMark {
-  readonly name: string;
-  readonly href?: `https://${string}`;
-  readonly logo?: StaticImageData;
-  readonly size?: TrustMarkSize;
-}
-
-export interface TrustBarContent {
-  readonly intro: string;
-  readonly marks: readonly TrustMark[];
 }
 
 export type CapabilityId = "ai" | "product" | "design";
 
 export interface Capability {
   readonly id: CapabilityId;
-  readonly title: string;
-  // The one line the page shows. `body` is the full paragraph, and only
-  // /llms.txt prints it.
+  // The two halves of the title: where the reader is now, and what I build.
+  readonly situation: string;
+  readonly offer: string;
   readonly summary: string;
+  // Only /llms.txt prints these two; its readers search for the trade's words.
+  readonly title: string;
   readonly body: string;
-  readonly handLabel: string;
-  readonly backLabel: string;
 }
 
-// One wish and the part of the product it turns into. Paired in one record
-// because the page draws them level with each other.
-export interface ProductLayer {
-  readonly wish: string;
-  readonly name: string;
+export interface AskedQuestion {
+  readonly question: string;
+  readonly answer: string;
+  // The FAQ item the answer rests on, and the words both of them contain.
+  readonly found?: { readonly id: string; readonly words: string };
+  // For the question the FAQ does not answer: goes after the number of answers.
+  readonly notFound?: string;
+  readonly askInstead?: RichLink;
+}
+
+export interface BookingNews {
+  readonly title: string;
   readonly detail: string;
-  readonly stack: readonly string[];
 }
 
-export interface CapabilityExamples {
-  readonly ai: {
-    readonly document: string;
-    // Words that appear in both the resume and the answer.
-    readonly found: readonly [string, string];
-    readonly questionLabel: string;
-    readonly question: string;
-    readonly step: string;
-    readonly answerLabel: string;
-    readonly answer: string;
-    readonly sourceLead: string;
-    readonly source: LinkItem;
+export interface BookingResult {
+  readonly where: string;
+  readonly before: BookingNews;
+  readonly after: BookingNews;
+}
+
+export interface ProjectStep {
+  readonly title: string;
+  readonly detail: string;
+  // What the window's address line says while the project is at this step.
+  readonly address: string;
+}
+
+export interface CapabilityDemos {
+  readonly design: {
+    readonly note: RichParagraph;
+    readonly groupName: string;
+    readonly label: string;
+    readonly steps: readonly [
+      ProjectStep,
+      ProjectStep,
+      ProjectStep,
+      ProjectStep,
+    ];
+    readonly message: { readonly lead: string; readonly text: string };
+    readonly send: string;
+    readonly sendLabel: string;
+    readonly sign: string;
+    readonly pageAlt: string;
   };
   readonly product: {
-    readonly layers: readonly ProductLayer[];
-    readonly liveLead: string;
-    readonly live: LinkItem;
+    readonly note: RichParagraph;
+    readonly noteDone: RichParagraph;
+    readonly sign: string;
+    readonly action: string;
+    readonly actionDone: string;
+    readonly results: Readonly<
+      Record<"payment" | "email" | "list", BookingResult>
+    >;
   };
-  readonly design: {
-    readonly wireframeAlt: string;
+  readonly ai: {
+    readonly note: RichParagraph;
+    readonly sign: string;
+    readonly groupName: string;
+    readonly name: string;
+    readonly sourceLead: string;
+    readonly sourceLink: RichLink;
+    readonly questions: readonly AskedQuestion[];
   };
 }
 
 export interface CapabilitiesContent {
   readonly header: BandHeaderContent;
   readonly items: readonly Capability[];
-  readonly examples: CapabilityExamples;
+  readonly demos: CapabilityDemos;
 }
 
 export interface RichLink {
@@ -237,10 +232,10 @@ export type RichParagraph = readonly (string | RichLink)[];
 
 export interface AboutContent {
   readonly header: BandHeaderContent;
-  readonly photo: Photo;
+  readonly photos: { readonly large: Photo; readonly small: Photo };
   readonly paragraphs: readonly RichParagraph[];
   readonly quickBitsLead: string;
-  readonly quickBits: readonly string[];
+  readonly quickBits: readonly RichParagraph[];
   readonly closing: string;
 }
 
@@ -343,7 +338,6 @@ export interface ContactRow {
 
 export interface CtaContent {
   readonly id: SectionId;
-  readonly eyebrow: string;
   readonly heading: string;
   readonly subhead: string;
   readonly primary: LinkItem;

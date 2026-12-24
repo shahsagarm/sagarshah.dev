@@ -17,7 +17,7 @@ export type CardProps = {
 };
 
 // A card is either grey (bg-neutral-100) with no border and no shadow, or
-// white with a gray-200 border. Never a grey surface with a border on top.
+// white with a gray-200 border and the faintest shadow. Never a grey surface with a border on top.
 const SURFACE = {
   muted: tokens.components["feature-card"],
   outlined: tokens.components["feature-icon-card"],

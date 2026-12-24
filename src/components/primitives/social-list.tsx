@@ -33,14 +33,15 @@ export function SocialList({
             aria-label={`${item.label} (opens in a new tab)`}
             className={cn(
               tokens.overrides["button-icon-touch"],
-              tone === "dark" && tokens.overrides["text-on-dark-soft"],
               tone === "dark"
                 ? cn(
+                    tokens.overrides["text-on-dark-soft"],
                     tokens.overrides["footer-link-hover"],
                     tokens.overrides["focus-ring-dark"],
                   )
                 : cn(
-                    tokens.overrides["link-hover"],
+                    tokens.overrides["text-body"],
+                    tokens.overrides["category-tab-hover"],
                     tokens.overrides["focus-ring"],
                   ),
             )}

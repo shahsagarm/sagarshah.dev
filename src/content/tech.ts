@@ -53,7 +53,6 @@ const LOGOS: Readonly<Record<string, StaticImageData>> = {
 export const TECH = {
   header: {
     id: "stack",
-    eyebrow: "Stack",
     heading: "The tools I reach for.",
     subhead:
       "Years of picking things up and putting a few down. These are the ones I'd be happy to be judged on.",

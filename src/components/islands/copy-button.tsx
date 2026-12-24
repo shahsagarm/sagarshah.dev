@@ -40,7 +40,14 @@ export function CopyButton({ value, label, copiedLabel }: CopyButtonProps) {
 
   return (
     <>
-      <Button variant="icon" aria-label={label} onClick={handleCopy}>
+      {/* shrink-0: on a 320px phone the address beside it squeezed the button
+          to 42px, under the 44px touch size. */}
+      <Button
+        variant="icon"
+        aria-label={label}
+        onClick={handleCopy}
+        className="shrink-0"
+      >
         {/* The changing key remounts the span, which is what replays the pop —
             re-applying the same animation class to a surviving element never
             restarts it (same trick as the hero wave). The wrapper exists

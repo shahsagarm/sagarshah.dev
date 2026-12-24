@@ -5,7 +5,6 @@ import type { FaqContent } from "./types";
 export const FAQ = {
   header: {
     id: "faq",
-    eyebrow: "FAQ",
     heading: "Questions people ask before hiring me.",
     subhead: "Short answers. Anything else, email me.",
   },
@@ -41,13 +40,13 @@ export const FAQ = {
       id: "stack",
       question: "What do you build with?",
       answer:
-        "React, Next.js and TypeScript on the front. Node with Express or NestJS and PostgreSQL behind it. If your stack is something else, tell me — I'd rather say it's not a fit than learn on your budget.",
+        "React, Next.js and TypeScript on the front. Node with Express or Fastify and PostgreSQL behind it. If your stack is something else, tell me — I'd rather say it's not a fit than learn on your budget.",
     },
     {
       id: "timezone",
       question: "Where are you based, and will our hours overlap?",
       answer:
-        "Ahmedabad, India — IST\u00A0(UTC+5:30). That's a full working day with Europe, mornings with Australia, and the start of the day with the US East Coast. Slack and email day to day, calls when a call is faster.",
+        "Ahmedabad, India — IST\u00A0(UTC+5:30). We agree on shared hours before the start. My afternoon is Europe's morning, my morning is Australia's afternoon, and my evening is the US East Coast's morning. Slack and email day to day, calls when a call is faster.",
     },
     {
       id: "getting-started",

@@ -26,8 +26,8 @@ export const fontMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
-  // Consumed above the fold by the hero terminal card (plus the work band's
-  // URL pills), yet preload stays OFF: a third preloaded face would compete
+  // Consumed above the fold by the hero's email address and location label
+  // (plus the work band's URL pills), yet preload stays OFF: a third preloaded face would compete
   // with Bricolage + Geist on the mobile critical path, and the swap from the
   // size-adjusted ui-monospace fallback shifts nothing (CLS 0).
   preload: false,

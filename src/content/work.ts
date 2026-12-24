@@ -10,15 +10,15 @@ import type { WorkContent } from "./types";
 export const WORK = {
   header: {
     id: "work",
-    eyebrow: "Work",
     // No-break space after "I": on phones under 351px the heading takes two
     // lines, and "I" must not end the first one alone.
     heading: "Products I\u00A0helped build.",
     subhead:
       "All four are live, in production, with real users. Click through and poke around.",
   },
-  // MokoBoko is first and featured: true, so the band renders it full-width
-  // without sorting. The rest are newest first.
+  // The page shows them in this order: MokoBoko first, the rest newest first.
+  // The layout no longer reads `featured`: two to a row, every product is the
+  // same size.
   projects: [
     {
       id: "mokoboko",

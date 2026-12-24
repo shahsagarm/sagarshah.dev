@@ -4,6 +4,12 @@ import { Container } from "@/components/primitives/container";
 import { Section } from "@/components/primitives/section";
 import { TESTIMONIALS } from "@/content/testimonials";
 
+// Found by length, not by name, so the wide card follows the words if a quote
+// is ever replaced.
+const longest = TESTIMONIALS.items.reduce((a, b) =>
+  b.quote.length > a.quote.length ? b : a,
+);
+
 export function Testimonials() {
   return (
     <Section
@@ -13,26 +19,23 @@ export function Testimonials() {
     >
       <Container>
         <BandHeader
-          id="testimonials"
-          eyebrow={TESTIMONIALS.header.eyebrow}
+          id={TESTIMONIALS.header.id}
           heading={TESTIMONIALS.header.heading}
           subhead={TESTIMONIALS.header.subhead}
         />
-        {/* role="list" restores the semantics Tailwind's list-style reset costs
-            Safari/VoiceOver; the eslint config allowlists exactly this. */}
-        {/* One column until lg, capped at the subhead's width: across a
-            tablet's full width a line of a quote runs past 100 characters.
-            No two-up step, which would leave the third person alone on a
-            row. gap-y-8 matches each item's pt-8, so every line has 32px
-            above and below it. gap-x-12 from lg, twice the card grids' gap,
-            because no box separates the columns. */}
-        <ul
-          role="list"
-          className="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-y-8 lg:max-w-none lg:grid-cols-3 lg:gap-x-12"
-        >
+
+        {/* role="list" survives Tailwind's preflight: Safari/VoiceOver drop list
+            semantics from any list whose markers are removed. */}
+        <ul role="list" className="grid gap-6 lg:grid-cols-2 lg:gap-8">
           {TESTIMONIALS.items.map((testimonial) => (
-            <li key={testimonial.id}>
-              <TestimonialCard testimonial={testimonial} />
+            <li
+              key={testimonial.id}
+              className={testimonial === longest ? "lg:col-span-2" : undefined}
+            >
+              <TestimonialCard
+                testimonial={testimonial}
+                lead={testimonial === longest}
+              />
             </li>
           ))}
         </ul>

@@ -4,7 +4,6 @@ import type { CtaContent } from "./types";
 // commented out and the email was not clickable.
 export const CTA = {
   id: "contact",
-  eyebrow: "Contact",
   heading: "Got something you want built?",
   subhead:
     "Tell me what you're working on. I'll tell you honestly whether I'm the right person for it — and what it would take.",

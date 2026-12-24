@@ -21,7 +21,6 @@ const LOGOS: Readonly<Record<string, StaticImageData>> = {
 export const EXPERIENCE = {
   header: {
     id: "experience",
-    eyebrow: "Experience",
     heading: "A decade, three chapters.",
     subhead: "Agency developer, then team lead, then independent.",
   },

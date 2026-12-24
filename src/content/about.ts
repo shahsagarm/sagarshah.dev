@@ -1,23 +1,29 @@
-import familyPhoto from "@/assets/images/sagar-family.jpg";
+import familyPrint from "@/assets/images/sagar-family-print.jpg";
+import posePrint from "@/assets/images/sagar-pose-print.jpg";
 
 import type { AboutContent } from "./types";
 
 export const ABOUT = {
   header: {
     id: "about",
-    eyebrow: "About",
     heading: "A decade of building for the web. Still not bored.",
   },
-  photo: {
-    src: familyPhoto,
-    alt: "Sagar Shah, on the right, standing outdoors in the evening with his family in front of a floodlit stone wall, wearing a brown-striped shirt and white trousers.",
+  photos: {
+    large: {
+      src: familyPrint,
+      alt: "Sagar Shah with family on a sunny beach, all three wearing sunglasses, the small child in front in a flower-shaped pair.",
+    },
+    small: {
+      src: posePrint,
+      alt: "Sagar Shah on a beach under a cloudy sky, smiling and looking to the side, in sunglasses and a dark plum T-shirt.",
+    },
   },
   paragraphs: [
     [
       "I'm a full stack AI engineer who takes the whole product — the architecture underneath and the pixels on top. I don't hand the interface to someone else and hope it comes back right. User experience, accessible markup, and code the next person can actually read all matter to me equally.",
     ],
     [
-      "I shipped my first production code in December 2015 and haven't stopped since. A decade later the tools have changed — these days it's Next.js, TypeScript, NestJS and Tailwind CSS — but the part I like most hasn't: watching something go from a rough sketch to a URL that real people use.",
+      "I shipped my first production code in December 2015 and haven't stopped since. A decade later the tools have changed. These days it's Next.js, TypeScript, Node.js and Tailwind CSS, plus Claude and OpenAI when a product needs AI. The part I like most hasn't changed: watching something go from a rough sketch to a URL that real people use.",
     ],
     [
       "I've worked both sides of the table. Over four years leading teams at an agency — architecture, sprint planning, enterprise clients — and since 2021, independent, working directly with founders and product teams who need one person who can hold the whole picture.",
@@ -28,19 +34,34 @@ export const ABOUT = {
     [
       "When I'm not in developer mode, you'll find me on ",
       { text: "X", href: "https://x.com/shahsagarm" },
-      " or Indie Hackers, watching early-stage founders build in public. I do a bit of that myself — I post what I'm learning and what I'm breaking, and most of it ends up on ",
-      { text: "GitHub", href: "https://github.com/shahsagarm" },
+      " or Indie Hackers, watching early-stage founders build in public. I rarely post there myself. If you'd like to see how I work, the code behind this page is ",
+      {
+        text: "on GitHub",
+        href: "https://github.com/shahsagarm/sagarshah.dev",
+      },
       ".",
     ],
   ],
-  quickBitsLead: "A few quick bits:",
+  quickBitsLead: "The short version, if you're hiring:",
   quickBits: [
-    "B.E. in Computer Engineering",
-    "Full-time freelancer since 2021",
-    "Based in Ahmedabad, India (IST)",
-    "Avid learner",
-    "Aspiring indie hacker",
-    "Ships UI without waiting on a designer",
+    [
+      "AI that's already live. Ask the assistant in ",
+      { text: "Fiskil's docs", href: "https://docs.fiskil.com" },
+      " a question. I built it.",
+    ],
+    [
+      "Building since 2015, long before ChatGPT. So I notice when AI gets it wrong.",
+    ],
+    [
+      "Unfinished apps are welcome. Also when an AI tool wrote the first version.",
+    ],
+    [
+      "You talk to the person who writes the code. And see something new every week.",
+    ],
+    [
+      "Shared hours, agreed before the start. I'm in India and work with teams in Europe, Australia and North America.",
+    ],
+    ["The code is yours from day one. It sits in your account, not in mine."],
   ],
   closing:
     "One last thing: I'm taking on freelance work right now. Say hello — I don't bite.",

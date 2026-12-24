@@ -8,7 +8,6 @@ import type { TestimonialsContent } from "./types";
 export const TESTIMONIALS = {
   header: {
     id: "testimonials",
-    eyebrow: "Testimonials",
     heading: "What it's like to work with me.",
     subhead: "Unedited words from people who hired me.",
   },
@@ -21,7 +20,7 @@ export const TESTIMONIALS = {
         "Sagar was extremely easy and pleasant to work with and he truly cares about the project being a success. Sagar has a high level of knowledge and was able to work on my MERN stack application without any issues.",
       // Initials, never a grey placeholder photo — a stock silhouette next to
       // a real quote undermines it.
-      avatar: { initials: "JM", tone: "violet" },
+      avatar: { initials: "JM" },
     },
     {
       id: "krisztian-gyuris",

@@ -3,57 +3,37 @@ import { BandHeader, headingId } from "@/components/primitives/band-header";
 import { Container } from "@/components/primitives/container";
 import { Section } from "@/components/primitives/section";
 import { WORK } from "@/content/work";
-import * as tokens from "@/design/tokens";
-import { cn } from "@/lib/cn";
 
-// From 1280px wide the card grows with the root font size in globals.css. Its
-// picture is 73rem minus 4px of borders, and the root there is 12px + 0.3125vw,
-// so 872px + 22.8vw. The height limit and the 24px cap only make it smaller.
-const FLAGSHIP_SIZES = "(min-width: 1280px) calc(872px + 22.8vw), 100vw";
-const TWO_UP_SIZES = "(min-width: 768px) 50vw, 100vw";
+// Measured slots, not guesses: a size that is too big makes every visitor
+// download a wider file than the window can show. A picture is as wide as its
+// product's window minus 2px of borders.
+// From 1280px wide a window is 32.75rem and grows with the root font size in
+// globals.css, 12px + 0.3125vw there, so 393px + 10.23vw. The height limit and
+// the 24px cap only make it smaller. Below that the products share the page
+// minus its side padding (64px from 640px wide, 40px on phones): two to a row
+// from 768px, 40px apart and 64px from 1024px, and one to a row under it.
+const SIZES =
+  "(min-width: 1280px) calc(391px + 10.23vw), (min-width: 1024px) calc(50vw - 66px), (min-width: 768px) calc(50vw - 54px), (min-width: 640px) calc(100vw - 66px), calc(100vw - 42px)";
 
 export function Work() {
-  const flagship = WORK.projects.find((project) => project.featured);
-  // The flagship is chosen by data, not array position — a missing featured
-  // flag must fail the build loudly, not quietly promote the first project.
-  if (!flagship) {
-    throw new Error("work: WORK.projects has no entry with featured: true");
-  }
-  const rest = WORK.projects.filter((project) => project !== flagship);
-
   return (
-    <Section id="work" surface="canvas" labelledBy={headingId("work")}>
+    <Section id="work" surface="white" labelledBy={headingId("work")}>
       <Container>
         <BandHeader
           id="work"
-          eyebrow={WORK.header.eyebrow}
           heading={WORK.header.heading}
           subhead={WORK.header.subhead}
         />
 
         <ul
           role="list"
-          className={cn(tokens.layout["feature-grid-2"], "mt-16")}
+          className="grid gap-x-10 gap-y-16 md:grid-cols-2 lg:gap-x-16 lg:gap-y-24"
         >
-          <li className="md:col-span-2">
-            <ProjectCard project={flagship} sizes={FLAGSHIP_SIZES} />
-          </li>
-          {rest.map((project, index) => {
-            // With an odd count the last card would sit alone on half a row,
-            // so it takes the full row like the flagship.
-            const fullRow = rest.length % 2 === 1 && index === rest.length - 1;
-            return (
-              <li
-                key={project.id}
-                className={fullRow ? "md:col-span-2" : undefined}
-              >
-                <ProjectCard
-                  project={project}
-                  sizes={fullRow ? FLAGSHIP_SIZES : TWO_UP_SIZES}
-                />
-              </li>
-            );
-          })}
+          {WORK.projects.map((project) => (
+            <li key={project.id}>
+              <ProjectCard project={project} sizes={SIZES} />
+            </li>
+          ))}
         </ul>
       </Container>
     </Section>
