@@ -75,8 +75,6 @@ export const components = {
   "category-tab":
     "bg-transparent text-gray-600 text-sm font-medium leading-snug px-3.5 py-2 rounded-full",
   "avatar-circle": "bg-gray-100 text-ink size-9 rounded-full",
-  "badge-pill":
-    "bg-gray-100 text-ink text-xs font-medium leading-snug px-3 py-1 rounded-full",
   // Measured on this ink: gray-400 is 6.89:1 and white 17.92:1; gray-500 is
   // 3.7:1 and fails. The selection colours are swapped, because the page's own
   // is ink and would not show here.
@@ -328,22 +326,45 @@ export const overrides = {
   // which measures 5.21:1 on this lighter ground.
   "availability-pill-dark":
     "inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1",
-  // What a client hands over is a dashed sheet, what they get back is a white
-  // card. Never swap the two. The sheet's grey parts are decoration — gray-400
-  // measures only 2.36:1 on the grey band — so every sheet needs the text label
-  // above it to say what it is.
-  "rough-sheet": "border border-dashed border-gray-400 rounded-2xl p-5",
-  "rough-divider": "border-t border-dashed border-gray-400",
-  "wireframe-line": "bg-gray-300 rounded-sm",
-  "wireframe-box": "border border-gray-400 rounded-lg",
-  "wireframe-photo": "size-14 text-gray-400",
-  // The line from a sheet to what it became. It carries meaning, so it has to
-  // clear 3:1 (WCAG 1.4.11): gray-500 measures 4.39:1 on the grey band.
-  "handover-line": "text-gray-500",
-  // Both measured with ink text: 14.49:1 on gray-200, 16.28:1 on gray-100.
-  "source-mark": "bg-gray-200 text-ink rounded-sm",
-  "chat-bubble":
-    "bg-gray-100 text-ink text-base font-normal leading-normal rounded-xl px-4 py-2",
+  // The reader's situation and the offer share one size; only the colour tells
+  // them apart. The offer is the darker one: it is what somebody skims for.
+  "service-title":
+    "font-display text-2xl lg:text-3xl font-semibold leading-tight tracking-tight",
+  "service-summary":
+    "text-base md:text-lg font-normal leading-normal text-gray-600",
+  // The small sign beside everything in Services that can be pressed. A corner of
+  // 8px and a tail, never the full pill: the page's dark pills are buttons, and
+  // this one only points at a button.
+  "try-sign": "rounded-lg bg-ink text-sm font-semibold leading-none text-white",
+  // One step of a project: a white circle like every light control, ink once the
+  // project has got there.
+  "step-circle":
+    "rounded-full border border-gray-200 bg-white text-sm font-semibold leading-none text-ink shadow-xs transition-colors group-hover/step:border-gray-400 group-has-focus-visible/step:outline-2 group-has-focus-visible/step:outline-offset-2 group-has-focus-visible/step:outline-ink",
+  "step-done": "rounded-full bg-ink text-white",
+  // Send has no place of its own among the steps, so with the keyboard its ring
+  // goes round the last one: that is where it leads.
+  "sent-focus":
+    "rounded-lg peer-focus-visible/sent:outline-2 peer-focus-visible/sent:outline-offset-4 peer-focus-visible/sent:outline-ink",
+  "step-line": "bg-gray-300",
+  "step-line-done": "bg-ink",
+  "stage-window": "rounded-2xl border border-gray-200 bg-white shadow-xs",
+  "stage-veil": "bg-white/75",
+  "stage-message":
+    "rounded-3xl border border-gray-200 bg-white text-lg lg:text-xl font-medium leading-normal text-ink shadow-float",
+  // White on this red measures 3.15:1, enough for letters of 24px and up only.
+  "book-button":
+    "rounded-3xl bg-studio-red text-4xl font-semibold leading-none tracking-tight text-white",
+  "book-focus":
+    "rounded-3xl has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-ink",
+  "result-tick": "rounded-full bg-ink text-white",
+  "ask-question":
+    "rounded-3xl border border-gray-200 bg-white text-base font-medium leading-snug text-ink shadow-float transition-colors hover:border-gray-300 hover:bg-gray-50 has-checked:border-ink has-checked:bg-ink has-checked:text-white has-checked:shadow-none has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink",
+  "ask-send": "rounded-full bg-ink text-white",
+  "ask-answer":
+    "rounded-3xl rounded-tl-md border border-gray-200 bg-white text-xl md:text-2xl lg:text-3xl font-medium leading-snug tracking-tight text-ink shadow-float",
+  "typing-dot": "rounded-full bg-gray-400",
+  // Clears the browser's own yellow; marked in globals.css paints the grey.
+  "source-mark": "bg-transparent text-ink",
 } as const;
 
 /** Only the one responsive collapse DESIGN.md itself names. Every other grid,

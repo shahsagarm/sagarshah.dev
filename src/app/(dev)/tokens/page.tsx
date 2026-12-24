@@ -184,7 +184,7 @@ export default function TokensPage() {
               >
                 <div
                   className={cn(
-                    overrides["wireframe-box"],
+                    overrides["photo-print"],
                     swatch.className,
                     "size-12",
                   )}

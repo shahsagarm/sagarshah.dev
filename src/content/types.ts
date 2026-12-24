@@ -142,51 +142,85 @@ export type CapabilityId = "ai" | "product" | "design";
 
 export interface Capability {
   readonly id: CapabilityId;
-  readonly title: string;
-  // The one line the page shows. `body` is the full paragraph, and only
-  // /llms.txt prints it.
+  // The two halves of the title: where the reader is now, and what I build.
+  readonly situation: string;
+  readonly offer: string;
   readonly summary: string;
+  // Only /llms.txt prints these two; its readers search for the trade's words.
+  readonly title: string;
   readonly body: string;
-  readonly handLabel: string;
-  readonly backLabel: string;
 }
 
-// One wish and the part of the product it turns into. Paired in one record
-// because the page draws them level with each other.
-export interface ProductLayer {
-  readonly wish: string;
-  readonly name: string;
+export interface AskedQuestion {
+  readonly question: string;
+  readonly answer: string;
+  // The FAQ item the answer rests on, and the words both of them contain.
+  readonly found?: { readonly id: string; readonly words: string };
+  // For the question the FAQ does not answer: goes after the number of answers.
+  readonly notFound?: string;
+  readonly askInstead?: RichLink;
+}
+
+export interface BookingNews {
+  readonly title: string;
   readonly detail: string;
-  readonly stack: readonly string[];
 }
 
-export interface CapabilityExamples {
-  readonly ai: {
-    readonly document: string;
-    // Words that appear in both the resume and the answer.
-    readonly found: readonly [string, string];
-    readonly questionLabel: string;
-    readonly question: string;
-    readonly step: string;
-    readonly answerLabel: string;
-    readonly answer: string;
-    readonly sourceLead: string;
-    readonly source: LinkItem;
+export interface BookingResult {
+  readonly where: string;
+  readonly before: BookingNews;
+  readonly after: BookingNews;
+}
+
+export interface ProjectStep {
+  readonly title: string;
+  readonly detail: string;
+  // What the window's address line says while the project is at this step.
+  readonly address: string;
+}
+
+export interface CapabilityDemos {
+  readonly design: {
+    readonly note: RichParagraph;
+    readonly groupName: string;
+    readonly label: string;
+    readonly steps: readonly [
+      ProjectStep,
+      ProjectStep,
+      ProjectStep,
+      ProjectStep,
+    ];
+    readonly message: { readonly lead: string; readonly text: string };
+    readonly send: string;
+    readonly sendLabel: string;
+    readonly sign: string;
+    readonly pageAlt: string;
   };
   readonly product: {
-    readonly layers: readonly ProductLayer[];
-    readonly liveLead: string;
-    readonly live: LinkItem;
+    readonly note: RichParagraph;
+    readonly noteDone: RichParagraph;
+    readonly sign: string;
+    readonly action: string;
+    readonly actionDone: string;
+    readonly results: Readonly<
+      Record<"payment" | "email" | "list", BookingResult>
+    >;
   };
-  readonly design: {
-    readonly wireframeAlt: string;
+  readonly ai: {
+    readonly note: RichParagraph;
+    readonly sign: string;
+    readonly groupName: string;
+    readonly name: string;
+    readonly sourceLead: string;
+    readonly sourceLink: RichLink;
+    readonly questions: readonly AskedQuestion[];
   };
 }
 
 export interface CapabilitiesContent {
   readonly header: BandHeaderContent;
   readonly items: readonly Capability[];
-  readonly examples: CapabilityExamples;
+  readonly demos: CapabilityDemos;
 }
 
 export interface RichLink {

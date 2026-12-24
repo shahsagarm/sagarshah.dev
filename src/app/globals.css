@@ -15,6 +15,9 @@
   /* The approved sketch's ink: near-black with a little blue in it. The stock
      gray-900 has twice the blue and read as navy at headline size. */
   --color-ink: #14171f;
+  /* MokoBoko's own button red (#f97066 on its live page), a step darker so white
+     letters reach 3:1. For the one big button in Services, nothing else. */
+  --color-studio-red: #f0645a;
   /* The hero headline: 84px at the 16px base, between Tailwind's 72 and 96. */
   --text-hero: 5.25rem;
   --text-hero--line-height: 1;
@@ -275,35 +278,309 @@
   background-position: left center;
 }
 
-/* Services: each finished card slides out from the side of the thing it was
-   made from, scrubbed by its own place in the viewport and at rest once it is
-   fully on screen. Every card drives itself through an anonymous view(), so a
-   jump to #services never lands on a visible card that is still half-moved.
-   Call sites MUST write motion-safe: — the reduced-motion kill switch at the
-   end of this file only zeroes durations, and a scroll-driven animation has
-   none. animation-timeline and animation-range come AFTER the shorthand, which
-   resets them both. Engines without view() show every card at rest. */
-@keyframes hand-back {
-  from {
-    translate: calc(var(--spacing) * -6) 0;
+/* Services: a thing that can be pressed says so. While its scene is in the
+   middle of the window, the dark sign beside it taps three times, and the thing
+   gives way under it. The scroll position only sets --invited on the scene, as
+   hero-in-view does for the header; the taps run on time, because they are for
+   somebody who has stopped to look. 3 taps of 1.5s: motion that goes on for
+   more than 5 seconds breaks WCAG 2.2.2. Without scroll timelines the sign is
+   there and stands still. Call sites MUST write motion-safe: for the taps. */
+@keyframes invite {
+  from,
+  to {
+    --invited: 1;
   }
 }
 
-@utility hand-back {
+@utility invite {
   @supports (animation-timeline: view()) {
-    animation: hand-back linear backwards;
+    animation: invite linear;
     animation-timeline: view();
-    animation-range: entry;
+    animation-range: cover 40% cover 80%;
   }
+}
+
+@custom-variant invited {
+  @container style(--invited: 1) {
+    @slot;
+  }
+}
+
+@keyframes tap-sign {
+  40%,
+  100% {
+    translate: 0;
+  }
+  60%,
+  70% {
+    translate: 0 var(--tap);
+  }
+}
+
+@utility tap-sign {
+  animation: tap-sign 1.5s ease-in-out 3;
+}
+
+@keyframes tap-ring {
+  0%,
+  62% {
+    box-shadow: 0 0 0 0
+      color-mix(in oklab, var(--tap-ring, var(--color-ink)) 35%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 1rem transparent;
+  }
+}
+
+@utility tap-ring {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    animation: tap-ring 1.5s ease-out 3;
+    pointer-events: none;
+  }
+}
+
+/* The sign's place, over or under its control, and the tail that points at it.
+   Centred with margins, because the tap needs translate for itself. */
+@utility sign-tail {
+  &::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    margin-inline: auto;
+    inline-size: 0.625rem;
+    block-size: 0.625rem;
+    rotate: 45deg;
+    border-radius: 0.125rem;
+    background: inherit;
+  }
+}
+
+@utility sign-above {
+  --tap: 0.375rem;
+  inset-block: auto calc(100% + 0.875rem);
+  &::before {
+    inset-block: auto -0.25rem;
+  }
+}
+
+@utility sign-below {
+  --tap: -0.375rem;
+  inset-block: calc(100% + 1.25rem) auto;
+  &::before {
+    inset-block: -0.25rem auto;
+  }
+}
+
+/* Services, from a message to a website: --at is how far the project is, from
+   0 to 3, and everything in the scene reads it. A step sets it at once. Send
+   walks through all of them, 1.6s each: registered, or it could not be
+   animated. Browsers that cannot do that go straight to the finished page. */
+@property --at {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@utility stages {
+  &:has([value="1"]:checked) {
+    --at: 1;
+  }
+  &:has([value="2"]:checked) {
+    --at: 2;
+  }
+  &:has([value="3"]:checked) {
+    --at: 3;
+  }
+  &:has([value="sent"]:checked) {
+    --at: 3;
+    transition: --at 4.8s steps(3, jump-start);
+  }
+  & .stage-message {
+    transition:
+      opacity 0.3s,
+      translate 0.3s,
+      visibility 0.3s;
+  }
+  &:not(:has([value="0"]:checked)) .stage-message {
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 -2rem;
+  }
+}
+
+@utility stage-0 {
+  --stage: 0;
+}
+
+@utility stage-1 {
+  --stage: 1;
+}
+
+@utility stage-2 {
+  --stage: 2;
+}
+
+@utility stage-3 {
+  --stage: 3;
+}
+
+/* There from its own stage on. */
+@utility stage-from {
+  opacity: clamp(0, var(--at) - var(--stage) + 1, 1);
+  transition: opacity 0.6s;
+}
+
+/* There only while the project is at its stage. */
+@utility stage-only {
+  opacity: max(0, 1 - max(var(--at) - var(--stage), var(--stage) - var(--at)));
+  transition: opacity 0.3s;
+}
+
+/* The line from its stage to the next one. */
+@utility stage-line {
+  scale: clamp(0, var(--at) - var(--stage), 1) 1;
+  transform-origin: left;
+  transition: scale 0.6s;
+}
+
+/* Services, the button: it stands 0.5rem high, so it looks like something to
+   push, and goes down when it is pushed. */
+@property --push {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes tap-key {
+  50%,
+  100% {
+    --push: 0px;
+  }
+  60%,
+  70% {
+    --push: 0.25rem;
+  }
+}
+
+@utility push-key {
+  --tap-ring: var(--color-studio-red);
+  translate: 0 var(--push);
+  box-shadow:
+    0 calc(0.5rem - var(--push)) 0
+      color-mix(in oklab, var(--color-studio-red) 78%, black),
+    0 1.75rem 2rem -1.25rem rgb(16 24 40 / 0.35);
+  transition: --push 0.1s;
+}
+
+@utility push-down {
+  --push: 0.5rem;
+}
+
+@utility push-lift {
+  --push: -0.125rem;
+}
+
+@utility tap-key {
+  animation: tap-key 1.5s ease-in-out 3;
+}
+
+/* Services, the button: once it is pressed, each result ducks behind the button
+   and comes out again with its news, one after the other. Call sites MUST write
+   motion-safe:, because the waits would outlive the kill switch at the end of
+   this file. */
+@keyframes come-out {
+  from {
+    translate: var(--behind);
+  }
+}
+
+@utility come-out {
+  animation: come-out 0.5s var(--ease-out-expo) var(--wait, 0s) backwards;
+}
+
+@utility behind-below {
+  --behind: 0 1.5rem;
+}
+
+@utility behind-above {
+  --behind: 0 -1.5rem;
+}
+
+@utility behind-right {
+  --behind: 1.5rem 0;
+}
+
+@utility behind-left {
+  --behind: -1.5rem 0;
+}
+
+@utility wait-1 {
+  --wait: 0.25s;
+}
+
+@utility wait-2 {
+  --wait: 0.5s;
+}
+
+/* Services, the assistant: three dots for a moment, then the answer. Then a
+   marker runs over the words it rests on, first in the document, then in the
+   answer. Each time a question is picked. Call sites MUST write motion-safe:
+   for all of it, for the same reason. */
+@keyframes typing {
+  0%,
+  90% {
+    opacity: 1;
+  }
+}
+
+@utility typing {
+  animation: typing 0.8s linear;
+}
+
+@keyframes typing-dot {
+  50% {
+    translate: 0 -0.25rem;
+  }
+}
+
+@utility typing-dot {
+  animation: typing-dot 0.4s ease-in-out var(--wait, 0s) 2;
+}
+
+@utility typed {
+  animation: globe-dawn 0.25s ease-out 0.75s backwards;
+}
+
+@utility marked {
+  background: linear-gradient(var(--color-gray-200), var(--color-gray-200))
+    no-repeat 0 / 100% 100%;
+  box-decoration-break: clone;
+}
+
+@keyframes mark-sweep {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
+@utility mark-sweep {
+  animation: mark-sweep 0.7s var(--ease-out-expo) calc(1s + var(--wait, 0s))
+    backwards;
 }
 
 /* About: each print turns into its tilt and rises its last 16px as it scrolls
    in, and rests once it is fully on screen. Driven by the print's own view(),
-   like hand-back above, and under the same rules: call sites MUST write
-   motion-safe:, the timeline and the range come AFTER the shorthand, and no
-   ancestor of a print may clip with overflow-hidden. The tilt it ends on is
-   the print's own rotate class, so an engine without view() shows it at
-   rest. */
+   so a jump to #about never lands on a print that is still half-turned. Call
+   sites MUST write motion-safe: — the reduced-motion kill switch at the end of
+   this file only zeroes durations, and a scroll-driven animation has none. The
+   timeline and the range come AFTER the shorthand, which resets them both. No
+   ancestor of a print may clip with overflow-hidden: the print would follow
+   that box instead of the page. The tilt it ends on is the print's own rotate
+   class, so an engine without view() shows it at rest. */
 @keyframes print-settle {
   from {
     rotate: 0deg;
@@ -320,7 +597,7 @@
 }
 
 /* Contact: the globe sinks its last 2rem behind the footer as the page comes to
-   its end. Driven by its own view(), like hand-back above, and under the same
+   its end. Driven by its own view(), like print-settle above, and under the same
    rules: call sites MUST write motion-safe:, the timeline and the range come
    AFTER the shorthand, and no ancestor may clip with overflow-hidden. The range
    is 24rem of scrolling and not the whole entry: the globe is taller than the
@@ -341,7 +618,7 @@
 
 /* Experience: the ink part of a role's line draws from its first month to its
    last as the row scrolls in, and is whole once the line is a quarter of the
-   way up the window. Driven by the line's own view(), like hand-back above,
+   way up the window. Driven by the line's own view(), like print-settle above,
    and under the same rules: call sites MUST write motion-safe:, the timeline
    and the range come AFTER the shorthand, and no ancestor may clip with
    overflow-hidden. The range is not `entry`: the line is 6px tall, so its
@@ -457,10 +734,10 @@
   }
 }
 
-/* Work, and About's two photos: for the page's first four seconds a picture is
-   skipped (not drawn, so not fetched) unless its box reaches the screen. After
-   that it is
-   an ordinary loading="lazy" picture, fetched well ahead of the reader.
+/* Work, About's two photos and the window in Services: for the page's first
+   four seconds a picture is skipped (not drawn, so not fetched) unless its box
+   reaches the screen. After that it is an ordinary loading="lazy" picture,
+   fetched well ahead of the reader.
    Both halves are measured:
    - loading="lazy" alone: Chrome fetches a lazy picture from far away. In
      Lighthouse's phone profile all four screenshots loaded with the first
@@ -583,7 +860,7 @@ body:has(dialog[open]) {
      band scrolled past.
    - animation-timeline sits in the per-link rule, which outranks the rule with
      the `animation` shorthand that resets it to `auto` — the same shorthand
-     trap hand-back documents above.
+     trap print-settle documents above.
 
    Label and track keyframes are constant on purpose: scroll position gates
    WHETHER the ink applies, never a blend. A ramp would leave both labels
