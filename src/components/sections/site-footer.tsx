@@ -173,6 +173,24 @@ export function SiteFooter() {
             )}
           </Text>
         </div>
+
+        {/* Hidden from screen readers: the line above has just said the name.
+            overflow-x-clip: in the fallback font the name is 5% too wide. */}
+        <div
+          aria-hidden="true"
+          className="@container mt-10 overflow-x-clip motion-safe:dawn md:mt-12"
+        >
+          <p
+            className={cn(
+              tokens.overrides["footer-signature"],
+              "signature cursor-default whitespace-nowrap select-none",
+            )}
+          >
+            {Array.from(FOOTER.copyright.owner, (letter, index) => (
+              <span key={index}>{letter}</span>
+            ))}
+          </p>
+        </div>
       </Container>
     </footer>
   );

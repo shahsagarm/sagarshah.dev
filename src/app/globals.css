@@ -21,8 +21,9 @@
   /* The hero headline: 84px at the 16px base, between Tailwind's 72 and 96. */
   --text-hero: 5.25rem;
   --text-hero--line-height: 1;
-  /* For the hero headline only: tighter than tracking-tight (-0.025em), and
-     never tighter than this. tracking-tighter (-0.05em) stays banned. */
+  /* For the hero headline and the footer's big name only: tighter than
+     tracking-tight (-0.025em), and never tighter than this. tracking-tighter
+     (-0.05em) stays banned. */
   --tracking-display: -0.04em;
   /* A lifted surface: the hero's email pill at rest, and a product's window
      while the product is pointed at. A hairline of shadow under it and a wide
@@ -613,6 +614,144 @@
     animation: globe-sink linear backwards;
     animation-timeline: view();
     animation-range: entry 0% entry 24rem;
+  }
+}
+
+/* The footer's last line: the name, drawn like the land on the globe, a pale tone
+   with dots on it. Where light falls, the dots swell until the letters are solid.
+   Two sets of soft dots lie at the bottom, half-covered by the light; contrast()
+   cuts every pixel to white or black, so more light makes a wider dot. The second
+   contrast() lifts the black to the pale tone, and screen lays that on the ink.
+   - 4.59 is the width of "Sagar Shah" in em, at this weight and tracking. The
+     optical size is pinned, or that number would change with the window.
+   - --dawn-x is the light that comes over the name as the page ends, --lamp the
+     one that goes to the letter under the pointer. Registered, or they could not
+     glide. */
+@property --dawn {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 140%;
+}
+
+@property --dawn-x {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 140%;
+}
+
+@property --lamp {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --lamp-x {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+
+@utility signature {
+  --dot: 1.875px;
+  --pitch: 3px;
+  --row: 3px;
+  --dawn-x: var(--dawn);
+  color: transparent;
+  font-size: calc(100cqi / 4.59);
+  font-variation-settings: "opsz" 96;
+  margin-inline-start: -0.02em;
+  background:
+    radial-gradient(
+      1.1em 1.2em at var(--lamp-x) 50%,
+      rgb(255 255 255 / calc(var(--lamp) * 0.5)),
+      rgb(255 255 255 / 0)
+    ),
+    radial-gradient(
+      1em 1.4em at var(--dawn-x) 50%,
+      rgb(255 255 255 / 0.5),
+      rgb(255 255 255 / 0)
+    ),
+    linear-gradient(
+      90deg,
+      rgb(0 0 0 / 0) var(--dawn-x),
+      rgb(0 0 0 / 0.3) calc(var(--dawn-x) + 20%)
+    ),
+    linear-gradient(rgb(255 255 255 / 0.5) 14%, rgb(56 56 56 / 0.5) 90%),
+    radial-gradient(circle, white, black var(--dot)) 0 0 / var(--pitch)
+      calc(var(--row) * 2),
+    radial-gradient(circle, white, black var(--dot)) calc(var(--pitch) / 2)
+      var(--row) / var(--pitch) calc(var(--row) * 2);
+  background-blend-mode: normal, normal, normal, normal, lighten, normal;
+  background-clip: text;
+  filter: contrast(8) contrast(0.88);
+  mix-blend-mode: screen;
+  transition:
+    --dawn-x 2.8s ease-out,
+    --lamp 0.6s ease-out,
+    --lamp-x 0s 0.6s;
+  @media (width >= 48rem) {
+    --dot: 3.4px;
+    --pitch: 6px;
+    --row: 5px;
+  }
+  @media (hover: hover) {
+    &:has(> :hover) {
+      --lamp: 1;
+      transition:
+        --dawn-x 2.8s ease-out,
+        --lamp 0.4s ease-out,
+        --lamp-x 0.9s var(--ease-out-expo);
+    }
+  }
+  &:has(> :nth-child(1):hover) {
+    --lamp-x: 6%;
+  }
+  &:has(> :nth-child(2):hover) {
+    --lamp-x: 17%;
+  }
+  &:has(> :nth-child(3):hover) {
+    --lamp-x: 28%;
+  }
+  &:has(> :nth-child(4):hover) {
+    --lamp-x: 39%;
+  }
+  &:has(> :nth-child(5):hover) {
+    --lamp-x: 48%;
+  }
+  &:has(> :nth-child(6):hover) {
+    --lamp-x: 53%;
+  }
+  &:has(> :nth-child(7):hover) {
+    --lamp-x: 61%;
+  }
+  &:has(> :nth-child(8):hover) {
+    --lamp-x: 72%;
+  }
+  &:has(> :nth-child(9):hover) {
+    --lamp-x: 83%;
+  }
+  &:has(> :nth-child(10):hover) {
+    --lamp-x: 94%;
+  }
+}
+
+/* The light's way over the name, for the box around it. Driven by its own view(),
+   like print-settle above, and under the same rules: call sites MUST write
+   motion-safe:, the timeline and the range come AFTER the shorthand, and no
+   ancestor may clip with overflow-hidden. The name follows this number 2.8s
+   behind, so one turn of a mouse wheel is still a slow pass. Engines without
+   view() show the name lit. */
+@keyframes dawn {
+  from {
+    --dawn: -30%;
+  }
+}
+
+@utility dawn {
+  @supports (animation-timeline: view()) {
+    animation: dawn linear backwards;
+    animation-timeline: view();
+    animation-range: entry 25% entry 90%;
   }
 }
 

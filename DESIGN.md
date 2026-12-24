@@ -128,20 +128,20 @@ Loaders live in `src/app/fonts.ts`; `globals.css` maps them with `@theme inline`
 
 ### Display weight is `font-semibold`
 
-One weight across all four display sizes: 600. The page is quiet, and the headline carries by size (84px on a desktop) and tight tracking, not by weight. `font-bold` and heavier are not used for display type, and **`font-black` is banned outright** — Bricolage's `wght` axis stops at 800, so 900 produces synthetic (fake) bolding. When in doubt about emphasis: bigger before bolder.
+One weight across all four display sizes: 600. The page is quiet, and the headline carries by size (84px on a desktop) and tight tracking, not by weight. `font-bold` and heavier are not used for display type, and **`font-black` is banned outright** — Bricolage's `wght` axis stops at 800, so 900 produces synthetic (fake) bolding. The one exception is the big name in the footer, in `font-bold`: thicker letters hold more of its dots (§Footer family). When in doubt about emphasis: bigger before bolder.
 
 ### Tracking
 
 | Size | Tracking |
 |---|---|
-| `display-xl` (the hero headline) | `tracking-display` (−0.04em, a custom value in `@theme`) |
+| `display-xl` (the hero headline), `footer-signature` (the big name in the footer) | `tracking-display` (−0.04em, a custom value in `@theme`) |
 | `display-lg` / `display-md` / `display-sm` | `tracking-tight` (−0.025em) |
 
 −0.04em is the floor. `tracking-tighter` (−0.05em) is banned at every size.
 
 ### The ladder
 
-The 13 `typography` tokens in the front matter are the complete type system. Sizes: 84 · 48 · 24 · 20 for display, then 24 · 18 · 16 · 14 · 12, at the 16px base: from a 1280px-wide window up, every one of them grows with the window (§Layout & band rhythm). 84px is `text-hero`, a custom size in `@theme` between Tailwind's 72 and 96. `src/lib/cn.ts` names it, `tracking-display` and `shadow-float` for tailwind-merge, which would otherwise read `text-hero` as a text colour and drop it when a real colour class follows. Some overrides step off this ladder, all at normal weight or the greeting's medium: `testimonial-quote` is 18px, and `testimonial-lead` grows from there to 24px at `lg:` (§Testimonials); `about-text-size` is 16px, and 18px from `lg:`, and `about-lead` is 18, 20 and 24px (§About); `hero-greeting` and `hero-subhead` are 18px, and 20px from `md:`. The sentence under every band's heading wears `hero-subhead` too. Tailwind's `text-*` classes carry their own default line-height, so every token writes `leading-*` after `text-*` — keep that order when editing values. The boundary is strict: display headlines are always `font-display`; body, buttons, nav and captions are always `font-sans`; never blur it. The greeting is the one place it shows: it sits inside the `<h1>`, so `hero-greeting` sets it back to `font-sans`.
+The 13 `typography` tokens in the front matter are the complete type system. Sizes: 84 · 48 · 24 · 20 for display, then 24 · 18 · 16 · 14 · 12, at the 16px base: from a 1280px-wide window up, every one of them grows with the window (§Layout & band rhythm). 84px is `text-hero`, a custom size in `@theme` between Tailwind's 72 and 96. `src/lib/cn.ts` names it, `tracking-display` and `shadow-float` for tailwind-merge, which would otherwise read `text-hero` as a text colour and drop it when a real colour class follows. Some overrides step off this ladder, all at normal weight or the greeting's medium: `testimonial-quote` is 18px, and `testimonial-lead` grows from there to 24px at `lg:` (§Testimonials); `about-text-size` is 16px, and 18px from `lg:`, and `about-lead` is 18, 20 and 24px (§About); `hero-greeting` and `hero-subhead` are 18px, and 20px from `md:`. The sentence under every band's heading wears `hero-subhead` too. `footer-signature` names no size: the name is as wide as the page column, and `signature` (`globals.css`) works its size out from that width. Tailwind's `text-*` classes carry their own default line-height, so every token writes `leading-*` after `text-*` — keep that order when editing values. The boundary is strict: display headlines are always `font-display`; body, buttons, nav and captions are always `font-sans`; never blur it. The greeting is the one place it shows: it sits inside the `<h1>`, so `hero-greeting` sets it back to `font-sans`.
 
 Components consume `typographyResponsive`, not `typography` — same 13 keys (a hard gate in `check-tokens.mjs`), but the four display sizes carry their mobile-to-desktop steps inside the class string, so **no call site ever writes a breakpoint prefix for type size**:
 
@@ -435,6 +435,10 @@ The heading and its sentence are held to `max-w-xl` (36rem): the right half belo
 
 **Every link in the columns is 44px tall and at least 44px wide.** The rows touch: the text stays 14px, and each link owns the space around it. The one link in the copyright sentence is underlined and as tall as its text, like every link inside a sentence.
 
+**The big name closes the page.** "Sagar Shah" stands under the copyright line, as wide as the page column at every width. It is `copyright.owner` from the content, so the name is typed once. It is drawn like the land on the globe that stands right above the footer, a pale tone with dots on it (`signature` in `globals.css`): solid at the top of the letters, smaller dots towards their feet. It is white on ink and never green. It is the name and not the address, which the header and the top of the footer already show. Decoration only: the copyright line has just said the name, so screen readers skip it.
+
+**One light moves over it** (§Motion). The name waits in the dark until the page ends; then the light crosses it from left to right. After that it goes to the letter under the pointer. The width of the name in em and the places of its letters are numbers in `signature`: measure them again after any change to the name, its weight or its tracking.
+
 ### Phone menu
 
 Below `md:` the links live in a native `<dialog>` (no React open state) that covers the whole screen. Its top row repeats the header's wordmark and photo at exactly the same place, so they seem to stay while the rest changes — which is also why the menu only fades and never moves.
@@ -471,6 +475,8 @@ All motion is CSS — keyframes and utilities in `globals.css`, applied behind `
 | `print-settle` | About's two prints | Scroll-driven by each print's own `view()`: it turns into its tilt and rises its last 16px as it scrolls in, and is at rest once fully on screen; at rest from the start with reduced motion and where unsupported. No ancestor of a print may clip with `overflow-hidden` |
 | `span-draw` | The ink part of each role's line in Experience | Scroll-driven by the line's own `view()`: it draws from its first month to its last as the row scrolls in, and is whole once the line is a quarter of the way up the window; whole from the start with reduced motion and where unsupported. The range is not `entry`: the line is 6px tall, so its whole entry is over in 6px of scrolling. No ancestor of a line may clip with `overflow-hidden` |
 | `globe-sink` | Contact's globe | Scroll-driven by the globe's own `view()`: it sinks its last 32px in the first 24rem of scrolling after it comes into view, so it is at rest before the page ends; at rest from the start with reduced motion and where unsupported. No ancestor of the globe may clip with `overflow-hidden` |
+| `dawn` (with `--dawn-x` in `signature`) | The big name in the footer | Scroll-driven by the `view()` of the box around the name. The name follows 2.8s behind, so one turn of a mouse wheel is still a slow pass: about 1.3s from the first letter to the last, at rest after 3s. The dots swell in the light and shrink behind it. Lit from the start with reduced motion and where unsupported. No ancestor of the name may clip with `overflow-hidden` |
+| `--lamp`, `--lamp-x` (in `signature`) | The same name | The light on the letter under the pointer: in over 0.4s, on to the next letter in 0.9s, out over 0.6s. Only where there is a real pointer (`hover: hover`). With reduced motion the letter is lit at once and nothing glides |
 | `<dialog>` transition | Phone menu | Fades in and out in 0.2s (`transition-discrete`, `starting:`); nothing in it moves |
 | `shot-wake` (through `shot-defer`) | Product screenshot boxes in Work, the two pictures in About, the three stages in Services | Moves nothing. Four seconds after the page opens it switches a skipped box to an ordinary lazy picture (§Work). It is a delay, so the reduced-motion rule leaves it alone |
 | `nav-current`, `nav-track`, `nav-fill` | The section links of the header and the phone menu, and the line under them | Scroll-driven view-timeline scroll-spy; `:target` fallback for Firefox / reduced motion |
@@ -487,7 +493,7 @@ All motion is CSS — keyframes and utilities in `globals.css`, applied behind `
 
 Hover feedback follows three hard rules:
 
-1. **Colour (or opacity) shifts, and three lifts.** No `hover:scale-*`. The dark button lifts 1px (`button-primary-hover`), the big button in Services 2px (`push-lift`), and a product's window lifts 4px and takes `shadow-float` (`project-card-hover`); all three sit behind `motion-safe:`, and nothing else moves or grows. The window never takes the pointer itself: the product around it does and stays still, so a window cannot slide out from under a pointer resting on its edge. With reduced motion it keeps its shadow and colour change and loses only the lift. The hero 👋 replays its wave on hover — it is decoration, not feedback on a control.
+1. **Colour (or opacity) shifts, and three lifts.** No `hover:scale-*`. The dark button lifts 1px (`button-primary-hover`), the big button in Services 2px (`push-lift`), and a product's window lifts 4px and takes `shadow-float` (`project-card-hover`); all three sit behind `motion-safe:`, and nothing else moves or grows. The window never takes the pointer itself: the product around it does and stays still, so a window cannot slide out from under a pointer resting on its edge. With reduced motion it keeps its shadow and colour change and loses only the lift. The hero 👋 replays its wave on hover, and a light goes to the letter under the pointer in the footer's big name — both are decoration, not feedback on a control.
 2. **Every hover token carries its own transition** — `transition-colors`, or the matching one where something other than a colour changes (`button-primary-hover`, `wordmark-hover`, `project-card-hover`, and `faq-toggle`, whose arrow also turns). The reduced-motion kill switch zeroes the transition; Tailwind v4 gates `hover:` behind `@media (hover: hover)`, so touch devices never see a stuck state.
 3. **Hover never carries meaning alone.** Underlines that distinguish links stay permanent; hover only reinforces.
 
@@ -536,13 +542,13 @@ The consolidated hard rules, each grounded in a measurement or WCAG criterion ab
 **Don't**
 
 - Don't add a second dark surface, or accent colour on any CTA.
-- Don't use `font-bold` or heavier for display type, or `tracking-tighter` anywhere.
+- Don't use `font-bold` or heavier for display type, apart from the big name in the footer, or `tracking-tighter` anywhere.
 - Don't use `shadow-float` on anything but the hero's email pill, the message, the questions and the answer in Services, and a product's window while the product is pointed at or focused.
 - Don't give two neighbouring bands one colour, don't trim a band's padding to pull its neighbour closer, and don't make the first screen white (§Band order and surfaces).
 - Don't put a box inside a box.
 - Don't move a heading's sentence away from it, to the far end of its line or anywhere else.
 - Don't put a small label above a band's heading.
-- Don't move or grow anything on hover, apart from the dark button's 1px lift, the 2px lift of the big button in Services, a product window's 4px lift and the hero 👋's wave.
+- Don't move or grow anything on hover, apart from the dark button's 1px lift, the 2px lift of the big button in Services, a product window's 4px lift, the hero 👋's wave and the light on the footer's big name.
 - Don't fade Work in, and don't let a product screenshot load with the first screen or sit on a phone's first screen: each one delays the page's largest paint.
 - Don't bring back a frame around a screenshot or a band of client logos.
 - Don't let a dot sit under text: move the globe, or fill the surface under the words.
@@ -570,7 +576,7 @@ Tailwind's default breakpoints, plus `xs` (352px), which the header's CTA and th
 | < `sm` | The hero's email pill is a card with two rows; Stack's squares stand three to a row; Contact's button takes the full width, and its pills stack |
 | ≥ `xs` | The header's CTA takes the place of the GitHub and X icons once the hero has passed; on narrower phones it stays in the menu only, because photo, wordmark, button and menu icon do not fit on one line. The hero headline steps from 30px to 36px |
 | ≥ `sm` | Hero headline 48px; its email pill is one pill; About's quick bits go two to a row; Stack's squares go six to a row; Contact's pills stand side by side |
-| ≥ `md` | Header links appear; hero headline 60px and band headings 36px; the hero's two actions stand side by side, and its facts on one line; bands take 112px above and below; products two to a row; in Services all four steps show their words, its window lies on its side, the results stand round the big button and the questions side by side; About puts its text beside the prints; an experience row puts its logo beside one column of words, line of time and dates; the footer's name block lies on its side above four link columns |
+| ≥ `md` | Header links appear; hero headline 60px and band headings 36px; the hero's two actions stand side by side, and its facts on one line; bands take 112px above and below; products two to a row; in Services all four steps show their words, its window lies on its side, the results stand round the big button and the questions side by side; About puts its text beside the prints; an experience row puts its logo beside one column of words, line of time and dates; the footer's name block lies on its side above four link columns, and the dots of its big name stand 6px apart instead of 3 |
 | ≥ `lg` | Hero headline 72px; band headings 48px; bands take 128px above and below; the header's links move to its middle, the resume link appears, and the header takes 40px side margins; Contact's globe moves from under the pills to the right of the words; in Services the source of an answer moves to the right, half behind it; About's text grows a step and its quick bits go three to a row; the longest quote takes the whole column, with the other two side by side under it; an experience row takes its three parts on one line, and the ruler of years appears under the last; a Stack group puts its words beside its squares; an FAQ row puts its answer beside its question instead of under it; the footer's name block stands beside its link columns |
 | ≥ `xl` | Hero headline 84px; the header shows its icons and its CTA side by side, and its links get more space; and the whole page grows with the window: root font size 16px at 1280, 18px at 1920, 20px at 2560, at most 24px from 3840, less on wide but short windows (§Layout) |
 
@@ -588,7 +594,7 @@ Display type never changes at call sites — the ladder lives inside `typography
 
 Purpose index for the keys outside the machine-checked maps. Class strings and their rationale comments live in `src/design/tokens.ts`.
 
-### `overrides` (100)
+### `overrides` (101)
 
 **Bands & shell** — `band-canvas` / `band-white` the two colours the bands take turns in · `band-dark` the footer's colour behind its keys in the `/tokens` gallery · `band-padding` / `band-padding-compact` band rhythm · `container` the page column (72rem: 1152px at the 16px base, larger on big screens).
 
@@ -606,7 +612,7 @@ Purpose index for the keys outside the machine-checked maps. Class strings and t
 
 **Header** — `header-cta` the CTA's outlined look while the hero is in view · `nav-track` / `nav-fill` the line under the section in view · `presence-dot` the availability dot on the photo.
 
-**Footer & availability** — `footer-divider` / `footer-heading` / `footer-link` footer internals · `availability-pill-dark` the footer pill · `availability-dot` / `availability-dot-muted` status dots.
+**Footer & availability** — `footer-divider` / `footer-heading` / `footer-link` footer internals · `footer-signature` the type of the big name · `availability-pill-dark` the footer pill · `availability-dot` / `availability-dot-muted` status dots.
 
 **Logos** — `tech-logo` / `tech-logo-wide` / `tech-logo-narrow` the three heights of a stack logo · `tech-tile` the white square it sits on · `company-logo` experience wordmark box.
 

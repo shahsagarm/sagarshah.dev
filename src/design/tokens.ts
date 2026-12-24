@@ -244,6 +244,9 @@ export const overrides = {
   "footer-divider": "border-t border-white/10",
   "footer-heading": "text-sm font-semibold leading-snug text-white",
   "footer-link": "text-sm font-normal leading-normal text-gray-400",
+  // Bold, unlike all other display type: thicker letters hold more of the dots
+  // that the signature rule in globals.css paints them with.
+  "footer-signature": "font-display font-bold leading-none tracking-display",
   // <main> takes focus from the skip link (tabIndex -1) but is not a control,
   // so it draws no ring. Without this the browser's blue outline frames the
   // whole page — the only blue anywhere on it.
