@@ -26,7 +26,7 @@ const paragraphKey = (segments: RichParagraph) =>
     .map((segment) => (typeof segment === "string" ? segment : segment.text))
     .join("");
 
-const withLinks = (segments: RichParagraph) =>
+const withLinks = (segments: RichParagraph, linkSize?: string) =>
   segments.map((segment) =>
     // Strings go back bare — React only warns about missing keys on elements.
     typeof segment === "string" ? (
@@ -36,12 +36,24 @@ const withLinks = (segments: RichParagraph) =>
         key={segment.href}
         href={segment.href}
         variant="inline"
-        className={tokens.overrides["about-text-size"]}
+        className={linkSize}
       >
         {segment.text}
       </Link>
     ),
   );
+
+const withDarkOpening = (segments: RichParagraph, linkSize?: string) => {
+  const [first, others] = cutFirstSentence(segments);
+  return (
+    <>
+      <span className={tokens.overrides["first-sentence"]}>
+        {withLinks(first, linkSize)}
+      </span>
+      {withLinks(others, linkSize)}
+    </>
+  );
+};
 
 function Print({
   photo,
@@ -118,24 +130,21 @@ export function About() {
               {withLinks(lead)}
             </p>
             <div className="flex flex-col gap-6">
-              {rest.map((segments) => {
-                const [first, others] = cutFirstSentence(segments);
-                return (
-                  <p
-                    key={paragraphKey(segments)}
-                    className={cn(
-                      tokens.overrides["about-text-size"],
-                      tokens.overrides["about-text"],
-                      "text-pretty",
-                    )}
-                  >
-                    <span className={tokens.overrides["first-sentence"]}>
-                      {withLinks(first)}
-                    </span>
-                    {withLinks(others)}
-                  </p>
-                );
-              })}
+              {rest.map((segments) => (
+                <p
+                  key={paragraphKey(segments)}
+                  className={cn(
+                    tokens.overrides["about-text-size"],
+                    tokens.overrides["about-text"],
+                    "text-pretty",
+                  )}
+                >
+                  {withDarkOpening(
+                    segments,
+                    tokens.overrides["about-text-size"],
+                  )}
+                </p>
+              ))}
             </div>
           </div>
         </div>
@@ -155,12 +164,14 @@ export function About() {
           {ABOUT.quickBits.map((bit) => (
             <Text
               as="li"
-              key={bit}
+              key={paragraphKey(bit)}
               variant="body-md"
-              tone="ink"
-              className={cn(tokens.overrides["hairline-top"], "py-5")}
+              className={cn(
+                tokens.overrides["hairline-top"],
+                "py-5 text-pretty",
+              )}
             >
-              {bit}
+              {withDarkOpening(bit)}
             </Text>
           ))}
         </ul>

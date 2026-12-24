@@ -75,7 +75,11 @@ export function buildLlmsTxt(): string {
   for (const paragraph of ABOUT.paragraphs) {
     lines.push(flattenRich(paragraph), "");
   }
-  lines.push(`${ABOUT.quickBitsLead} ${ABOUT.quickBits.join("; ")}.`);
+  lines.push(
+    ABOUT.quickBitsLead,
+    "",
+    ...ABOUT.quickBits.map((bit) => `- ${flattenRich(bit)}`),
+  );
 
   lines.push("", "## Testimonials", "");
   for (const item of TESTIMONIALS.items) {

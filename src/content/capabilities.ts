@@ -23,7 +23,7 @@ export const CAPABILITIES = {
       summary:
         "Your customer presses one button. The payment, the email and the booking on your side happen by themselves. I build every part, so there's one person to call.",
       title: "The whole product, front to back",
-      body: "Typed React and Next.js on top; Node with Express or NestJS and PostgreSQL underneath, plus vector search when your data has to be found by meaning rather than by keyword. Fast on a mid-range phone, usable from the keyboard, accessible by default rather than by audit. One person owns both ends, so nothing falls through the gap between them.",
+      body: "Typed React and Next.js on top; Node with Express or Fastify and PostgreSQL underneath, plus vector search when your data has to be found by meaning rather than by keyword. Fast on a mid-range phone, usable from the keyboard, accessible by default rather than by audit. One person owns both ends, so nothing falls through the gap between them.",
     },
     {
       id: "ai",
@@ -114,8 +114,11 @@ export const CAPABILITIES = {
       questions: [
         {
           question: "Will our working hours overlap?",
-          answer: "Yes. He shares a full working day with Europe.",
-          found: { id: "timezone", words: "a full working day with Europe" },
+          answer: "Yes. You agree on shared hours before the start.",
+          found: {
+            id: "timezone",
+            words: "agree on shared hours before the start",
+          },
         },
         {
           question: "Can you fix my printer?",

@@ -109,8 +109,9 @@ export const overrides = {
   // inside need it too: Link sets body size on itself.
   "about-text": "font-normal leading-normal lg:leading-relaxed text-gray-600",
   "about-text-size": "text-base lg:text-lg",
-  // The opening sentence of a product or an About paragraph. Read alone, these
-  // tell the whole story; the grey text after them is the detail.
+  // The opening sentence of a product, of an About paragraph and of its quick
+  // bits. Read alone, these tell the whole story; the grey text after them is
+  // the detail.
   "first-sentence": "font-medium text-ink",
   "tool-line": "text-sm font-medium leading-normal text-gray-600",
   "hero-rule": "h-0.5 w-16 rounded-full bg-gray-300",

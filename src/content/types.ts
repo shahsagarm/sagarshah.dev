@@ -235,7 +235,7 @@ export interface AboutContent {
   readonly photos: { readonly large: Photo; readonly small: Photo };
   readonly paragraphs: readonly RichParagraph[];
   readonly quickBitsLead: string;
-  readonly quickBits: readonly string[];
+  readonly quickBits: readonly RichParagraph[];
   readonly closing: string;
 }
 
