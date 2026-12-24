@@ -8,16 +8,14 @@ export const ABOUT = {
     id: "about",
     heading: "A decade of building for the web. Still not bored.",
   },
-  // Cropped copies of sagar-family.jpg and sagar-full-pose.jpg. Those show the
-  // whole scene, and at the size of a print a face in them is about 40px wide.
   photos: {
     large: {
       src: familyPrint,
-      alt: "Sagar Shah, on the right, standing outdoors in the evening with his family in front of a floodlit stone wall, wearing a brown-striped shirt and white trousers.",
+      alt: "Sagar Shah with family on a sunny beach, all three wearing sunglasses, the small child in front in a flower-shaped pair.",
     },
     small: {
       src: posePrint,
-      alt: "Sagar Shah standing outdoors under trees, smiling, in a red shirt with white dots and sunglasses.",
+      alt: "Sagar Shah on a beach under a cloudy sky, smiling and looking to the side, in sunglasses and a dark plum T-shirt.",
     },
   },
   paragraphs: [
