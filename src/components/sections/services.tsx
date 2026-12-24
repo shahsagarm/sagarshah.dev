@@ -18,9 +18,16 @@ export function Services() {
 
         {/* role="list" survives Tailwind's preflight: Safari/VoiceOver drop list
             semantics from any list whose markers are removed. */}
-        <ul role="list" className="grid gap-20 md:gap-28">
-          {CAPABILITIES.items.map((item) => (
-            <li key={item.id}>
+        <ul role="list" className="grid gap-16 md:gap-20">
+          {CAPABILITIES.items.map((item, index) => (
+            <li
+              key={item.id}
+              className={
+                index > 0
+                  ? cn("pt-16 md:pt-20", tokens.overrides["service-divider"])
+                  : undefined
+              }
+            >
               <h3
                 className={cn("text-pretty", tokens.overrides["service-title"])}
               >

@@ -97,7 +97,7 @@ Every colour is a stock Tailwind v4 palette entry, used via `bg-`, `text-`, `bor
 - **Action ladder** — `ink` rest, `gray-800` hover, `gray-700` press. Press sits one step past hover because a press state that matches hover is invisible while the pointer is on the button.
 - **Ink / body / muted** — `ink` headlines, `gray-600` running and support text, `gray-500` secondary text (usage rules below).
 - **Surfaces** — `gray-100` the grey bands, the header and the phone menu; `white` the bands between them. On a grey band, `white` is also what stands out from it: cards, the hero's email pill and the light button beside it, the steps, the message and the questions in Services, Contact's two pills, the square under each tool's logo in Stack, and the top of the globe, which melts into the grey further down. On a white band a product's window, About's prints and the circle round an FAQ row's arrow are white too, and their hairline holds them. `gray-100` also fills avatars and the tint behind a product screenshot until its file arrives; `gray-200` the words marked in a Services answer and in the FAQ entry it rests on; `neutral-100` the grey card (none renders today); `ink` the footer, and `white/10` over it the footer's availability pill.
-- **Hairlines** — `gray-200` borders on light surfaces, and the line on both edges of a white band; `gray-300` for the hero's short rule and divider, the globe's edge, the hover border of the secondary button and of an FAQ row's circle, the section line of the header and the phone menu, the line between the steps in Services (decoration only: the numbers and the words under them carry the order) and the ticks of the ruler in Experience; `white/10` for dividers on dark surfaces (a solid grey line on near-black reads as a gap between panels, not a divider).
+- **Hairlines** — `gray-200` borders on light surfaces, and the line on both edges of a white band; `gray-300` for the hero's short rule and divider, the globe's edge, the hover border of the secondary button and of an FAQ row's circle, the section line of the header and the phone menu, the line between two services, the line between the steps in Services (decoration only: the numbers and the words under them carry the order) and the ticks of the ruler in Experience; `white/10` for dividers on dark surfaces (a solid grey line on near-black reads as a gap between panels, not a divider).
 - **Accent** — `emerald-500`: the availability dot (in the hero, on the header photo and in the footer), the same dot before each product's address in Work, and before the address in Services once the page there is finished. Green has one meaning on the page: live right now. Nothing else is allowed to carry accent colour; the action layer stays monochrome. That is why the pin on the globe is ink: Ahmedabad once had a green marker, and with two green dots on one screen neither said clearly what it meant. An initials circle is `gray-100` with ink letters, never a colour of its own. The company logos in Experience keep their brand colours (Sagar's choice, 23 Dec 2026): Upwork's green and the green in GreenApex's mark belong to real logos and are not the page's accent, so Experience uses no emerald of its own. The tool logos in Stack keep theirs for the same reason, the green of Node.js and MongoDB among them, and Stack uses no emerald of its own either. The big button in Services is red because the real one on MokoBoko's site is: that is a product's own colour too, and no control of the page may take it.
 
 ### Measured contrast rules (hard rules, not guidance)
@@ -308,7 +308,7 @@ Secondary text on a card follows the §Colour rule: `gray-500` on white only; on
 
 ### Services
 
-Three services under each other, 80px apart and 112px from `md:`, straight on the grey band. They are written for somebody who has never hired a developer: no trade words, and each one starts with the reader's own situation.
+Three services under each other, straight on the grey band, with a thin line between two of them (`service-divider`) and 64px on each side of it, 80px from `md:`. The line is needed: a service is tall and has gaps of up to 80px of its own, so space alone did not show where the next one starts. They are written for somebody who has never hired a developer: no trade words, and each one starts with the reader's own situation.
 
 1. **The title** (`service-title`) says two things in one size: the reader's situation in the body grey, then the offer in ink, which starts a line of its own from `md:`. The ink half is what somebody skims for.
 2. **The sentences under it** (`service-summary`) never run wider than `max-w-2xl`.
@@ -588,7 +588,7 @@ Display type never changes at call sites — the ladder lives inside `typography
 
 Purpose index for the keys outside the machine-checked maps. Class strings and their rationale comments live in `src/design/tokens.ts`.
 
-### `overrides` (99)
+### `overrides` (100)
 
 **Bands & shell** — `band-canvas` / `band-white` the two colours the bands take turns in · `band-dark` the footer's colour behind its keys in the `/tokens` gallery · `band-padding` / `band-padding-compact` band rhythm · `container` the page column (72rem: 1152px at the 16px base, larger on big screens).
 
@@ -614,7 +614,7 @@ Purpose index for the keys outside the machine-checked maps. Class strings and t
 
 **FAQ** — `faq-toggle` the arrow at the end of a row, in its circle.
 
-**Services** — `service-title` / `service-summary` the title and the sentences under it · `try-sign` the small dark sign beside a thing that can be pressed · `step-circle` / `step-done` a step's number, and the same in ink once the project is there · `step-line` / `step-line-done` the line to the next step and its ink part · `sent-focus` the keyboard ring of Send, round the last step · `stage-window` / `stage-veil` / `stage-message` the browser window, the veil over its draft and the message on top · `book-button` / `book-focus` the big red button and its ring · `result-tick` the tick on a result · `ask-question` / `ask-send` / `ask-answer` a question, its round arrow and the answer · `typing-dot` one of the three dots before it · `source-mark` the words an answer rests on, marked in the answer and in its source.
+**Services** — `service-title` / `service-summary` the title and the sentences under it · `service-divider` the thin line between two services · `try-sign` the small dark sign beside a thing that can be pressed · `step-circle` / `step-done` a step's number, and the same in ink once the project is there · `step-line` / `step-line-done` the line to the next step and its ink part · `sent-focus` the keyboard ring of Send, round the last step · `stage-window` / `stage-veil` / `stage-message` the browser window, the veil over its draft and the message on top · `book-button` / `book-focus` the big red button and its ring · `result-tick` the tick on a result · `ask-question` / `ask-send` / `ask-answer` a question, its round arrow and the answer · `typing-dot` one of the three dots before it · `source-mark` the words an answer rests on, marked in the answer and in its source.
 
 ### `layout` (1)
 

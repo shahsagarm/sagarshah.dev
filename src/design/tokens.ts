@@ -332,6 +332,8 @@ export const overrides = {
     "font-display text-2xl lg:text-3xl font-semibold leading-tight tracking-tight",
   "service-summary":
     "text-base md:text-lg font-normal leading-normal text-gray-600",
+  // A step darker than hairline-top, which all but disappears on a grey band.
+  "service-divider": "border-t border-gray-300",
   // The small sign beside everything in Services that can be pressed. A corner of
   // 8px and a tail, never the full pill: the page's dark pills are buttons, and
   // this one only points at a button.
