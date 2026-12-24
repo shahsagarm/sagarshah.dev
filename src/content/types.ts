@@ -134,7 +134,7 @@ export interface HeroContent {
   readonly subhead: string;
   readonly primary: LinkItem;
   readonly secondary: LinkItem;
-  readonly location: string;
+  readonly location: { readonly place: string; readonly zone: string };
   readonly portrait: Photo;
 }
 

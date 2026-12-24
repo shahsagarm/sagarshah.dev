@@ -14,16 +14,16 @@ import { cn } from "@/lib/cn";
 // falsely announce "(opens in a new tab)" for a mail or dialer handoff.
 export function CtaBand() {
   return (
-    // pb-56 is the globe's ground on phones: the first globe-horizon numbers
-    // in globals.css are measured against it.
+    // pb-56 is the globe's ground up to lg: the first globe-horizon number in
+    // globals.css is measured against it.
     <Section
       id="contact"
       surface="canvas"
       labelledBy={headingId("contact")}
-      className="globe-horizon relative pb-56 sm:pb-28 lg:pb-36"
+      className="globe-frame globe-horizon relative pb-56 md:pb-56 lg:pb-36"
     >
       <Globe motion="sink" />
-      {/* relative: the globe is positioned, so without it the dots would paint
+      {/* relative: the globe is positioned, so without it the globe would paint
           over the text. */}
       <Container className="relative">
         {/* max-w-xl: the right half of the band belongs to the globe. */}

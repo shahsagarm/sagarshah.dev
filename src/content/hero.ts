@@ -12,13 +12,13 @@ export const HERO = {
   // CSS, hidden from screen readers.
   wave: "👋",
   headlineClaim: "I build web products end to end.",
-  // Neither the role nor the city belongs in here: the row under the email
-  // pill says the first, and the label on the globe says the second.
+  // Neither the role nor the city belongs in here: the line under the email
+  // pill says the first, and the globe says the second.
   subhead:
     "React on top, Node underneath, and a decade of caring about both. One person with AI in the loop, moving at the speed of a team.",
   primary: { label: "Let's talk", href: "#contact" },
   secondary: { label: "See my work", href: "#work" },
-  location: "Ahmedabad, India · IST\u00A0(UTC+5:30)",
+  location: { place: "Ahmedabad, India", zone: "IST (UTC+5:30)" },
   // Empty alt on purpose: the photo sits right beside the name in the <h1>,
   // and describing it would make a screen reader say the name twice.
   portrait: { src: headshot, alt: "" },

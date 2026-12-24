@@ -6,7 +6,7 @@ import { extendTailwindMerge } from "tailwind-merge";
 // the size when a real colour class follows it.
 const twMerge = extendTailwindMerge({
   extend: {
-    theme: { text: ["hero"], tracking: ["display"], shadow: ["float", "shield"] },
+    theme: { text: ["hero"], tracking: ["display"], shadow: ["float"] },
   },
 });
 

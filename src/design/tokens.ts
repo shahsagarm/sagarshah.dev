@@ -96,9 +96,9 @@ export const overrides = {
   // contrast minimum (4.5:1). For text smaller than 14px use gray-700 (10.3:1).
   "caption-muted": "text-xs font-medium leading-snug text-gray-700",
   // The greeting is the first line of the <h1>, so it has to undo every part of
-  // display-xl it sits inside: face, size, weight, tracking and ink.
+  // display-xl it sits inside: face, size, weight and tracking.
   "hero-greeting":
-    "font-sans text-lg md:text-xl font-medium leading-snug tracking-normal text-gray-600",
+    "font-sans text-xl md:text-2xl font-medium leading-snug tracking-normal text-ink",
   // No other token is 18px + normal weight (title-md is 18px but bold). Body
   // tone, like every other subhead: it is the sentence that says what I do.
   "hero-subhead": "text-lg md:text-xl font-normal leading-normal text-gray-600",
@@ -128,20 +128,17 @@ export const overrides = {
   // Contact's email and phone: the look of the light controls. No shadow-float:
   // the hero's pill is the one surface lifted at rest.
   "contact-pill": "rounded-full border border-gray-200 bg-white",
-  // The globe is decoration: dots at 8 to 40% of the ink, an orbit line at 20%.
-  // Emerald marks the one live thing on it, Ahmedabad, as it marks "available".
-  "globe-ink": "bg-ink",
-  "globe-orbit": "stroke-ink/20",
-  "globe-ring": "stroke-emerald-500/45",
-  "globe-ping": "stroke-emerald-500",
-  // Behind small text that sits on the globe's dots. The same colour as
-  // band-canvas, so it is invisible wherever there are no dots.
-  "dot-shield": "rounded-full bg-gray-100 shadow-shield",
-  "globe-marker": "fill-emerald-500",
-  // 12px, so gray-600 and not the muted grey: 7.49:1 on this almost white
-  // ground.
-  "globe-pin":
-    "h-7 items-center rounded-full border border-gray-200 bg-white/90 px-3 font-mono text-xs font-normal whitespace-nowrap text-gray-600",
+  // The globe is decoration: a ball that is white at its top and melts into the
+  // grey of the band it stands in. The pin is ink, never green: green on this
+  // page says "available", and nothing else.
+  "globe-ball":
+    "rounded-full border border-gray-300 bg-linear-to-b from-white to-gray-100 to-40%",
+  "globe-pin": "fill-ink stroke-white stroke-2",
+  "globe-pin-eye": "fill-white",
+  // 12px, so gray-600 and not the muted grey: at least 6.87:1 anywhere on the
+  // globe's white to grey.
+  "globe-place":
+    "font-mono text-xs font-normal leading-snug whitespace-nowrap text-gray-600",
   // The testimonials' quotes: a step above body text, and ink instead of the
   // body grey, because the words are what that band is for. From lg the lead
   // quote has the whole page column, so it is set larger, or its lines would
@@ -231,10 +228,10 @@ export const overrides = {
   // grey would dim its label whenever the pointer is anywhere on it.
   "project-link-hover": "hover:text-ink",
   // The header's button on top of button-primary. While the hero still shows
-  // its own dark button this one is only outlined, so the first screen has one
-  // dark button, not two with the same target. hero-in-view is defined in
-  // globals.css. The border is always there, transparent when dark, so the
-  // button keeps its width when it changes.
+  // its own dark button this one is only outlined, and up to xl not there at all
+  // (site-header.tsx), so the first screen has one dark button, not two with the
+  // same target. hero-in-view is defined in globals.css. The border is always
+  // there, transparent when dark, so the button keeps its width when it changes.
   "header-cta":
     "border border-transparent hero-in-view:bg-white hero-in-view:text-ink hero-in-view:border-gray-200 hero-in-view:hover:bg-gray-200 hero-in-view:hover:border-gray-300 hero-in-view:active:bg-gray-300",
   // The line under the nav label of the section in view. The grey part is the
@@ -255,9 +252,9 @@ export const overrides = {
   "skip-target": "focus:outline-none",
   "skip-link":
     "sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-3 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white",
-  // A still halo, not a pulse: the one pulse on the page is the globe's marker,
-  // and that stops after three beats. Also the dot before a product's address:
-  // green means live right now, wherever it appears.
+  // A still halo, not a pulse: a pulse that never stops breaks WCAG 2.2.2. Also
+  // the dot before a product's address: green means live right now, wherever it
+  // appears.
   "availability-dot":
     "size-2 rounded-full bg-emerald-500 ring-3 ring-emerald-500/20",
   "availability-dot-muted": "size-2 rounded-full bg-gray-400",
