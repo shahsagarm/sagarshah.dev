@@ -17,7 +17,7 @@ export const WORK = {
       "All four are live, in production, with real users. Click through and poke around.",
   },
   // The page shows them in this order: MokoBoko first, the rest newest first.
-  // The layout no longer reads `featured`: three to a row, every card is the
+  // The layout no longer reads `featured`: two to a row, every product is the
   // same size.
   projects: [
     {

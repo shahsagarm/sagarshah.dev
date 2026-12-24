@@ -37,7 +37,7 @@ export function ExperienceRow({ role, careerStartISO }: ExperienceRowProps) {
     // parts, so the line and its dates sit under the words.
     <li
       className={cn(
-        "grid gap-y-4 p-5 md:grid-cols-12 md:gap-x-6 md:p-6 lg:gap-y-1 xl:px-8 xl:py-7",
+        "grid gap-y-5 py-8 first:pt-0 md:grid-cols-12 md:gap-x-6 md:py-10 lg:gap-y-2 lg:py-12",
         tokens.overrides["hairline-bottom"],
       )}
     >

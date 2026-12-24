@@ -14,7 +14,7 @@ export const typography = {
   "display-xl":
     "font-display text-hero font-semibold leading-none tracking-display",
   "display-lg":
-    "font-display text-3xl font-semibold leading-tight tracking-tight",
+    "font-display text-5xl font-semibold leading-tight tracking-tight",
   "display-md":
     "font-display text-2xl font-semibold leading-tight tracking-tight",
   "display-sm":
@@ -39,7 +39,7 @@ export const typographyResponsive = {
   "display-xl":
     "font-display text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-hero font-semibold leading-none tracking-display",
   "display-lg":
-    "font-display text-2xl md:text-3xl font-semibold leading-tight tracking-tight",
+    "font-display text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight tracking-tight",
   "display-md":
     "font-display text-xl md:text-2xl font-semibold leading-tight tracking-tight",
   "display-sm":
@@ -68,7 +68,7 @@ export const components = {
     "bg-transparent text-ink text-sm font-semibold leading-none",
   "text-link":
     "bg-transparent text-ink text-base font-normal leading-normal",
-  "top-nav": "bg-gray-50 text-ink text-sm font-medium leading-snug h-16",
+  "top-nav": "bg-gray-100 text-ink text-sm font-medium leading-snug h-16",
   "feature-card": "bg-neutral-100 text-ink rounded-2xl p-8",
   "feature-icon-card":
     "bg-white text-ink border border-gray-200 rounded-2xl p-6 shadow-xs",
@@ -102,9 +102,19 @@ export const overrides = {
   // No other token is 18px + normal weight (title-md is 18px but bold). Body
   // tone, like every other subhead: it is the sentence that says what I do.
   "hero-subhead": "text-lg md:text-xl font-normal leading-normal text-gray-600",
-  // About opens and closes in this: its first paragraph and its last line.
-  // hero-subhead in ink (17.14:1 on the page), because it is the statement.
-  "about-lead": "text-lg md:text-xl font-normal leading-normal text-ink",
+  // About opens and closes in this: its first paragraph and its last line. In
+  // ink (17.92:1 on white), because it is the statement.
+  "about-lead":
+    "text-lg md:text-xl lg:text-2xl font-normal leading-normal text-ink",
+  // About is the longest read on the page, so from lg its text is a step bigger
+  // and looser than body-md. The size has a key of its own because the links
+  // inside need it too: Link sets body size on itself.
+  "about-text": "font-normal leading-normal lg:leading-relaxed text-gray-600",
+  "about-text-size": "text-base lg:text-lg",
+  // The opening sentence of a product or an About paragraph. Read alone, these
+  // tell the whole story; the grey text after them is the detail.
+  "first-sentence": "font-medium text-ink",
+  "tool-line": "text-sm font-medium leading-normal text-gray-600",
   "hero-rule": "h-0.5 w-16 rounded-full bg-gray-300",
   "hero-divider": "h-4 w-px bg-gray-300",
   // The page's one surface that is lifted at rest. On phones it is a two-row
@@ -124,37 +134,41 @@ export const overrides = {
   "globe-orbit": "stroke-ink/20",
   "globe-ring": "stroke-emerald-500/45",
   "globe-ping": "stroke-emerald-500",
-  // Behind small text that sits on dots: the globe's, and those of a service
-  // card's handover area. The same colour as band-canvas, so it is invisible
-  // wherever there are no dots.
-  "dot-shield": "rounded-full bg-gray-50 shadow-shield",
+  // Behind small text that sits on the globe's dots. The same colour as
+  // band-canvas, so it is invisible wherever there are no dots.
+  "dot-shield": "rounded-full bg-gray-100 shadow-shield",
   "globe-marker": "fill-emerald-500",
-  // 12px, so gray-600 and not the muted grey: 7.23:1 on the page behind it.
+  // 12px, so gray-600 and not the muted grey: 7.49:1 on this almost white
+  // ground.
   "globe-pin":
     "h-7 items-center rounded-full border border-gray-200 bg-white/90 px-3 font-mono text-xs font-normal whitespace-nowrap text-gray-600",
-  // WHITE BACKGROUNDS ONLY: gray-500 is 4.83:1 on white (passes AA) but 4.43:1
-  // on neutral-100 (fails). On grey cards use the default body grey instead.
-  "card-meta": "text-sm font-normal leading-normal text-gray-500",
   // The testimonials' quotes: a step above body text, and ink instead of the
-  // body grey, because the words are what that band is for. One size at every
-  // width: the cards' widths in testimonials.tsx are measured for it.
+  // body grey, because the words are what that band is for. From lg the lead
+  // quote has the whole page column, so it is set larger, or its lines would
+  // run too long to read.
   "testimonial-quote": "text-lg font-normal leading-normal text-ink",
+  "testimonial-lead":
+    "text-lg lg:text-2xl font-normal leading-normal text-ink",
   // DESIGN.md names text colours as roles. These five carry those roles so the
   // Text component never hard-codes a colour.
-  // ink is a custom colour from @theme in globals.css. Measured on the gray-50
-  // page: ink is 17.14:1 and gray-600 7.23:1 (7.56:1 on a white card).
+  // ink is a custom colour from @theme in globals.css. Measured on the grey
+  // bands (gray-100): ink is 16.28:1 and gray-600 6.87:1. On white: 17.92:1 and
+  // 7.56:1.
   "text-ink": "text-ink",
   "text-body": "text-gray-600",
-  // Banned below 14px text (same 4.84:1 measurement as caption-muted, and
-  // only 4.63:1 on the gray-50 page). The Text component's props make that
-  // combination a compile error.
+  // WHITE BACKGROUNDS ONLY: 4.84:1 there, but 4.39:1 on the grey bands, under
+  // the 4.5:1 minimum. Also banned below 14px text; the Text component's props
+  // make that combination a compile error.
   "text-muted": "text-gray-500",
   "text-on-dark": "text-white",
   "text-on-dark-soft": "text-gray-400",
-  "band-canvas": "bg-gray-50",
-  "band-soft": "bg-gray-50",
+  // The page's bands take turns, grey and white: that is how a reader sees
+  // where a section ends. Only the white ones carry lines, so every edge has
+  // exactly one.
+  "band-canvas": "bg-gray-100",
+  "band-white": "border-y border-gray-200 bg-white",
   "band-dark": "bg-ink",
-  "band-padding": "py-24",
+  "band-padding": "py-20 md:py-28 lg:py-32",
   "band-padding-compact": "py-12",
   container: "mx-auto w-full max-w-6xl px-5 sm:px-8 xl:px-5",
   "focus-ring":
@@ -196,26 +210,25 @@ export const overrides = {
   // touch-target rule (WCAG 2.5.5). Anything tappable uses this 44px version.
   "button-icon-touch":
     "inline-flex items-center justify-center size-11 rounded-full text-ink",
-  // The slim line on top of a product card: a green dot and the live address.
+  // The slim line on top of a product's window: a green dot and the live
+  // address.
   "address-strip": "h-10 border-b border-gray-200 px-4",
   // 12px, so gray-700 and not the body grey (10.3:1 on white). Ink while the
-  // card is pointed at or holds keyboard focus.
+  // product is pointed at or holds keyboard focus.
   "address-text":
     "font-mono text-xs font-normal text-gray-700 transition-colors group-hover:text-ink group-has-focus-visible:text-ink",
   // Behind a screenshot until its file arrives.
   "shot-tint": "bg-gray-100",
-  // A card lying on its side has its screenshot in the first of three columns;
-  // this line closes that column.
-  "project-window-wide": "xl:border-r xl:border-gray-200",
-  // A product card answers the pointer and the keyboard the same way: it lifts
-  // 4px and takes the email pill's shadow. has-focus-visible and not
-  // focus-within: a mouse click focuses the link too, and the card would still
-  // be lifted when the visitor came back from the new tab. The lift is for
-  // people who have not asked for reduced motion; the shadow is for everyone.
+  // A product's window answers the pointer and the keyboard the same way: it
+  // lifts 4px and takes the email pill's shadow. has-focus-visible and not
+  // focus-within: a mouse click focuses the link too, and the window would
+  // still be lifted when the visitor came back from the new tab. The lift is
+  // for people who have not asked for reduced motion; the shadow is for
+  // everyone.
   "project-card-hover":
     "transition duration-300 ease-out-expo group-hover:shadow-float motion-safe:group-hover:-translate-y-1 group-has-focus-visible:shadow-float motion-safe:group-has-focus-visible:-translate-y-1",
-  // The card's link is clickable across the whole card, so link-hover's grey
-  // would dim its label whenever the pointer is anywhere on the card.
+  // A product's link is clickable across the whole product, so link-hover's
+  // grey would dim its label whenever the pointer is anywhere on it.
   "project-link-hover": "hover:text-ink",
   // The header's button on top of button-primary. While the hero still shows
   // its own dark button this one is only outlined, so the first screen has one
@@ -223,7 +236,7 @@ export const overrides = {
   // globals.css. The border is always there, transparent when dark, so the
   // button keeps its width when it changes.
   "header-cta":
-    "border border-transparent hero-in-view:bg-white hero-in-view:text-ink hero-in-view:border-gray-200 hero-in-view:hover:bg-gray-100 hero-in-view:hover:border-gray-300 hero-in-view:active:bg-gray-200",
+    "border border-transparent hero-in-view:bg-white hero-in-view:text-ink hero-in-view:border-gray-200 hero-in-view:hover:bg-gray-200 hero-in-view:hover:border-gray-300 hero-in-view:active:bg-gray-300",
   // The line under the nav label of the section in view. The grey part is the
   // whole section, the ink part is how far through it the page is. Without the
   // grey, a half-filled line looks like an underline in the wrong place.
@@ -249,8 +262,9 @@ export const overrides = {
     "size-2 rounded-full bg-emerald-500 ring-3 ring-emerald-500/20",
   "availability-dot-muted": "size-2 rounded-full bg-gray-400",
   // The same green on the header photo. One step bigger than availability-dot
-  // and ringed in white, or it disappears into the picture behind it.
-  "presence-dot": "size-2.5 rounded-full bg-emerald-500 ring-2 ring-gray-50",
+  // and ringed in the header's grey, or it disappears into the picture behind
+  // it.
+  "presence-dot": "size-2.5 rounded-full bg-emerald-500 ring-2 ring-gray-100",
   // About's photos are prints: a white edge around the picture. A white
   // surface with a hairline is how the page shows a real thing.
   "photo-print": "bg-white border border-gray-200 rounded-2xl p-2 shadow-xs",
@@ -275,13 +289,13 @@ export const overrides = {
     "flex size-16 items-center justify-center rounded-xl border border-gray-200 bg-white shadow-xs",
   // These are wide wordmarks, so height alone is not enough — greenapex would
   // render 124px wide next to an 80px dotnpixel. object-left keeps each one
-  // flush with the card's text edge. No colour class on purpose: the marks
+  // flush with the row's left edge. No colour class on purpose: the marks
   // keep their brand colours (Sagar, 23 Dec 2026). Upwork's green and
   // GreenApex's belong to real logos; they are not the page's accent.
   "company-logo": "h-7 w-28 object-contain object-left",
   // Geist Mono, like every address and measurement on the page: in it the
   // three rows of dates line up letter for letter. gray-700 because tenure is
-  // real information, not fine print (10.3:1 on the white card).
+  // real information, not fine print (10.3:1 on white).
   "date-range": "font-mono text-sm font-normal leading-normal text-gray-700",
   // The length at the end of that line of dates. Ink and a step heavier,
   // because it is the one figure the line above it draws. Medium, not
@@ -291,8 +305,8 @@ export const overrides = {
   // career (dot-rule, globals.css), the ink part is this role. career-track
   // goes on each of the line's three parts, never on the line as a whole (see
   // experience-row.tsx). The dots are decoration and only have to be there;
-  // ink measures 17.92:1 on the white card. Never the only place a date is
-  // given: the dates and the length are written out right under the line.
+  // ink measures 17.92:1 on white. Never the only place a date is given: the
+  // dates and the length are written out right under the line.
   "career-track": "dot-rule",
   "career-fill": "rounded-full bg-ink",
   // The ruler under the last role: a tick where each year begins, and the
@@ -317,25 +331,17 @@ export const overrides = {
   // which measures 5.21:1 on this lighter ground.
   "availability-pill-dark":
     "inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1",
-  // Services: the handover area of a service card is the page colour under a
-  // grid of fine dots (dot-grid, globals.css). Small text that sits on it
-  // wears dot-shield, as on the globe. The line closes the area off from the
-  // card's words: above it until xl, beside it from there.
-  "service-stage":
-    "dot-grid bg-gray-50 border-t border-gray-200 xl:border-t-0 xl:border-l",
   // What a client hands over is a dashed sheet, what they get back is a white
-  // card. Never swap the two. The sheet is filled with the page colour, so no
-  // dot sits under its words. The grey parts are decoration — gray-400
-  // measures only 2.49:1 on gray-50 — so every sheet needs the text label
+  // card. Never swap the two. The sheet's grey parts are decoration — gray-400
+  // measures only 2.36:1 on the grey band — so every sheet needs the text label
   // above it to say what it is.
-  "rough-sheet":
-    "border border-dashed border-gray-400 rounded-xl bg-gray-50 p-5",
+  "rough-sheet": "border border-dashed border-gray-400 rounded-2xl p-5",
   "rough-divider": "border-t border-dashed border-gray-400",
   "wireframe-line": "bg-gray-300 rounded-sm",
   "wireframe-box": "border border-gray-400 rounded-lg",
   "wireframe-photo": "size-14 text-gray-400",
   // The line from a sheet to what it became. It carries meaning, so it has to
-  // clear 3:1 (WCAG 1.4.11): gray-500 measures 4.63:1 on the gray-50 area.
+  // clear 3:1 (WCAG 1.4.11): gray-500 measures 4.39:1 on the grey band.
   "handover-line": "text-gray-500",
   // Both measured with ink text: 14.49:1 on gray-200, 16.28:1 on gray-100.
   "source-mark": "bg-gray-200 text-ink rounded-sm",

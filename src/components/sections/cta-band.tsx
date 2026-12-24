@@ -14,38 +14,35 @@ import { cn } from "@/lib/cn";
 // falsely announce "(opens in a new tab)" for a mail or dialer handoff.
 export function CtaBand() {
   return (
-    // FAQ ends with a full band padding of its own, so this top is all that is
-    // added to it: 96px between the two bands on phones, 128px from md. pb-56
-    // is the globe's ground on phones: the first globe-horizon numbers in
-    // globals.css are measured against it.
+    // pb-56 is the globe's ground on phones: the first globe-horizon numbers
+    // in globals.css are measured against it.
     <Section
       id="contact"
       surface="canvas"
       labelledBy={headingId("contact")}
-      className="globe-horizon relative pt-0 pb-56 sm:pb-24 md:pt-8"
+      className="globe-horizon relative pb-56 sm:pb-28 lg:pb-36"
     >
       <Globe motion="sink" />
       {/* relative: the globe is positioned, so without it the dots would paint
           over the text. */}
       <Container className="relative">
-        {/* flex-col: the sentence stays under the heading at every width,
-            because the right half of the band belongs to the globe. */}
+        {/* max-w-xl: the right half of the band belongs to the globe. */}
         <BandHeader
           id="contact"
           heading={CTA.heading}
           subhead={CTA.subhead}
-          className="max-w-lg flex-col text-balance"
+          className="mb-0 max-w-xl md:mb-0 lg:mb-0"
         />
 
         <Button
           variant="primary"
           asChild
-          className="mt-7 h-12 w-full sm:w-auto"
+          className="mt-9 h-12 w-full sm:w-auto"
         >
           <a href={CTA.primary.href}>{CTA.primary.label}</a>
         </Button>
 
-        <Text variant="body-sm" className="mt-8 text-balance">
+        <Text variant="body-sm" className="mt-12 text-balance">
           {CTA.contactsLead}
         </Text>
 

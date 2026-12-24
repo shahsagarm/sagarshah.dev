@@ -21,15 +21,15 @@
   /* For the hero headline only: tighter than tracking-tight (-0.025em), and
      never tighter than this. tracking-tighter (-0.05em) stays banned. */
   --tracking-display: -0.04em;
-  /* A lifted surface: the hero's email pill at rest, and a product card while
-     it is pointed at. A hairline of shadow under it and a wide soft one far
-     below. Tinted with gray-900, not black. */
+  /* A lifted surface: the hero's email pill at rest, and a product's window
+     while the product is pointed at. A hairline of shadow under it and a wide
+     soft one far below. Tinted with gray-900, not black. */
   --shadow-float:
     0 1px 2px rgb(16 24 40 / 0.04), 0 16px 36px -22px rgb(16 24 40 / 0.28);
   /* A feathered patch of the page colour behind small text that sits on the
      globe: a dot next to a word reads as punctuation. Must stay the colour of
      band-canvas in tokens.ts. */
-  --shadow-shield: 0 0 0.5rem 0.375rem var(--color-gray-50);
+  --shadow-shield: 0 0 0.5rem 0.375rem var(--color-gray-100);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --animate-wave: wave 2s linear 3;
   --animate-icon-pop: icon-pop 250ms ease-out;
@@ -178,6 +178,9 @@
    - the globe's left edge is 0.3077 of its size left of the page's centre
      line, and its top edge 0.2019 above the top of the page;
    - Ahmedabad is 0.7874 across and 0.4686 down.
+   --hero-drop is extra space above the text: the taller the window, the more,
+   up to 4.5rem. The globe, its label and the oval drop with the text, so they
+   keep their places beside it.
    Phones do not follow the sketch: there the globe is placed by hand so the
    marker shows beside the greeting.
    --globe-clear is the oval kept free of dots behind the text: its two radii
@@ -185,6 +188,7 @@
    globe-frame goes on the hero section and on the phone menu, not on the
    globe, so the location label outside the globe reads the same size. */
 @utility globe-frame {
+  --hero-drop: 0rem;
   --globe-size: 32.5rem;
   --globe-left: calc(50% - 15.625rem);
   --globe-top: -8.5rem;
@@ -192,16 +196,29 @@
   @media (width >= 40rem) {
     --globe-size: 46rem;
     --globe-left: calc(50% - var(--globe-size) * 0.3077);
-    --globe-top: calc(var(--globe-size) * -0.2019);
-    --globe-clear: 24rem 17rem at 50% 21rem;
+    --globe-top: calc(var(--globe-size) * -0.2019 + var(--hero-drop));
+    --globe-clear: 24rem 17rem at 50% calc(21rem + var(--hero-drop));
+  }
+  @media (width >= 48rem) {
+    --hero-drop: clamp(0rem, 14svh - 4rem, 4.5rem);
   }
   @media (width >= 64rem) {
     --globe-size: 56rem;
-    --globe-clear: 27rem 16rem at 50% 21rem;
+    --globe-clear: 27rem 16rem at 50% calc(21rem + var(--hero-drop));
   }
   @media (width >= 80rem) {
     --globe-size: 65rem;
-    --globe-clear: 29.375rem 15.625rem at 50% 21rem;
+    --globe-clear: 29.375rem 15.625rem at 50% calc(21rem + var(--hero-drop));
+  }
+}
+
+/* The space above the hero's text. 3rem is the least on phones: the header
+   starts to fill in 3rem before the photo reaches it, so with less it would
+   already be part-filled at the top of the page. */
+@utility hero-drop {
+  padding-block-start: calc(3rem + var(--hero-drop));
+  @media (width >= 48rem) {
+    padding-block-start: calc(4rem + var(--hero-drop));
   }
 }
 
@@ -239,25 +256,27 @@
    is 11.3rem right of the marker, as in the sketch, but never closer than
    2.5rem to the window's edge. Its top: the marker is 0.2667 of the globe
    below the top of the page; take off the 4rem of header the hero starts
-   under, and add 1.8rem to clear the ring. */
+   under, and add 1.8rem to clear the ring, and --hero-drop. */
 @utility globe-label {
   position: absolute;
   inset-inline-end: max(
     2.5rem,
     calc(50% - var(--globe-size) * 0.4797 - 11.3rem)
   );
-  inset-block-start: calc(var(--globe-size) * 0.2667 - 2.2rem);
+  inset-block-start: calc(
+    var(--globe-size) * 0.2667 - 2.2rem + var(--hero-drop)
+  );
 }
 
 /* Contact: the same globe, setting behind the footer. It hangs from
    --globe-mark, the height of Ahmedabad's marker above the footer's edge.
-   No dot may sit under a word; measured at eight widths, 320 to 1920px:
+   No dot may sit under a word; measured at twenty widths, 320 to 2560px:
    - phones: it rises under the two pills, on the section's own bottom padding
      (pb-56 in cta-band.tsx);
    - from 40rem it stands at the right and dissolves toward the text. The phone
-     pill covers part of it, as the email pill does in the hero;
-   - from 80rem it clears the text by itself. Only its top fades, so it never
-     reaches into the gap under FAQ. */
+     pill covers part of it, as the email pill does in the hero. The fade is a
+     share of the section's height, so it reaches as far down as the text;
+   - from 80rem it clears the text by itself. */
 @utility globe-horizon {
   --globe-size: 26rem;
   --globe-mark: 4rem;
@@ -272,7 +291,7 @@
     --globe-mark: 5rem;
     --globe-left: calc(100% - 30rem);
     --globe-mask: radial-gradient(
-      ellipse 38rem 26rem at 0 0,
+      ellipse 38rem 110% at 0 0,
       transparent 82%,
       black 108%
     );
@@ -281,7 +300,7 @@
     --globe-size: 48rem;
     --globe-mark: 4.5rem;
     --globe-left: calc(50% - 4rem);
-    --globe-mask: linear-gradient(transparent 1.5rem, black 9rem);
+    --globe-mask: none;
   }
 }
 
@@ -311,28 +330,14 @@
 @utility menu-ground {
   margin-block-start: -6rem;
   padding-block-start: 6rem;
-  background-image: linear-gradient(transparent, var(--color-gray-50) 6rem);
+  background-image: linear-gradient(transparent, var(--color-gray-100) 6rem);
 }
 
-/* Services: the ground of a card's handover area. The browser draws the dots,
-   so there is no file to fetch. They are the ink at 15%: decoration only. Text
-   that sits on them wears dot-shield (tokens.ts), as on the globe. */
-@utility dot-grid {
-  background-image: radial-gradient(
-    circle,
-    color-mix(in oklab, var(--color-ink) 15%, transparent) 0.0625rem,
-    transparent 0.09rem
-  );
-  background-size: 1rem 1rem;
-  background-position: center top;
-}
-
-/* Experience: the line a role is drawn on. One row of the page's fine dots,
-   set closer and darker than dot-grid, because a single row has to read as a
-   line: a dot every 0.5rem, the ink at 30%. The row is 1rem tall, so the box
-   that wears it is h-4. `space`, not `repeat`: it spreads whole dots from
-   edge to edge, where repeat cut the last one in half. Decoration only: the
-   dates are written out under it. */
+/* Experience: the line a role is drawn on. One row of fine dots, close and
+   dark enough to read as a line: a dot every 0.5rem, the ink at 30%. The row is
+   1rem tall, so the box that wears it is h-4. `space`, not `repeat`: it
+   spreads whole dots from edge to edge, where repeat cut the last one in half.
+   Decoration only: the dates are written out under it. */
 @utility dot-rule {
   background-image: radial-gradient(
     circle,
@@ -584,9 +589,11 @@
 }
 
 html {
-  /* 5rem clears the h-16 (64px) sticky header plus breathing room. This is the
-     ONLY scroll-offset mechanism in the project — no section adds its own
-     per-element scroll margin. */
+  /* 5rem: the sticky header's 4rem, and 1rem of air for a control that takes
+     keyboard focus under it. The rule for main > section below takes that 1rem
+     back: a section's coloured edge belongs right under the header, or a strip
+     of the section before it shows there. These two are the ONLY scroll offsets
+     in the project — no section adds its own. */
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
   /* Big screens: from a 1280px-wide window up, the whole page grows with the
@@ -597,12 +604,10 @@ html {
      20px at 2560, and at most 24px (3840 and up).
      - % and not px, so a larger default font size in the browser still wins.
      - 1.8vh is the height limit: 100vh / 1.8 is about 55.6rem of page on the
-       first screen. The header and hero measure 41.6rem, and Work's heading
-       and the address lines of its cards end at 49.2rem, so wherever the page
-       grows (from about 890px tall) the first screen still shows the whole
-       hero, Work's heading and the first 6rem of its screenshots. On a wide
-       but short window the page grows less. Re-measure if the hero or the top
-       of Work gets taller.
+       first screen. The header and hero end at 51.3rem at the latest, so
+       wherever the page grows (from about 890px tall) the first screen shows
+       the whole hero and the white edge of Work under it. On a wide but short
+       window the page grows less. Re-measure if the hero gets taller.
      - rem in a media query always means the browser's default size, so no
        breakpoint moves.
      - Smooth on purpose, not steps: steps at 1920 and 2560 sit on the usual
@@ -612,6 +617,10 @@ html {
      - Every px value in comments across src/ and in DESIGN.md is at the 16px
        base size. */
   font-size: clamp(100%, min(75% + 0.3125vw, 1.8vh), 150%);
+}
+
+main > section {
+  scroll-margin-top: -1rem;
 }
 
 body:has(dialog[open]) {

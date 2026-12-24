@@ -34,7 +34,7 @@ export function FaqItem({ item, groupName, open }: FaqItemProps) {
       name={groupName}
       open={open}
       className={cn(
-        "group faq-row gap-x-4 py-5 lg:gap-x-6",
+        "group faq-row gap-x-4 py-6 lg:gap-x-6 lg:py-8",
         tokens.overrides["hairline-top"],
       )}
     >
@@ -43,7 +43,7 @@ export function FaqItem({ item, groupName, open }: FaqItemProps) {
           cursor-pointer because browsers give summary a text cursor. */}
       <summary
         className={cn(
-          "group/question -mx-2 -my-5 flex cursor-pointer list-none items-start justify-between px-2 py-5",
+          "group/question -mx-2 -my-6 flex cursor-pointer list-none items-start justify-between px-2 py-6 lg:-my-8 lg:py-8",
           tokens.overrides["focus-ring-inline"],
           tokens.overrides["focus-ring-prose"],
         )}

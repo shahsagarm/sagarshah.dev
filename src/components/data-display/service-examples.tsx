@@ -275,16 +275,14 @@ function ProductLayers() {
         </Card>
       </Handover>
       <Text variant="body-sm">
-        <span className={tokens.overrides["dot-shield"]}>
-          {product.liveLead}{" "}
-          <Link
-            href={product.live.href}
-            variant="inline"
-            className={tokens.typographyResponsive["body-sm"]}
-          >
-            {product.live.label}
-          </Link>
-        </span>
+        {product.liveLead}{" "}
+        <Link
+          href={product.live.href}
+          variant="inline"
+          className={tokens.typographyResponsive["body-sm"]}
+        >
+          {product.live.label}
+        </Link>
       </Text>
     </>
   );
@@ -391,8 +389,8 @@ function FinishedCard() {
   );
 }
 
-// What sits on each side of a service card's handover area: the rough thing
-// handed over, and the finished thing that comes back.
+// What sits on each side of a service's handover: the rough thing handed over,
+// and the finished thing that comes back.
 export const SERVICE_EXAMPLES: Record<
   CapabilityId,
   { readonly handed: ReactNode; readonly back: ReactNode }

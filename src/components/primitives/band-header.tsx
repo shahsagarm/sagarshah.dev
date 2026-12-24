@@ -1,5 +1,6 @@
 import { Text } from "@/components/primitives/text";
 import type { SectionId } from "@/content/types";
+import * as tokens from "@/design/tokens";
 import { cn } from "@/lib/cn";
 
 // The <h2> id and the <section> aria-labelledby both come from this one
@@ -14,8 +15,6 @@ export type BandHeaderProps = {
   className?: string;
 };
 
-// The sentence stands at the right edge of the heading's line, or under the
-// heading where the two do not fit.
 export function BandHeader({
   id,
   heading,
@@ -23,16 +22,20 @@ export function BandHeader({
   className,
 }: BandHeaderProps) {
   return (
+    // text-balance, because on a phone most headings and sentences take two or
+    // three lines, and unbalanced the last one is often a single word.
     <div
       className={cn(
-        "flex flex-wrap items-baseline justify-between gap-x-12 gap-y-2",
+        "mb-10 flex max-w-4xl flex-col gap-3 text-balance md:mb-14 md:gap-4 lg:mb-16",
         className,
       )}
     >
       <Text as="h2" id={headingId(id)} variant="display-lg">
         {heading}
       </Text>
-      {subhead ? <Text variant="body-md">{subhead}</Text> : null}
+      {subhead ? (
+        <p className={tokens.overrides["hero-subhead"]}>{subhead}</p>
+      ) : null}
     </div>
   );
 }

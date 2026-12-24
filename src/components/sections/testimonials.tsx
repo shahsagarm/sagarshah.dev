@@ -12,41 +12,30 @@ const longest = TESTIMONIALS.items.reduce((a, b) =>
 
 export function Testimonials() {
   return (
-    // About ends with a full band padding of its own, so this top is all that
-    // is added to it: 96px between the two bands on phones, 128px from md.
     <Section
       id="testimonials"
       surface="canvas"
       labelledBy={headingId("testimonials")}
-      className="pt-0 md:pt-8"
     >
       <Container>
-        {/* text-balance reaches the heading by inheritance. On a 360px phone
-            the heading is exactly as wide as the column (320px), and one
-            pixel more would leave "me." alone on a second line. */}
         <BandHeader
           id={TESTIMONIALS.header.id}
           heading={TESTIMONIALS.header.heading}
           subhead={TESTIMONIALS.header.subhead}
-          className="text-balance"
         />
 
         {/* role="list" survives Tailwind's preflight: Safari/VoiceOver drop list
-            semantics from any list whose markers are removed.
-            One row from xl, in ten parts: four for the longest quote, three
-            for each of the others. Measured, that gives 5, 6 and 5 lines;
-            three equal cards give 7, 5 and 5 and leave two of them half
-            empty. The row waits for xl, like Work's and Services': any
-            earlier and a narrow card holds about 27 characters a line. */}
-        <ul role="list" className="mt-6 grid gap-6 md:mt-5 xl:grid-cols-10">
+            semantics from any list whose markers are removed. */}
+        <ul role="list" className="grid gap-6 lg:grid-cols-2 lg:gap-8">
           {TESTIMONIALS.items.map((testimonial) => (
             <li
               key={testimonial.id}
-              className={
-                testimonial === longest ? "xl:col-span-4" : "xl:col-span-3"
-              }
+              className={testimonial === longest ? "lg:col-span-2" : undefined}
             >
-              <TestimonialCard testimonial={testimonial} />
+              <TestimonialCard
+                testimonial={testimonial}
+                lead={testimonial === longest}
+              />
             </li>
           ))}
         </ul>
