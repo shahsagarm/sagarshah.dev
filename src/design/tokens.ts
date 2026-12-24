@@ -3,8 +3,8 @@
  * DESIGN.md's front matter — scripts/check-tokens.mjs compares the two lists
  * and fails the build on any added, missing or renamed key. Values may differ.
  *
- * To restyle the site: paste new values here, update the three font lines in
- * globals.css, run `npm run verify`.
+ * To restyle the site: paste new values here, change the typefaces in
+ * src/app/fonts.ts, run `npm run verify`.
  */
 
 // text-hero and tracking-display are custom values from @theme in globals.css.
@@ -82,9 +82,8 @@ export const components = {
     "bg-ink text-gray-400 text-sm font-normal leading-normal pt-12 pb-10 md:pt-16 selection:bg-white selection:text-ink",
 } as const;
 
-/** Keys beyond the machine-checked front-matter maps. DESIGN.md's appendix
- *  indexes them by purpose, but this file is the source of truth for the
- *  class strings — check-tokens does not diff this map. */
+/** Keys beyond the machine-checked front-matter maps. They stand only here:
+ *  check-tokens does not diff this map. */
 export const overrides = {
   wordmark:
     "font-display text-xl font-semibold tracking-tight text-ink",
@@ -116,16 +115,17 @@ export const overrides = {
   "tool-line": "text-sm font-medium leading-normal text-gray-600",
   "hero-rule": "h-0.5 w-16 rounded-full bg-gray-300",
   "hero-divider": "h-4 w-px bg-gray-300",
-  // The page's one surface that is lifted at rest. On phones it is a two-row
-  // card, so the corner is 32px there and a full pill from sm.
+  // Lifted at rest, like the message, the questions and the answer in Services.
+  // On phones it is a two-row card, so the corner is 32px there and a full pill
+  // from sm.
   "reach-pill":
     "rounded-4xl sm:rounded-full border border-gray-200 bg-white shadow-float",
   // wrap-anywhere: with a bigger default font in the browser the address is
   // wider than a 320px phone; it then breaks instead of pushing the page wide.
   "reach-email":
     "font-mono text-sm font-normal leading-snug text-ink wrap-anywhere",
-  // Contact's email and phone: the look of the light controls. No shadow-float:
-  // the hero's pill is the one surface lifted at rest.
+  // Contact's email and phone: the look of the light controls. They lie flat, so
+  // no shadow-float.
   "contact-pill": "rounded-full border border-gray-200 bg-white",
   // The globe is decoration: a ball that is white at its top and melts into the
   // grey of the band it stands in. The pin is ink, never green: green on this
@@ -373,7 +373,7 @@ export const overrides = {
   "source-mark": "bg-transparent text-ink",
 } as const;
 
-/** Only the one responsive collapse DESIGN.md itself names. Every other grid,
+/** The one collapse kept as a token, for the /tokens gallery. Every other grid,
  *  flex and gap class is written directly in section files, on purpose. */
 export const layout = {
   "feature-grid-3": "grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3",

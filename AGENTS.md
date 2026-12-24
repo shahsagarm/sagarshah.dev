@@ -4,47 +4,68 @@
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
 
-# sagarshah.dev v2
+# sagarshah.dev
 
-Single-page portfolio (live at sagarshah.dev). Next.js 16.2.12 (App Router, Turbopack default) · React 19 · TypeScript 5.9 strict · Tailwind CSS v4 (CSS-first — there is no `tailwind.config.*`; the theme lives in `src/app/globals.css` via `@theme`). Package manager: npm. Node >= 22.18 required — `scripts/check-*.mjs` import `.ts` files relying on Node's built-in type stripping.
+Sagar Shah's portfolio, version 3, live at sagarshah.dev. It is one static page and its sections are anchors, so add no routes, API handlers, server actions or middleware.
 
-Deliberately minimal dependencies: no UI/animation/state libraries. Runtime deps beyond the framework are only `lucide-react`, `clsx`, `tailwind-merge`, `@next/third-parties`, `@vercel/analytics` + `@vercel/speed-insights`. Keep it that way.
+Next.js 16, React 19, TypeScript, Tailwind CSS v4 and npm. Node 22.18 or newer, because the check scripts import `.ts` files directly.
 
 ## Commands
 
-- `npm run dev` — dev server (never add `--turbopack`; it is the Next 16 default)
-- `npm run verify` — **the gate**: `tsc --noEmit && eslint . && check-tokens && check-anchors && check-duration && check-first-sentence && next build`. Run before declaring any task done.
-- `npm run typecheck` / `npm run lint` — individual steps (`next lint` no longer exists in Next 16; lint is bare eslint)
-- `npm run check:duration` — `node:assert` checks for `src/lib/duration.ts`; with `scripts/check-first-sentence.mjs` (for `src/lib/first-sentence.ts`) the closest thing to unit tests. There is no test framework. It also asserts total career length stays in [120, 144) months — around late 2027 this starts failing `verify` **by design** (staleness alarm: revisit the "decade" copy and the bounds; do not patch `duration.ts` to silence it).
-- `npm run icons:generate` — rebuilds the `public/` PWA icons from a 1024px master (Next's vendored `@vercel/og` + `sharp`). Not part of `verify`. Its hardcoded `rgb()` literals are deliberate — Satori resolves no CSS variables and `check-tokens` scans only `src/` — do not "fix" them into tokens.
-- Lighthouse: `npm run build && npm start`, then `npm run lh:mobile` / `npm run lh:desktop` (reports land in `.next/lighthouse/`, wiped by each build). Never audit the dev server — if `/tokens` returns 200 you are on dev and every number is wrong.
-- Prettier (+ `prettier-plugin-tailwindcss`) is editor-only: no format script, not in `verify`.
+| Command | What to know |
+|---|---|
+| `npm run verify` | Run it before you call anything done. No CI does it for you. |
+| `npm run lh:mobile`, `npm run lh:desktop` | Lighthouse, only after `npm run build` and `npm start`. If `/tokens` answers 200 you are on the dev server, and every number is wrong. Each build deletes the reports in `.next/lighthouse`. |
+| `npm run icons:generate` | Rebuilds the icons in `public/` and `src/app/` after a change of colour or font. `verify` does not run it. |
 
-## Token contract (strongest rule in the repo)
+- There is no test framework. The tests are small `node:assert` scripts in `scripts/`.
+- `check-duration` fails on purpose from November 2027. Then update the "decade" copy and the limits in the script, never `src/lib/duration.ts`.
+- Prettier runs in the editor only. Don't format the whole repo.
 
-Every colour, type-size, radius, shadow, and border class string lives **only** in `src/design/tokens.ts`. Files under `src/components/sections/`, `src/components/data-display/`, and `src/app/page.tsx` must never hand-write such utilities (20 prefixes incl. `ring-` `from-/via-/to-` `fill-` `stroke-` — authoritative list is `BANNED_PREFIXES` in `scripts/check-tokens.mjs`; text-*flow* utilities like `text-center`/`text-balance` are allowlisted) — `scripts/check-tokens.mjs` fails `verify` if they do. Separately, **everywhere** under `src/` (every `.ts`/`.tsx`, primitives included): no hex literals, no `oklch()`, and no Tailwind arbitrary values — `p-[13px]` fails `verify`; snap to the nearest scale step. A value with no scale step gets a name in `@theme` in `globals.css` (`text-hero`, `tracking-display`, `shadow-float`) — and that name must also be added to `src/lib/cn.ts`, or tailwind-merge misreads the class as a colour and drops it.
+## Styles
 
-- Adding a token key: only the `typography` and `components` maps are mirrored key-for-key in `DESIGN.md`'s YAML front matter — edit both sides or `check-tokens.mjs` breaks the build. `overrides`/`layout`/`typographyResponsive` are **not** diffed against DESIGN.md, but `typographyResponsive` must expose exactly the same key set as `typography` (a separate hard gate in the same script).
-- `src/components/primitives/` is exempt by design — a primitive is where a token becomes a className.
-- Layout utilities (grid, flex, gap, column counts) are deliberately hand-written in section files; only the token categories above are restricted.
-- Restyle procedure: edit strings in `tokens.ts`; for typeface changes edit the `next/font/google` loaders in `src/app/fonts.ts` — the three `--font-*` lines in `globals.css` are only aliases of those loaders. Then `npm run verify`.
+Read [DESIGN.md](DESIGN.md) before you change how something looks.
 
-## Architecture
+- Colours, type, corners, shadows and borders live in `src/design/tokens.ts`. Sections read them from there and never write their own; `npm run verify` fails if they do.
+- Layout classes (grid, flex, gap, columns) are written by hand in the section files, on purpose.
+- No hex, `oklch()` or bracket values such as `p-[13px]` in any `.ts` or `.tsx` under `src/`. Take the nearest Tailwind step.
+- There is no `tailwind.config`. The theme is `@theme` in `src/app/globals.css`, and a value Tailwind lacks gets a name there. A new text, tracking or shadow name also goes into `src/lib/cn.ts`, or it can be dropped without an error.
+- A key added, renamed or removed in `typography` or `components` changes in `tokens.ts` and in DESIGN.md's front matter together.
+- Typefaces are in `src/app/fonts.ts`.
+- Sections take turns, grey and white, through `Section`'s `surface`, and neighbours never match. Don't trim their padding. Only Hero and Contact set their own.
+- White sections stay plain, apart from Work's product windows and About's prints. Never put a box inside a box.
+- The page is light only, so no `dark:` classes. The footer is the one dark surface and has its own tokens.
 
-- **One route (`/`).** Sections are in-page anchors, composed in fixed order in `src/app/page.tsx`. The only other route is `src/app/llms.txt/route.ts` — a `force-static` text handler deriving `/llms.txt` from the content layer. No dynamic API routes, no server actions, no middleware/proxy, no dynamic segments. `src/app/(dev)/tokens` is a dev-only token gallery (`notFound()` in production). Metadata is code, not static files: `manifest.ts`, `robots.ts`, `sitemap.ts`, `opengraph-image.tsx` live in `src/app/` alongside `not-found.tsx` and `fonts.ts` — never add `robots.txt`/`sitemap.xml` to `public/`.
-- **Five dirs under `src/components/`** — four tiers: `primitives/` (token-aware building blocks; hand-rolled `Slot` powers `asChild` composition) → `data-display/` (one card per data type) → `sections/` (one per page band) → `islands/`, plus `icons/brand/` (hand-rolled GitHub/X SVGs — lucide ships no brand icons). Exactly **three `"use client"` files** exist: `islands/mobile-nav.tsx`, `islands/copy-button.tsx`, `app/global-error.tsx`. Interactivity is CSS/native-HTML first: native `<dialog>` mobile nav (no React state), native `<details name>` FAQ accordion (zero JS), native radio buttons and one checkbox behind everything a visitor can press in Services (zero JS), keyframe animations in `globals.css` (the hero's rows rising, its globe turning into place and the pin landing on Ahmedabad, wave, copy-button icon pop, Services' small signs tapping, its page building itself after Send, the big button's results coming out and an answer being typed, About's two prints settling into their tilt, Experience's lines of time drawing, Contact's globe sinking behind the footer, a light passing over the footer's big name, the header taking over the hero's photo and dark button) — all behind `motion-safe:` or a reduced-motion media query, except the `hero-in-view` and `invite` flags and Work's `shot-wake` switch, which move nothing. The hero's headline and subhead must never start invisible (`rise-stagger` in `globals.css` says why: it delays the page's largest paint).
-- **Content layer:** all copy lives in `src/content/*.ts`, typed via `as const satisfies` against `src/content/types.ts`. `SECTION_IDS` plus the `Href` template type make a dead anchor a compile error. `src/content/` **never imports from `src/components/`** — content stores plain strings (`icon: "github"`); a lookup map in the consuming component turns the string into a component — `GLYPHS` (`sections/site-header.tsx`), `BRAND_GLYPHS` (`sections/site-footer.tsx`; keyed by the footer link's *label*, so renaming a label silently drops its icon). Content files do import images (static imports → `StaticImageData`). `check-anchors.mjs` closes the runtime gap in three passes: every `#hash` in content resolves to a rendered id, every `SECTION_ID` actually renders, **and** every `SECTION_ID` is linked from somewhere in `src/content/` (orphan check — `hero` is the sole allowlisted exception).
-- **`src/lib/`:** `cn.ts` (clsx+twMerge), `now.ts` (`NOW` — the only permitted `new Date()`, prevents hydration mismatch), `duration.ts` and `first-sentence.ts` (the dark opening sentence in Work and About; both kept import-free so their check scripts can load them), `json-ld.ts`, `llms.ts` (builds `/llms.txt` from content).
-- **Images:** always static imports from `src/assets/`; `sizes` is required on `ProjectCard` (no default — only the layout knows the slot). Work's screenshots sit in a `shot-defer` box (`globals.css`) so they do not load with the first screen: never give them `loading="eager"` or `preload`, and keep `aspect-video` on that box. About's two photos sit in the same kind of box, with `aspect-4/5`, and so do the three pictures in Services' window. `public/` holds only PWA icons and the resume PDF.
-- **Bands take turns, grey and white.** Every section sets `surface` on `Section` (`canvas` or `white`), and neighbours never share one: that is how a reader sees where a section ends. The padding is one token for all bands; do not trim it. The first screen stays grey (a white one was tried and turned down). White bands hold plain content, grey bands hold white cards, and no box sits inside a box. `DESIGN.md`, Band order and surfaces.
-- **No dark mode.** `colorScheme` is hard-set to light; "dark" is one dark surface, the footer, with its own measured-contrast token set.
-- **Redesign in progress ("Quiet globe", branch `redesign`).** The shared tokens, the whole page from the header to the footer, and the phone menu carry the new look; the 404 and error pages, the social image and the icons get their own sessions and look half-way until then. `DESIGN.md`'s Overview lists them.
+## Words
 
-## Gotchas
+- All copy lives in `src/content/*.ts`, typed with `as const satisfies`. Copy written into a component never reaches `/llms.txt` or the search data.
+- Content never imports from `src/components/`. It stores a string such as `icon: "github"`, and the component picks the icon.
+- The footer finds its icons by the link's label. Rename one together with `BRAND_GLYPHS` in `site-footer.tsx`, or the icon disappears.
+- A new section needs an entry in `SECTION_IDS`, that id on its component, and a link to it in `src/content/`.
 
-- The `nextjs-agent-rules` block at the top of this file is machine-managed — project text stays outside the markers.
-- **Code comments are load-bearing spec**: measured contrast ratios, WCAG target sizes, browser quirks (Safari/VoiceOver, iOS overscroll, `<dialog>` UA styles), and explicit "never do X" rules. Do not strip or "clean up" these comments. References to `PHASE-*.md` (e.g. in `next.config.ts`) point at the build journal deleted in commit `ecdad38` — it exists only in git history now.
-- `role="list"` on `ul`/`ol` is intentional (Tailwind preflight breaks list semantics in Safari/VoiceOver); `eslint.config.mjs` is configured to allow it. The same config raises eight `jsx-a11y` rules to error and switches two of them off for `islands/` only (the one click handler on the phone menu's `<dialog>`, which closes it when a link inside is followed).
-- `next.config.ts` is deliberately minimal and effectively frozen: the CSP omits `script-src` on purpose (a nonce CSP would force dynamic rendering); `outputFileTracingIncludes` bundles the OG-image font — `/opengraph-image` 500s without it; `reactCompiler` and `viewTransition` stay off.
-- Env: exactly one variable, `GOOGLE_ANALYTICS_ID` (read server-side in `layout.tsx`; deliberately not `NEXT_PUBLIC_`).
-- This repo does **not** enable `cacheComponents` — for caching questions read `node_modules/next/dist/docs/01-app/02-guides/caching-without-cache-components.md`. For "does this API still exist" questions read `.../01-app/02-guides/upgrading/version-16.md` first.
+## Keep it light
+
+- Add no UI, animation or state library.
+- Exactly three files are client components: `mobile-nav.tsx`, `copy-button.tsx` and `global-error.tsx`. Build everything else with plain HTML and CSS.
+- Everything that moves sits behind `motion-safe:` or a reduced-motion query. The general switch misses delays and motion tied to scrolling.
+- The first screen's headline and the sentence under it never start invisible. Fading them in delays the largest paint.
+- Import pictures from `src/assets/`. `public/` is only for the app icons and the resume.
+- Below the first screen, never use `loading="eager"` or `preload`, and keep the aspect class that sizes each `shot-defer` box.
+
+## Traps
+
+- **Don't delete or shorten code comments.** They hold measured contrast, browser quirks and "never do this" rules that stand nowhere else.
+- Some comments name a `PHASE` file. That build journal is gone, from the git history too, so don't look for it.
+- `NOW` from `src/lib/now.ts` is the only `new Date()` allowed. A second clock can differ between server and browser.
+- `duration.ts` and `first-sentence.ts` in `src/lib/` import nothing, because their checks load them in plain Node.
+- Keep `role="list"` on every list, and add it to new ones. Safari with VoiceOver needs it.
+- `lucide-react` has no GitHub or X logo, and its `X` is the close cross. Use `src/components/icons/brand/`.
+- `robots`, `sitemap`, the manifest and the social image are code in `src/app/`. Never add `robots.txt` or `sitemap.xml` to `public/`.
+- Treat `next.config.ts` as frozen. Its comments give the reasons.
+- `GOOGLE_ANALYTICS_ID` is the only environment variable. It is read on the server and never becomes `NEXT_PUBLIC_`.
+- `cacheComponents` is off. For caching, read `node_modules/next/dist/docs/01-app/02-guides/caching-without-cache-components.md`.
+- Write project text outside the `nextjs-agent-rules` markers. A Next.js update may overwrite what is between them.
+
+## Still in the old look
+
+The 404 and error pages, the social image and the icons. Each gets its own session: don't fix them in passing, and don't copy their style.

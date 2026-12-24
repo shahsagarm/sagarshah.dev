@@ -25,8 +25,9 @@
      tracking-tight (-0.025em), and never tighter than this. tracking-tighter
      (-0.05em) stays banned. */
   --tracking-display: -0.04em;
-  /* A lifted surface: the hero's email pill at rest, and a product's window
-     while the product is pointed at. A hairline of shadow under it and a wide
+  /* A lifted surface: the hero's email pill and, in Services, the message, the
+     questions and the answer, all at rest; and a product's window while the
+     product is pointed at or focused. A hairline of shadow under it and a wide
      soft one far below. Tinted with gray-900, not black. */
   --shadow-float:
     0 1px 2px rgb(16 24 40 / 0.04), 0 16px 36px -22px rgb(16 24 40 / 0.28);
