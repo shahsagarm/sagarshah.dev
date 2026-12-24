@@ -51,7 +51,9 @@ export function Hero() {
       labelledBy={headingId("hero")}
       className="globe-frame relative pt-12 pb-10 md:pt-16 md:pb-8"
     >
-      <Globe />
+      {/* -top-16: the dots run up behind the header, which is 4rem tall and has
+          no background until the page scrolls. */}
+      <Globe motion="settle" className="-top-16" />
       {/* relative: the globe is positioned, so without it the dots would paint
           over the text. */}
       <Container className="relative">

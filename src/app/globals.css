@@ -32,11 +32,6 @@
   --shadow-shield: 0 0 0.5rem 0.375rem var(--color-gray-50);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --animate-wave: wave 2s linear 3;
-  --animate-sheet-in: sheet-in 300ms cubic-bezier(0.32, 0.72, 0, 1);
-  --animate-sheet-out: sheet-out 200ms ease-in;
-  --animate-fade-in: fade-in 200ms ease-out;
-  --animate-fade-out: fade-out 150ms ease-in;
-  --animate-marquee: marquee 32s linear infinite;
   --animate-icon-pop: icon-pop 250ms ease-out;
   /* The first screen's one authored moment, in order: the text rows rise, the
      globe settles, its orbit line draws, and Ahmedabad's ring beats three
@@ -114,51 +109,6 @@
   }
 }
 
-@keyframes sheet-in {
-  from {
-    translate: 0 100%;
-  }
-  to {
-    translate: 0 0;
-  }
-}
-
-@keyframes sheet-out {
-  from {
-    translate: 0 0;
-  }
-  to {
-    translate: 0 100%;
-  }
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes fade-out {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes marquee {
-  from {
-    translate: 0 0;
-  }
-  to {
-    translate: -50% 0;
-  }
-}
-
 /* Copy-button feedback: the checkmark overshoots to 1.15 before settling — a
    plain scale-to-1 reads as a fade, not a confirmation. */
 @keyframes icon-pop {
@@ -232,8 +182,8 @@
    marker shows beside the greeting.
    --globe-clear is the oval kept free of dots behind the text: its two radii
    and its centre, measured from the top of the page.
-   globe-frame goes on the hero section, not on the globe, so the location
-   label outside the globe reads the same size. */
+   globe-frame goes on the hero section and on the phone menu, not on the
+   globe, so the location label outside the globe reads the same size. */
 @utility globe-frame {
   --globe-size: 32.5rem;
   --globe-left: calc(50% - 15.625rem);
@@ -258,17 +208,20 @@
 /* The box the globe is drawn in: the hero plus the 4rem of header above it.
    Two stencils, intersected: the oval that clears the dots behind the text,
    and a fade over the last 6rem, so the globe never ends on a hard line where
-   the next section begins. */
+   the next section begins. Contact and the phone menu set a --globe-mask of
+   their own instead. */
 @utility globe-field {
-  mask-image:
+  mask-image: var(
+    --globe-mask,
     radial-gradient(ellipse var(--globe-clear), transparent 58%, black),
-    linear-gradient(black calc(100% - 6rem), transparent);
+    linear-gradient(black calc(100% - 6rem), transparent)
+  );
   mask-composite: intersect;
 }
 
 @utility globe-body {
   position: absolute;
-  inset-inline-start: var(--globe-left);
+  inset-inline-start: min(var(--globe-left), var(--globe-left-max, 100%));
   inset-block-start: var(--globe-top);
   inline-size: var(--globe-size);
   aspect-ratio: 1;
@@ -294,6 +247,71 @@
     calc(50% - var(--globe-size) * 0.4797 - 11.3rem)
   );
   inset-block-start: calc(var(--globe-size) * 0.2667 - 2.2rem);
+}
+
+/* Contact: the same globe, setting behind the footer. It hangs from
+   --globe-mark, the height of Ahmedabad's marker above the footer's edge.
+   No dot may sit under a word; measured at eight widths, 320 to 1920px:
+   - phones: it rises under the two pills, on the section's own bottom padding
+     (pb-56 in cta-band.tsx);
+   - from 40rem it stands at the right and dissolves toward the text. The phone
+     pill covers part of it, as the email pill does in the hero;
+   - from 80rem it clears the text by itself. Only its top fades, so it never
+     reaches into the gap under FAQ. */
+@utility globe-horizon {
+  --globe-size: 26rem;
+  --globe-mark: 4rem;
+  --globe-left: calc(50% - 13rem);
+  --globe-top: calc(100% - var(--globe-size) * 0.4686 - var(--globe-mark));
+  --globe-mask: linear-gradient(
+    transparent calc(100% - 13.5rem),
+    black calc(100% - 11rem)
+  );
+  @media (width >= 40rem) {
+    --globe-size: 34rem;
+    --globe-mark: 5rem;
+    --globe-left: calc(100% - 30rem);
+    --globe-mask: radial-gradient(
+      ellipse 38rem 26rem at 0 0,
+      transparent 82%,
+      black 108%
+    );
+  }
+  @media (width >= 80rem) {
+    --globe-size: 48rem;
+    --globe-mark: 4.5rem;
+    --globe-left: calc(50% - 4rem);
+    --globe-mask: linear-gradient(transparent 1.5rem, black 9rem);
+  }
+}
+
+/* The phone menu wears this on top of globe-frame: the hero's globe in the
+   hero's place, but whole, because its words stand below it. Under 360px, and
+   from 40rem up, the hero lets the marker run off the screen or close to its
+   edge. Here a label hangs from it, so the globe stops where the marker stands
+   above the label's right end (right-5 and sm:right-8 in site-header.tsx). */
+@utility globe-menu {
+  --globe-left-max: calc(100% - var(--globe-size) * 0.7874 - 1.25rem);
+  --globe-mask: none;
+  @media (width >= 40rem) {
+    --globe-left-max: calc(100% - var(--globe-size) * 0.7874 - 2rem);
+  }
+}
+
+/* The menu's location label, 1.8rem under the marker, as in the hero. */
+@utility globe-menu-label {
+  inset-block-start: calc(
+    var(--globe-top) + var(--globe-size) * 0.4686 + 1.8rem
+  );
+}
+
+/* The ground under the menu's links and buttons: the page colour, fading in
+   over the 6rem above them, so on a short phone no dot sits under a word. Must
+   stay the colour of band-canvas in tokens.ts. */
+@utility menu-ground {
+  margin-block-start: -6rem;
+  padding-block-start: 6rem;
+  background-image: linear-gradient(transparent, var(--color-gray-50) 6rem);
 }
 
 /* Services: the ground of a card's handover area. The browser draws the dots,
@@ -365,6 +383,26 @@
 @utility print-settle {
   @supports (animation-timeline: view()) {
     animation: print-settle linear backwards;
+    animation-timeline: view();
+    animation-range: entry;
+  }
+}
+
+/* Contact: the globe sinks its last 2rem behind the footer as the page comes to
+   its end. Driven by its own view(), like hand-back above, and under the same
+   rules: call sites MUST write motion-safe:, the timeline and the range come
+   AFTER the shorthand, and no ancestor may clip with overflow-hidden. Its
+   lower part lies under the footer, which is taller than that part at every
+   width, so the globe is always at rest before the page ends. */
+@keyframes globe-sink {
+  from {
+    translate: 0 calc(var(--spacing) * -8);
+  }
+}
+
+@utility globe-sink {
+  @supports (animation-timeline: view()) {
+    animation: globe-sink linear backwards;
     animation-timeline: view();
     animation-range: entry;
   }
@@ -527,6 +565,18 @@
   }
 }
 
+/* Windows with no room for the phone menu's globe above its links. The links
+   and buttons take the last 23.25rem; the label under the marker ends 10.3rem
+   from the top, and 15.8rem from 40rem wide, where the globe is bigger. Under
+   20rem wide (a phone with a bigger default font) the buttons stack and the
+   label outgrows the screen. */
+@custom-variant short {
+  @media (height < 34rem), (width < 20rem),
+    (width >= 40rem) and (height < 40rem) {
+    @slot;
+  }
+}
+
 :root {
   /* Lets a height animate to `auto`, which is what makes an FAQ answer unroll
      (faq-row) instead of snapping open. Chromium-only; elsewhere it snaps. */
@@ -568,15 +618,19 @@ body:has(dialog[open]) {
   overflow: hidden;
 }
 
-::selection {
-  background-color: var(--color-ink);
-  color: var(--color-white);
+/* In the base layer, or the footer's own selection colours could not win: ink
+   on the ink footer would not show. */
+@layer base {
+  ::selection {
+    background-color: var(--color-ink);
+    color: var(--color-white);
+  }
 }
 
 /* Scroll-spy nav highlight with no scroll listener and no fourth island: each
    nav section publishes a named view timeline, timeline-scope lifts the names
    to <body>, and the matching link's label runs a colour animation against
-   them. In the header a line under the label fills up on the same timeline.
+   them. A line under the label fills up on the same timeline.
    view-timeline-inset 50% 50% collapses the detection window to the
    viewport's vertical midline, so a timeline is in range exactly while its
    band straddles the middle of the screen. Bands stack flush, so at most one

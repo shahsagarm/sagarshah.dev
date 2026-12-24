@@ -43,8 +43,6 @@ export type AvatarSource = Photo | InitialsAvatar;
 
 export interface BandHeaderContent {
   readonly id: SectionId;
-  // Only bands still in the old look have one; a redesigned band has none.
-  readonly eyebrow?: string;
   readonly heading: string;
   readonly subhead?: string;
 }
@@ -306,7 +304,6 @@ export interface ContactRow {
 
 export interface CtaContent {
   readonly id: SectionId;
-  readonly eyebrow: string;
   readonly heading: string;
   readonly subhead: string;
   readonly primary: LinkItem;

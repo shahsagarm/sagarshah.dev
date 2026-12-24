@@ -2,6 +2,7 @@ import { MobileNav } from "@/components/islands/mobile-nav";
 import { Avatar } from "@/components/primitives/avatar";
 import { Button } from "@/components/primitives/button";
 import { Container } from "@/components/primitives/container";
+import { Globe } from "@/components/primitives/globe";
 import { Link } from "@/components/primitives/link";
 import { HERO } from "@/content/hero";
 import { NAV } from "@/content/nav";
@@ -46,6 +47,26 @@ function Brand() {
         <span className="brand-name">{NAV.wordmark.label}</span>
       </Link>
     </div>
+  );
+}
+
+// Fills the empty upper part of the phone menu. The dialog carries globe-frame
+// like the hero, so this globe stands where the hero's does: on opening the menu
+// at the top of the page, only the words seem to change. z-10 keeps the label
+// clear of the menu's ground, which fades in over it on a short phone.
+function MenuGlobe() {
+  return (
+    <>
+      <Globe className="short:hidden" />
+      <p
+        className={cn(
+          tokens.overrides["globe-pin"],
+          "globe-menu-label absolute right-5 z-10 flex sm:right-8 short:hidden",
+        )}
+      >
+        {HERO.location}
+      </p>
+    </>
   );
 }
 
@@ -150,6 +171,7 @@ export function SiteHeader() {
           </Button>
           <MobileNav
             brand={<Brand />}
+            globe={<MenuGlobe />}
             links={NAV.links}
             resume={NAV.resume}
             cta={NAV.cta}

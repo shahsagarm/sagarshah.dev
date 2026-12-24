@@ -77,8 +77,11 @@ export const components = {
   "avatar-circle": "bg-gray-100 text-ink size-9 rounded-full",
   "badge-pill":
     "bg-gray-100 text-ink text-xs font-medium leading-snug px-3 py-1 rounded-full",
+  // Measured on this ink: gray-400 is 6.89:1 and white 17.92:1; gray-500 is
+  // 3.7:1 and fails. The selection colours are swapped, because the page's own
+  // is ink and would not show here.
   footer:
-    "bg-neutral-950 text-zinc-400 text-sm font-normal leading-normal py-16",
+    "bg-ink text-gray-400 text-sm font-normal leading-normal pt-12 pb-10 md:pt-16 selection:bg-white selection:text-ink",
 } as const;
 
 /** Keys beyond the machine-checked front-matter maps. DESIGN.md's appendix
@@ -112,6 +115,9 @@ export const overrides = {
   // wider than a 320px phone; it then breaks instead of pushing the page wide.
   "reach-email":
     "font-mono text-sm font-normal leading-snug text-ink wrap-anywhere",
+  // Contact's email and phone: the look of the light controls. No shadow-float:
+  // the hero's pill is the one surface lifted at rest.
+  "contact-pill": "rounded-full border border-gray-200 bg-white",
   // The globe is decoration: dots at 8 to 40% of the ink, an orbit line at 20%.
   // Emerald marks the one live thing on it, Ahmedabad, as it marks "available".
   "globe-ink": "bg-ink",
@@ -144,10 +150,10 @@ export const overrides = {
   // combination a compile error.
   "text-muted": "text-gray-500",
   "text-on-dark": "text-white",
-  "text-on-dark-soft": "text-zinc-400",
+  "text-on-dark-soft": "text-gray-400",
   "band-canvas": "bg-gray-50",
   "band-soft": "bg-gray-50",
-  "band-dark": "bg-neutral-950",
+  "band-dark": "bg-ink",
   "band-padding": "py-24",
   "band-padding-compact": "py-12",
   container: "mx-auto w-full max-w-6xl px-5 sm:px-8 xl:px-5",
@@ -161,8 +167,9 @@ export const overrides = {
     "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
   // On top of focus-ring-inline, for a link inside a sentence. At offset 2 the
   // outline reaches 4px out, and a word space is about 4px wide, so it touched
-  // the word before the link. An FAQ row wears it too: at offset 2 the row's
-  // hairline would show inside the outline.
+  // the word before the link. An FAQ row, a phone menu row and the links in
+  // Contact's pills wear it too: at offset 2 a row's hairline would show inside
+  // the outline, and a pill's outline would leave the pill.
   "focus-ring-prose": "focus-visible:outline-offset-0",
   // The control radius as its own key, because section files are banned from
   // writing rounded classes directly.
@@ -179,7 +186,7 @@ export const overrides = {
     "transition-colors hover:bg-gray-100 hover:border-gray-300",
   "link-hover": "transition-colors hover:text-gray-600",
   "category-tab-hover": "transition-colors hover:text-ink",
-  "footer-link-hover": "transition-colors hover:text-zinc-100",
+  "footer-link-hover": "transition-colors hover:text-white",
   "wordmark-hover": "transition-opacity hover:opacity-75",
   // pointer-events-none only stops the cursor changing over the padding; a
   // disabled <button> already ignores clicks.
@@ -228,7 +235,7 @@ export const overrides = {
   // between two panels instead of a divider.
   "footer-divider": "border-t border-white/10",
   "footer-heading": "text-sm font-semibold leading-snug text-white",
-  "footer-link": "text-sm font-normal leading-normal text-zinc-400",
+  "footer-link": "text-sm font-normal leading-normal text-gray-400",
   // <main> takes focus from the skip link (tabIndex -1) but is not a control,
   // so it draws no ring. Without this the browser's blue outline frames the
   // whole page — the only blue anywhere on it.
@@ -306,9 +313,10 @@ export const overrides = {
   // Now it breaks instead. Nothing changes while it fits.
   "contact-link":
     "bg-transparent text-ink text-base font-normal leading-normal underline underline-offset-4 wrap-anywhere",
-  // Carries no text colour on purpose — it inherits the footer's zinc-400.
+  // Carries no text colour on purpose: it inherits the footer's gray-400,
+  // which measures 5.21:1 on this lighter ground.
   "availability-pill-dark":
-    "inline-flex items-center gap-2 rounded-full bg-neutral-900 px-3 py-1",
+    "inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1",
   // Services: the handover area of a service card is the page colour under a
   // grid of fine dots (dot-grid, globals.css). Small text that sits on it
   // wears dot-shield, as on the globe. The line closes the area off from the
@@ -335,9 +343,8 @@ export const overrides = {
     "bg-gray-100 text-ink text-base font-normal leading-normal rounded-xl px-4 py-2",
 } as const;
 
-/** Only the two responsive collapses DESIGN.md itself names. Every other grid,
+/** Only the one responsive collapse DESIGN.md itself names. Every other grid,
  *  flex and gap class is written directly in section files, on purpose. */
 export const layout = {
   "feature-grid-3": "grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3",
-  "footer-grid": "grid grid-cols-2 gap-10 md:grid-cols-3 lg:grid-cols-4",
 } as const;

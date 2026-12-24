@@ -14,22 +14,37 @@ type GlobeVars = CSSProperties & { readonly "--globe-dots": string };
 
 const GLOBE_VARS: GlobeVars = { "--globe-dots": `url(${DOTS.src})` };
 
-// The hero's dotted globe with Ahmedabad marked. Decoration only: the location
-// is written out in the hero, so all of this is hidden from screen readers.
+export type GlobeProps = {
+  // "settle" is the hero's opening moment, the page's one big one. "sink" is
+  // Contact's small scroll-linked move. Without either the globe stands still.
+  motion?: "settle" | "sink";
+  className?: string;
+};
+
+// The dotted globe with Ahmedabad marked: in the hero, at the end of the page
+// and in the phone menu. Decoration only: the location is written out beside
+// it each time, so all of this is hidden from screen readers.
 // The 2,688 dots are one file used as a stencil, not elements: inline they
 // would be 148 KB of markup, sent twice (HTML and the React payload). Size,
-// place and both stencils are the globe-* rules in globals.css. The parent
-// must be position: relative and carry globe-frame.
-export function Globe() {
+// place and stencils are the globe-* rules in globals.css. The parent must be
+// positioned and carry globe-frame or globe-horizon.
+export function Globe({ motion, className }: GlobeProps) {
+  const settles = motion === "settle";
+
   return (
-    // -top-16: the dots run up behind the header, which is 4rem tall and has
-    // no background until the page scrolls.
     <div
       aria-hidden="true"
-      className="globe-field pointer-events-none absolute inset-x-0 -top-16 bottom-0 overflow-clip"
+      className={cn(
+        "globe-field pointer-events-none absolute inset-0 overflow-clip",
+        className,
+      )}
     >
       <div
-        className="globe-body motion-safe:animate-globe-settle"
+        className={cn(
+          "globe-body",
+          settles && "motion-safe:animate-globe-settle",
+          motion === "sink" && "motion-safe:globe-sink",
+        )}
         style={GLOBE_VARS}
       >
         <div
@@ -58,7 +73,7 @@ export function Globe() {
             strokeDasharray="46 54"
             strokeDashoffset="-4"
             className={cn(
-              "motion-safe:animate-orbit-trace",
+              settles && "motion-safe:animate-orbit-trace",
               tokens.overrides["globe-orbit"],
             )}
           />
@@ -70,15 +85,17 @@ export function Globe() {
             />
             {/* The beat is its own ring, invisible at rest (strokeOpacity 0),
                 so the still ring above never jumps when the beats end. */}
-            <circle
-              r="15"
-              strokeWidth="1.5"
-              strokeOpacity="0"
-              className={cn(
-                "motion-safe:animate-marker-ping",
-                tokens.overrides["globe-ping"],
-              )}
-            />
+            {settles ? (
+              <circle
+                r="15"
+                strokeWidth="1.5"
+                strokeOpacity="0"
+                className={cn(
+                  "motion-safe:animate-marker-ping",
+                  tokens.overrides["globe-ping"],
+                )}
+              />
+            ) : null}
             <circle r="6" className={tokens.overrides["globe-marker"]} />
           </g>
         </svg>
