@@ -884,21 +884,26 @@
      screen, 63 KB competing with its fonts and scripts.
    - content-visibility: auto alone: the file is only requested when the box
      is about 30px from the screen, so every screenshot was seen arriving.
+   visible is the resting value, and the animation only holds the picture back.
+   NEVER turn that round (auto at rest, animated to visible): WebKit, the engine
+   of Safari and of Chrome on an iPhone, then updates the box but keeps what is
+   inside it skipped for good, and the picture never loads. Seen in iOS 18.6 and
+   Safari 26.6. WebKit fixed the cause in December 2026, after Safari 27.3:
+   https://bugs.webkit.org/show_bug.cgi?id=332674
    The box MUST get its size from elsewhere (aspect-ratio in project-card.tsx):
    skipped content has no size, and a box that grew when its picture arrived
    would move the page under the reader.
    The reduced-motion rule at the end of this file zeroes durations, not
-   delays, so the switch still happens at four seconds; it moves nothing. An
-   engine that cannot animate content-visibility keeps auto. */
-@keyframes shot-wake {
-  to {
-    content-visibility: visible;
+   delays, so the hold still lasts four seconds; it moves nothing. An engine
+   that cannot animate content-visibility never holds the picture back. */
+@keyframes shot-hold {
+  from {
+    content-visibility: auto;
   }
 }
 
 @utility shot-defer {
-  content-visibility: auto;
-  animation: shot-wake 1ms linear 4s forwards;
+  animation: shot-hold 1ms linear 4s backwards;
 }
 
 /* hero-in-view: applies while the hero's own button and "available" row are on
