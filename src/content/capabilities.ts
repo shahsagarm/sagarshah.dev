@@ -1,140 +1,133 @@
+import headshot from "@/assets/images/sagar-headshot.jpg";
+import fiskilLogo from "@/assets/images/clients/fiskil.svg";
+import studioPage from "@/assets/images/services/studio-page.jpg";
+import claudeLogo from "@/assets/images/tech/claude.svg";
+
 import type { CapabilitiesContent } from "./types";
 
 export const CAPABILITIES = {
   header: {
     id: "services",
-    heading: "What I can build for you.",
-    subhead: "Which one sounds like you? You can try all three right here.",
+    heading: "What I can do for you.",
+    subhead: "Which one sounds like you?",
   },
   items: [
     {
-      id: "design",
-      situation: "You have an idea, or an unfinished app.",
-      offer: "I build the rest and put it online.",
-      summary:
-        "No design and no technical words needed. If you already have a design, or a first version made with an AI tool, I build on that.",
-      title: "Design to code, designer optional",
-      body: "Send a Figma file and it comes back as pixel-perfect, responsive, accessible code. No Figma file and no designer? I use AI to put a clickable wireframe in front of you within a day, then build the real interface from your existing components. Nothing waits on a hire.",
-    },
-    {
       id: "product",
-      situation: "Your business runs on messages and a spreadsheet.",
-      offer: "I build one website that does it all.",
+      situation:
+        "You have an idea for a software product, and no developer yet.",
+      offer: "I build it, from the first line to launch day and after.",
       summary:
-        "Your customer presses one button. The payment, the email and the booking on your side happen by themselves. I build every part, so there's one person to call.",
-      title: "The whole product, front to back",
-      body: "Typed React and Next.js on top; Node with Express or Fastify and PostgreSQL underneath, plus vector search when your data has to be found by meaning rather than by keyword. Fast on a mid-range phone, usable from the keyboard, accessible by default rather than by audit. One person owns both ends, so nothing falls through the gap between them.",
+        "Sign-up, teams, subscriptions, payments, emails and the admin behind them. Each of your customers gets their own space, and their data stays separate.",
+      proof:
+        "TimiTomi, booking software for class studios. I\u00A0wrote the first line and still build it, in a small team. MokoBoko, a studio in Lisbon, runs on it every day.",
+      links: [
+        { label: "timitomi.com", href: "https://www.timitomi.com" },
+        { label: "mokoboko.xyz", href: "https://mokoboko.xyz" },
+      ],
+      title: "A new SaaS product, from zero to launch",
+      body: "React, Next.js and TypeScript on top; Node with Express and PostgreSQL underneath. Sign-up, teams, subscriptions, Stripe payments, emails and the admin behind them, with every customer's data kept apart (multi-tenant). Example: TimiTomi, booking software for class studios. I wrote its first line and still build it in a small team. MokoBoko, a studio in Lisbon, runs on it every day.",
     },
     {
       id: "ai",
-      situation: "You answer the same questions all day.",
-      offer: "I build an AI assistant that answers them for you.",
+      situation: "Your product works. Now people want AI in it.",
+      offer:
+        "I connect it to your own data, and every answer shows where it came from.",
       summary:
-        "It sits on your website or in your app, reads your pages and documents, and shows where it found each answer. If it's not in there, it says so. Its running costs get a limit before anyone uses it.",
-      title: "AI features built on your data",
-      body: "Chat that streams, agents that call your tools, retrieval that answers from your data instead of guessing, and long jobs that keep running after the tab closes. Built on the Claude and OpenAI APIs, with evaluations and spend limits in place before launch, not after the first bill.",
+        "An assistant that can do what your buttons do, and asks before it changes anything. Or a way for Claude, ChatGPT and Cursor to work with your product directly.",
+      proof:
+        "Claude can read Fiskil's docs through a server I built most of. No login needed, so you can try it. And in my own product, still in development, the assistant proposes and the owner says yes.",
+      links: [
+        {
+          label: "docs.fiskil.com/data-api/guides/ai-tools/mcp",
+          href: "https://docs.fiskil.com/data-api/guides/ai-tools/mcp",
+        },
+      ],
+      title: "AI features and MCP servers for an existing product",
+      body: "Assistants that stream their answers, call your product's own functions and ask before they change anything. Answers from your own data, each with its source. MCP servers, so Claude, ChatGPT and Cursor can use your product directly. Long jobs that keep running after the tab closes. Built on the Claude and OpenAI APIs, with spending limits and tests in place before launch. Example: the public MCP server of Fiskil's docs, which answers without a login. I built most of it.",
+    },
+    {
+      id: "review",
+      situation: "You build fast with AI, and nobody checks the code.",
+      // No-break space: "it" must not start a line of its own.
+      offer: "I check it, repair\u00A0it and release it.",
+      summary:
+        "Wrong charges, customer data that strangers can see, broken logins: I look for those first. I also write the rules your AI tools follow, so the same mistake doesn't come back.",
+      proof:
+        "For one product I've merged 1,293 changes. 874 came from a founder who builds with Claude. I repaired 284 of those on the way.",
+      title: "Review and repair of AI-generated code",
+      body: "For founders and small teams who build with Claude Code, Cursor or a similar tool and have nobody to check the result. I review each pull request, repair what's wrong and release it. Payments, logins and who can see whose data come first. I also write the rule files your AI tools follow (CLAUDE.md, AGENTS.md), so the same mistake doesn't come back. For one product I've merged 1,293 pull requests. 874 came from a founder who builds with Claude, and I repaired 284 of those on the way.",
     },
   ],
+  closing:
+    "Clients stay. Fiskil, Lantern and MokoBoko came with one project. None of them stopped at one.",
   demos: {
-    design: {
-      note: [
-        "The finished page is real. A fitness studio in Lisbon takes its bookings on ",
-        { text: "mokoboko.xyz", href: "https://mokoboko.xyz" },
-        ". The message and the drafts are examples.",
-      ],
-      groupName: "project",
-      label: "How a project goes, step by step",
-      steps: [
-        {
-          title: "You write to me",
-          detail: "A few sentences, then a short call.",
-          address: "No address yet",
-        },
-        {
-          title: "Within a day",
-          detail: "A draft you can click through.",
-          address: "Draft, only you can see it",
-        },
-        {
-          title: "Every week",
-          detail: "Something new that works.",
-          address: "Test version, only you can see it",
-        },
-        {
-          title: "Live",
-          detail: "Online, at your own address.",
-          address: "mokoboko.xyz",
-        },
-      ],
-      message: {
-        lead: "Example message",
-        text: "Hi Sagar, we're opening a fitness studio in spring. I'd like a page where people see the week, pick a class and pay for it. There's no design yet, only a name and some photos.",
-      },
-      send: "Send",
-      sendLabel: "Send the message and watch all four steps",
-      sign: "Press send",
-      pageAlt:
-        "The finished booking page: a week, two classes with their prices and photos, and a red Book class button on each.",
-    },
     product: {
-      note: [
-        "Nothing gets booked or paid from here. The real button is on the studio's page you just saw.",
+      name: "TimiTomi,",
+      about: "booking software for class studios",
+      steps: [
+        "First line of code",
+        "First studio online",
+        "Open to every studio",
+        "Still building",
       ],
-      noteDone: ["Booked. And nobody at the studio lifted a finger."],
-      sign: "Press it",
-      action: "Book class",
-      actionDone: "Booked",
-      results: {
-        payment: {
-          where: "Payment",
-          before: { title: "€0", detail: "nothing paid yet" },
-          after: { title: "€30", detail: "paid by card" },
-        },
-        email: {
-          where: "Your customer's inbox",
-          before: { title: "No new email", detail: "nothing sent yet" },
-          after: { title: "Class booked", detail: "MokoFlex, Friday at 12:00" },
-        },
-        list: {
-          where: "Your calendar",
-          before: { title: "0 bookings", detail: "MokoFlex, Friday at 12:00" },
-          after: { title: "1 booking", detail: "MokoFlex, Friday at 12:00" },
-        },
+      offline: "Not online yet",
+      online: "mokoboko.xyz",
+      page: {
+        src: studioPage,
+        alt: "The studio's booking page: a week to choose from, and Friday's class at 12:00 for €30 with a photo and a red Book class button.",
       },
     },
     ai: {
-      note: [
-        "This example knows three answers. Yours would know your whole website.",
-      ],
-      sign: "Ask it something",
-      groupName: "ask",
-      name: "Example assistant",
-      sourceLead: "Where it looked:",
-      sourceLink: { text: "the FAQ on this page", href: "#faq" },
-      questions: [
+      name: "Claude,",
+      logo: claudeLogo,
+      about: "connected to Fiskil's docs",
+      questionLead: "Question:",
+      // Asked and answered on 28 December 2026: Claude, with Fiskil's public
+      // server as its only tool. Never edit the answer. Ask again and replace
+      // both, and check that the page still says the same.
+      question:
+        "How long can our app read a customer's bank data? Check Fiskil's docs and keep it very short.",
+      answerLead: "Claude's answer:",
+      answer:
+        "Up to 12 months per consent. You set the duration in the Fiskil Console, and the customer can renew it through a new consent flow. Access can end sooner if the customer withdraws consent or closes all their accounts, or if you revoke it.",
+      sourcesLead: "Sources:",
+      sources: [
         {
-          question: "Will our working hours overlap?",
-          answer: "Yes. You agree on shared hours before the start.",
-          found: {
-            id: "timezone",
-            words: "agree on shared hours before the start",
-          },
+          text: "Renew Consents",
+          // The part after # makes the browser mark the words on the real page.
+          href: "https://docs.fiskil.com/data-api/guides/resources/renew-consents#:~:text=up%20to%2012%20months",
         },
         {
-          question: "Can you fix my printer?",
-          answer: "Nothing in here about printers, so I won't guess.",
-          notFound: "answers, and none of them is about printers.",
-          askInstead: { text: "Ask Sagar himself", href: "#contact" },
-        },
-        {
-          question: "Is Sagar free for new work?",
-          answer: "Yes, he's taking on new work right now.",
-          found: {
-            id: "getting-started",
-            words: "taking on new work right now",
-          },
+          text: "Consents",
+          href: "https://docs.fiskil.com/data-api/guides/core-concepts/consents",
         },
       ],
+      page: {
+        logo: fiskilLogo,
+        address: "docs.fiskil.com",
+        heading: "How Consent Expiry Works",
+        text: "A consent can last for up to 12 months.",
+      },
+      words: "up to 12 months",
+    },
+    review: {
+      lead: "Example:",
+      name: "a change written with AI",
+      tool: "Your AI tool",
+      claim: "Done! Customers can now pay with a saved card.",
+      code: {
+        before: "const total = cart.total();",
+        wrong: "charge(card, total);",
+        repaired: "charge(card, total, { once: order.id });",
+        added: "{ once: order.id }",
+        after: "sendReceipt(order);",
+      },
+      reviewer: "Sagar",
+      photo: { src: headshot, alt: "" },
+      finding: "Press Pay twice, and this charges twice.",
+      repair: "Repaired: one order, one charge.",
+      states: ["Checked", "Repaired", "Live"],
     },
   },
 } as const satisfies CapabilitiesContent;

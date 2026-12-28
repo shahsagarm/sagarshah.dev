@@ -13,11 +13,11 @@
 
 <a href="https://sagarshah.dev"><img src=".github/screenshot.png" width="100%" alt="The first screen: Hi, I'm Sagar. I build web products end to end. Under it my email address, two buttons, and a dotted globe with a pin on Ahmedabad, India."></a>
 
-## One message in, a finished website out
+## From the first line to launch day, and after
 
-You write a few sentences. Within a day there's a draft you can click through, every week something new that works, and then it's live. [Press Send and watch it happen](https://sagarshah.dev/#services).
+TimiTomi is booking software for class studios. I wrote its first line and still build it, in a small team. One studio in Lisbon runs on it every day, and any other studio can sign up. [See it on my site](https://sagarshah.dev/#services).
 
-<a href="https://sagarshah.dev/#services"><img src=".github/send.gif" width="100%" alt="A short clip in four steps. Somebody sends a message about a fitness studio. It becomes a grey draft, then a first class in colour, then the finished booking page, live at mokoboko.xyz."></a>
+<a href="https://sagarshah.dev/#services"><img src=".github/launch.gif" width="100%" alt="A short clip. Four steps light up one after the other: first line of code, first studio online, open to every studio, still building. With the second step the studio's real booking page appears beside them, live at mokoboko.xyz."></a>
 
 ## Products I helped build
 

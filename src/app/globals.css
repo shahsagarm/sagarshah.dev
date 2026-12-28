@@ -15,9 +15,6 @@
   /* The approved sketch's ink: near-black with a little blue in it. The stock
      gray-900 has twice the blue and read as navy at headline size. */
   --color-ink: #14171f;
-  /* MokoBoko's own button red (#f97066 on its live page), a step darker so white
-     letters reach 3:1. For the one big button in Services, nothing else. */
-  --color-studio-red: #f0645a;
   /* The hero headline: 84px at the 16px base, between Tailwind's 72 and 96. */
   --text-hero: 5.25rem;
   --text-hero--line-height: 1;
@@ -25,9 +22,8 @@
      tracking-tight (-0.025em), and never tighter than this. tracking-tighter
      (-0.05em) stays banned. */
   --tracking-display: -0.04em;
-  /* A lifted surface: the hero's email pill and, in Services, the message, the
-     questions and the answer, all at rest; and a product's window while the
-     product is pointed at or focused. A hairline of shadow under it and a wide
+  /* A lifted surface: the hero's email pill at rest, and a product's window
+     while the product is pointed at or focused. A hairline of shadow under it and a wide
      soft one far below. Tinted with gray-900, not black. */
   --shadow-float:
     0 1px 2px rgb(16 24 40 / 0.04), 0 16px 36px -22px rgb(16 24 40 / 0.28);
@@ -280,298 +276,205 @@
   background-position: left center;
 }
 
-/* Services: a thing that can be pressed says so. While its scene is in the
-   middle of the window, the dark sign beside it taps three times, and the thing
-   gives way under it. The scroll position only sets --invited on the scene, as
-   hero-in-view does for the header; the taps run on time, because they are for
-   somebody who has stopped to look. 3 taps of 1.5s: motion that goes on for
-   more than 5 seconds breaks WCAG 2.2.2. Without scroll timelines the sign is
-   there and stands still. Call sites MUST write motion-safe: for the taps. */
-@keyframes invite {
-  from,
-  to {
-    --invited: 1;
-  }
-}
-
-@utility invite {
-  @supports (animation-timeline: view()) {
-    animation: invite linear;
-    animation-timeline: view();
-    animation-range: cover 40% cover 80%;
-  }
-}
-
-@custom-variant invited {
-  @container style(--invited: 1) {
-    @slot;
-  }
-}
-
-@keyframes tap-sign {
-  40%,
-  100% {
-    translate: 0;
-  }
-  60%,
-  70% {
-    translate: 0 var(--tap);
-  }
-}
-
-@utility tap-sign {
-  animation: tap-sign 1.5s ease-in-out 3;
-}
-
-@keyframes tap-ring {
-  0%,
-  62% {
-    box-shadow: 0 0 0 0
-      color-mix(in oklab, var(--tap-ring, var(--color-ink)) 35%, transparent);
-  }
-  100% {
-    box-shadow: 0 0 0 1rem transparent;
-  }
-}
-
-@utility tap-ring {
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    animation: tap-ring 1.5s ease-out 3;
-    pointer-events: none;
-  }
-}
-
-/* The sign's place, over or under its control, and the tail that points at it.
-   Centred with margins, because the tap needs translate for itself. */
-@utility sign-tail {
-  &::before {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    margin-inline: auto;
-    inline-size: 0.625rem;
-    block-size: 0.625rem;
-    rotate: 45deg;
-    border-radius: 0.125rem;
-    background: inherit;
-  }
-}
-
-@utility sign-above {
-  --tap: 0.375rem;
-  inset-block: auto calc(100% + 0.875rem);
-  &::before {
-    inset-block: auto -0.25rem;
-  }
-}
-
-@utility sign-below {
-  --tap: -0.375rem;
-  inset-block: calc(100% + 1.25rem) auto;
-  &::before {
-    inset-block: -0.25rem auto;
-  }
-}
-
-/* Services, from a message to a website: --at is how far the project is, from
-   0 to 3, and everything in the scene reads it. A step sets it at once. Send
-   walks through all of them, 1.6s each: registered, or it could not be
-   animated. Browsers that cannot do that go straight to the finished page. */
-@property --at {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
-}
-
-@utility stages {
-  &:has([value="1"]:checked) {
-    --at: 1;
-  }
-  &:has([value="2"]:checked) {
-    --at: 2;
-  }
-  &:has([value="3"]:checked) {
-    --at: 3;
-  }
-  &:has([value="sent"]:checked) {
-    --at: 3;
-    transition: --at 4.8s steps(3, jump-start);
-  }
-  & .stage-message {
-    transition:
-      opacity 0.3s,
-      translate 0.3s,
-      visibility 0.3s;
-  }
-  &:not(:has([value="0"]:checked)) .stage-message {
-    visibility: hidden;
-    opacity: 0;
-    translate: 0 -2rem;
-  }
-}
-
-@utility stage-0 {
-  --stage: 0;
-}
-
-@utility stage-1 {
-  --stage: 1;
-}
-
-@utility stage-2 {
-  --stage: 2;
-}
-
-@utility stage-3 {
-  --stage: 3;
-}
-
-/* There from its own stage on. */
-@utility stage-from {
-  opacity: clamp(0, var(--at) - var(--stage) + 1, 1);
-  transition: opacity 0.6s;
-}
-
-/* There only while the project is at its stage. */
-@utility stage-only {
-  opacity: max(0, 1 - max(var(--at) - var(--stage), var(--stage) - var(--at)));
-  transition: opacity 0.3s;
-}
-
-/* The line from its stage to the next one. */
-@utility stage-line {
-  scale: clamp(0, var(--at) - var(--stage), 1) 1;
-  transform-origin: left;
-  transition: scale 0.6s;
-}
-
-/* Services, the button: it stands 0.5rem high, so it looks like something to
-   push, and goes down when it is pushed. */
-@property --push {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
-
-@keyframes tap-key {
-  50%,
-  100% {
-    --push: 0px;
-  }
-  60%,
-  70% {
-    --push: 0.25rem;
-  }
-}
-
-@utility push-key {
-  --tap-ring: var(--color-studio-red);
-  translate: 0 var(--push);
-  box-shadow:
-    0 calc(0.5rem - var(--push)) 0
-      color-mix(in oklab, var(--color-studio-red) 78%, black),
-    0 1.75rem 2rem -1.25rem rgb(16 24 40 / 0.35);
-  transition: --push 0.1s;
-}
-
-@utility push-down {
-  --push: 0.5rem;
-}
-
-@utility push-lift {
-  --push: -0.125rem;
-}
-
-@utility tap-key {
-  animation: tap-key 1.5s ease-in-out 3;
-}
-
-/* Services, the button: once it is pressed, each result ducks behind the button
-   and comes out again with its news, one after the other. Call sites MUST write
-   motion-safe:, because the waits would outlive the kill switch at the end of
-   this file. */
-@keyframes come-out {
+/* Services: each example plays by itself, once, when most of its window is on
+   screen. The scroll position only sets --playing on the service, as
+   hero-in-view does for the header; the beats run on time. The service wears
+   `scene` and its window `scene-window`. A piece that moves wears `beat`, one
+   beat-* for its move and one at-* for its moment, in tenths of a second. Until
+   then it waits on its first frame.
+   The resting style of every piece is the finished picture: with reduced motion,
+   and in engines without scroll timelines, nothing else is ever shown.
+   A story must be over within 5 seconds. Longer motion breaks WCAG 2.2.2,
+   because there is no pause button.
+   Firefox 159 to 161 stay on the first frame: they do not check the style query
+   again (https://bugzilla.mozilla.org/show_bug.cgi?id=2087005, fixed in 162). */
+@keyframes scene {
   from {
-    translate: var(--behind);
+    --playing: 0;
+  }
+  to {
+    --playing: 1;
   }
 }
 
-@utility come-out {
-  animation: come-out 0.5s var(--ease-out-expo) var(--wait, 0s) backwards;
+@utility scene {
+  timeline-scope: --scene;
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (timeline-scope: --scene) {
+      animation: scene linear both;
+      animation-timeline: --scene;
+      animation-range: entry 60% entry 61%;
+    }
+  }
 }
 
-@utility behind-below {
-  --behind: 0 1.5rem;
+/* Focus inside shows the finished picture at once, or the keyboard would stand on
+   a link that is still invisible. -10s is past the end of every beat. */
+@utility scene-window {
+  view-timeline: --scene;
+  &:focus-within .beat {
+    animation-delay: -10s;
+  }
 }
 
-@utility behind-above {
-  --behind: 0 -1.5rem;
+@utility beat {
+  @container style(--playing: 0) {
+    animation: var(--beat) var(--at, 0s) backwards paused;
+  }
+  @container style(--playing: 1) {
+    animation: var(--beat) var(--at, 0s) backwards;
+  }
 }
 
-@utility behind-right {
-  --behind: 1.5rem 0;
+@utility at-* {
+  --at: calc(--value(integer) * 0.1s);
 }
 
-@utility behind-left {
-  --behind: -1.5rem 0;
+@keyframes beat-in {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
 }
 
-@utility wait-1 {
-  --wait: 0.25s;
+@utility beat-in {
+  --beat: beat-in 0.5s var(--ease-out-expo);
 }
 
-@utility wait-2 {
-  --wait: 0.5s;
+@keyframes beat-fade {
+  from {
+    opacity: var(--faint, 0);
+  }
 }
 
-/* Services, the assistant: three dots for a moment, then the answer. Then a
-   marker runs over the words it rests on, first in the document, then in the
-   answer. Each time a question is picked. Call sites MUST write motion-safe:
-   for all of it, for the same reason. */
-@keyframes typing {
-  0%,
-  90% {
+@utility beat-fade {
+  --beat: beat-fade 0.6s ease-out;
+}
+
+/* On top of beat-fade: faintly there from the start, so somebody who scrolls
+   past early still sees what is coming, not an empty window. */
+@utility beat-faint {
+  --faint: 0.3;
+}
+
+@keyframes beat-out {
+  from {
+    visibility: visible;
     opacity: 1;
   }
 }
 
-@utility typing {
-  animation: typing 0.8s linear;
+@utility beat-out {
+  --beat: beat-out 0.15s linear;
+  visibility: hidden;
+  opacity: 0;
 }
 
-@keyframes typing-dot {
+@keyframes beat-tick {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+  60% {
+    scale: 1.15;
+  }
+}
+
+@utility beat-tick {
+  --beat: beat-tick 0.35s ease-out;
+}
+
+@keyframes beat-dot {
   50% {
     translate: 0 -0.25rem;
   }
 }
 
-@utility typing-dot {
-  animation: typing-dot 0.4s ease-in-out var(--wait, 0s) 2;
+@utility beat-dot {
+  --beat: beat-dot 0.4s ease-in-out;
 }
 
-@utility typed {
-  animation: globe-dawn 0.25s ease-out 0.75s backwards;
+/* The line between two dates, drawn downwards. */
+@keyframes beat-draw {
+  from {
+    scale: 1 0;
+  }
 }
 
+@utility beat-draw {
+  --beat: beat-draw 0.5s ease-in-out;
+  transform-origin: top;
+}
+
+/* The studio's page is longer than its box. It rests on its lower end, where the
+   class is, and gets there from its top: 100% is the picture's height, 100cqh the
+   box's, so it fits at every size. */
+@utility page-box {
+  container-type: size;
+}
+
+@keyframes beat-glide {
+  from {
+    translate: 0 calc(100% - 100cqh);
+  }
+}
+
+@utility beat-glide {
+  --beat: beat-glide 1.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* A marker pen over words, and a pen line through words. Both are backgrounds,
+   so they follow the words onto a second line. */
 @utility marked {
   background: linear-gradient(var(--color-gray-200), var(--color-gray-200))
     no-repeat 0 / 100% 100%;
   box-decoration-break: clone;
 }
 
-@keyframes mark-sweep {
+@keyframes beat-mark {
   from {
     background-size: 0% 100%;
   }
 }
 
-@utility mark-sweep {
-  animation: mark-sweep 0.7s var(--ease-out-expo) calc(1s + var(--wait, 0s))
-    backwards;
+@utility beat-mark {
+  --beat: beat-mark 0.7s var(--ease-out-expo);
+}
+
+/* The same pen over a line that is about to be struck: it stays until then. */
+@keyframes beat-flag {
+  0% {
+    background-size: 0% 100%;
+  }
+  30%,
+  90% {
+    background-size: 100% 100%;
+  }
+  100% {
+    background-size: 100% 0%;
+  }
+}
+
+@utility beat-flag {
+  --beat: beat-flag 2s var(--ease-out-expo);
+  background: linear-gradient(var(--color-gray-200), var(--color-gray-200))
+    no-repeat 0 / 100% 0%;
+}
+
+@utility struck {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 100%
+    0.09375rem;
+}
+
+@keyframes beat-strike {
+  from {
+    color: var(--color-ink);
+    background-size: 0% 0.09375rem;
+  }
+}
+
+@utility beat-strike {
+  --beat: beat-strike 0.5s ease-out;
 }
 
 /* About: each print turns into its tilt and rises its last 16px as it scrolls

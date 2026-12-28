@@ -37,7 +37,7 @@ export const EXPERIENCE = {
       bullets: [
         "Ship production front ends and APIs for clients including MokoBoko, Fiskil, Lantern, Shosho and Crowe\u00A0MacKay\u00A0LLP.",
         "Own features end to end — typed React and Next.js interfaces, the Node and Go services behind them, and the shared component libraries that keep them consistent.",
-        "Build the AI layer alongside the product — tool-calling agents and streaming chat for Lantern, an AI docs assistant and MCP server for Fiskil — on the Claude and OpenAI APIs.",
+        "Build the AI layer alongside the product — AI steps and a skills chat for Lantern, the MCP server for Fiskil's docs, and a tool-calling assistant with streaming chat in my own product — on the Claude and OpenAI APIs.",
         "Turn Figma files into pixel-perfect, accessible interfaces, and build the interface anyway when there is no designer.",
         "Working stack: React, Next.js, TypeScript, Tailwind CSS, React Query, Node.js, Express, NestJS, Go, PostgreSQL, Firebase, Playwright.",
       ],

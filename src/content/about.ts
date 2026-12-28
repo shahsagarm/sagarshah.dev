@@ -45,9 +45,9 @@ export const ABOUT = {
   quickBitsLead: "The short version, if you're hiring:",
   quickBits: [
     [
-      "AI that's already live. Ask the assistant in ",
+      "AI that's already live. Claude can read ",
       { text: "Fiskil's docs", href: "https://docs.fiskil.com" },
-      " a question. I built it.",
+      " directly, through a server I built most of.",
     ],
     [
       "Building since 2015, long before ChatGPT. So I notice when AI gets it wrong.",

@@ -102,7 +102,7 @@ This file names tokens but never copies their classes: a second copy goes out of
 | Green | `emerald-500` | "Live right now" |
 
 - **Green means "live right now" and nothing else:** free for work, or a product that is online. Never a place, a button or a headline, and never in Experience or Stack, where the logos bring a green of their own. That is why the map pin is near-black.
-- Real logos keep their own colours, and so does MokoBoko's red button in Services. Nothing else may use those colours. Circles with initials stay grey.
+- Real logos keep their own colours. Nothing else may use those colours. Circles with initials stay grey.
 - Use only Tailwind's `gray-*` greys. For near-black take `ink`: `gray-900` looks navy at headline size.
 
 **What can be read on what.** Text needs 4.5:1.
@@ -139,7 +139,7 @@ Hero (grey), Work (white), Services (grey), About (white), Testimonials (grey), 
 ## Elevation & Depth
 
 - Almost everything is flat. White cards have a thin line and a small shadow. Nothing dark has a border: there it looks like a seam.
-- The big shadow (`shadow-float`) says "press me". Only these have it: the email pill on the first screen, the message, the questions and the answer in Services, and a product's window while it is pointed at or focused.
+- The big shadow (`shadow-float`) says "press me". Only these have it: the email pill on the first screen, and a product's window while it is pointed at or focused.
 - No frosted glass, no embossed look.
 
 ## Shapes
@@ -147,18 +147,17 @@ Hero (grey), Work (white), Services (grey), About (white), Testimonials (grey), 
 | Corner | For |
 |---|---|
 | `rounded-full` | Buttons, header links, faces, dots. A dark pill is always a button |
-| `rounded-2xl` | Cards, product windows, photo prints |
-| `rounded-3xl` | The message, the big button, the questions and the answer in Services |
+| `rounded-2xl` | Cards, product windows, photo prints, the windows and the question in Services |
 | `rounded-xl` | The square under a tool's logo |
 | `rounded-4xl` | The email pill on phones, where it has two rows |
-| `rounded-sm` | The keyboard outline around a text link |
-| `rounded-lg` | The photo inside a print, and the small dark signs in Services, which only point at a button |
+| `rounded-sm` | The keyboard outline around a text link, the grey marker in Services |
+| `rounded-lg` | The photo inside a print |
 
 ## Components
 
 ### Boxes
 
-A box is only for a real thing: a product's window, a finished result, a client's words, a photo, a logo. Everything else stands straight on the section, with thin lines between services, roles and questions. Never put a box inside a box.
+A box is only for a real thing: a product's window, an example in Services, a client's words, a photo, a logo. Everything else stands straight on the section, with thin lines between services, roles and questions. Never put a box inside a box.
 
 ### Header
 
@@ -183,15 +182,18 @@ Each window shows the product's live address, not a fake browser frame. Under it
 
 ### Dark first sentences
 
-Every product, About paragraph, quick bit and note in Services opens with a dark sentence that can stand alone. Read alone, they tell the whole story. A full stop before a space ends it, so "e.g." cuts it short.
+Every product, About paragraph, quick bit and proof in Services opens with a dark sentence that can stand alone. Read alone, they tell the whole story. A full stop before a space ends it, so "e.g." cuts it short.
 
 ### Services
 
-- Written for somebody who has never hired a developer: no trade words, no empty outlines, no playful drawings.
-- What can be pressed looks like a button and has a small dark sign beside it until it is used. A sentence alone was missed.
-- The examples stay honest: a real class, time and price, a note on what is invented, and one question the assistant cannot answer.
-- Built from the browser's own radio buttons and a checkbox, hidden only from sight, without a script. That keeps the arrow keys working.
-- Replace the window's three pictures as a set with one crop. There is a wide set and a phone set.
+- Written for founders and small teams who build software. No playful drawings, no metaphors.
+- My words stand on the grey at the left, with the proof at the bottom. The example stands in a white window at the right, the same way three times. My words never stand inside a window. On phones the proof comes under it.
+- Nobody has to press anything. A window plays by itself, once, within 5 seconds, and nothing in it looks like a button when it rests.
+- Design the finished picture first. It must tell the whole story without the motion, because that is all that reduced motion and older browsers show.
+- Real is better than invented. What is invented says "Example" and never names a client.
+- No dates and no lengths of time beside a client's name.
+- Never edit Claude's answer. Ask again, replace question and answer together, and check that the page still says the same.
+- The studio's picture is its public page at phone size (390px wide), cut right under the first class.
 
 ### About
 
@@ -219,7 +221,7 @@ Start every answer with the answer itself, because a closed row shows its first 
 
 - Everything people tap is at least 44 by 44px. Enlarge the link's box, not its text. Only a link inside a sentence may be smaller, and the 36px icon button is for places nobody taps.
 - A link inside a sentence is always underlined; one that stands alone needs no line. Hover never says something on its own: a touch screen has none.
-- Hover changes colour, softly. Three things also lift: dark buttons 1px, the big button in Services 2px, product windows 4px. A product's arrow slides 2px. Quotes and tools do not react.
+- Hover changes colour, softly. Two things also lift: dark buttons 1px, product windows 4px. A product's arrow slides 2px. Quotes and tools do not react.
 - Hover rules written by hand in `globals.css` go behind `@media (hover: hover)`, or they stick after a tap.
 
 ### Keyboard
@@ -233,8 +235,8 @@ The page starts with "Skip to main content". Every control gets a 2px outline, n
 - Only CSS, in `globals.css`. No animation library, no scroll script.
 - Everything that moves sits behind `motion-safe:`, and without motion the page looks finished at once. The general switch misses delays and motion tied to scrolling.
 - The headline, the sentence under it and Work never fade in: the browser counts the page as painted later (134ms, measured).
-- **Never put `overflow-hidden` around something that moves with the scroll.** Use `overflow-clip`. Otherwise the motion stops without an error. This is about About's prints, Experience's lines, the scenes in Services, Contact's globe and the big name.
-- Keep the range of `invite` short (40% to 80%), so only one sign in Services taps at a time.
+- **Never put `overflow-hidden` around something that moves with the scroll.** Use `overflow-clip`. Otherwise the motion stops without an error. This is about About's prints, Experience's lines, the windows in Services, Contact's globe and the big name.
+- A window in Services starts when 60% of it is on screen (`scene`). Much earlier, two would play at once.
 
 ### Pictures
 

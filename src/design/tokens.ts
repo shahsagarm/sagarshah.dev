@@ -115,9 +115,8 @@ export const overrides = {
   "tool-line": "text-sm font-medium leading-normal text-gray-600",
   "hero-rule": "h-0.5 w-16 rounded-full bg-gray-300",
   "hero-divider": "h-4 w-px bg-gray-300",
-  // Lifted at rest, like the message, the questions and the answer in Services.
-  // On phones it is a two-row card, so the corner is 32px there and a full pill
-  // from sm.
+  // Lifted at rest. On phones it is a two-row card, so the corner is 32px there
+  // and a full pill from sm.
   "reach-pill":
     "rounded-4xl sm:rounded-full border border-gray-200 bg-white shadow-float",
   // wrap-anywhere: with a bigger default font in the browser the address is
@@ -338,39 +337,50 @@ export const overrides = {
     "text-base md:text-lg font-normal leading-normal text-gray-600",
   // A step darker than hairline-top, which all but disappears on a grey band.
   "service-divider": "border-t border-gray-300",
-  // The small sign beside everything in Services that can be pressed. A corner of
-  // 8px and a tail, never the full pill: the page's dark pills are buttons, and
-  // this one only points at a button.
-  "try-sign": "rounded-lg bg-ink text-sm font-semibold leading-none text-white",
-  // One step of a project: a white circle like every light control, ink once the
-  // project has got there.
-  "step-circle":
-    "rounded-full border border-gray-200 bg-white text-sm font-semibold leading-none text-ink shadow-xs transition-colors group-hover/step:border-gray-400 group-has-focus-visible/step:outline-2 group-has-focus-visible/step:outline-offset-2 group-has-focus-visible/step:outline-ink",
-  "step-done": "rounded-full bg-ink text-white",
-  // Send has no place of its own among the steps, so with the keyboard its ring
-  // goes round the last one: that is where it leads.
-  "sent-focus":
-    "rounded-lg peer-focus-visible/sent:outline-2 peer-focus-visible/sent:outline-offset-4 peer-focus-visible/sent:outline-ink",
-  "step-line": "bg-gray-300",
-  "step-line-done": "bg-ink",
-  "stage-window": "rounded-2xl border border-gray-200 bg-white shadow-xs",
-  "stage-veil": "bg-white/75",
-  "stage-message":
-    "rounded-3xl border border-gray-200 bg-white text-lg lg:text-xl font-medium leading-normal text-ink shadow-float",
-  // White on this red measures 3.15:1, enough for letters of 24px and up only.
-  "book-button":
-    "rounded-3xl bg-studio-red text-4xl font-semibold leading-none tracking-tight text-white",
-  "book-focus":
-    "rounded-3xl has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-ink",
-  "result-tick": "rounded-full bg-ink text-white",
-  "ask-question":
-    "rounded-3xl border border-gray-200 bg-white text-base font-medium leading-snug text-ink shadow-float transition-colors hover:border-gray-300 hover:bg-gray-50 has-checked:border-ink has-checked:bg-ink has-checked:text-white has-checked:shadow-none has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink",
-  "ask-send": "rounded-full bg-ink text-white",
-  "ask-answer":
-    "rounded-3xl rounded-tl-md border border-gray-200 bg-white text-xl md:text-2xl lg:text-3xl font-medium leading-snug tracking-tight text-ink shadow-float",
+  // What the claim beside it rests on. Smaller than the summary, and its first
+  // sentence is dark (first-sentence), so it reads as the small print that counts.
+  "service-proof": "text-sm font-normal leading-normal text-gray-600",
+  // On a 320px phone the longest address takes two lines.
+  "service-link": "leading-snug wrap-anywhere whitespace-normal",
+  "service-closing":
+    "font-display text-2xl lg:text-3xl font-semibold leading-tight tracking-tight text-gray-600",
+  // An example in Services stands in a white window of its own, so my words
+  // beside it and the example can be told apart at a glance.
+  stage: "rounded-2xl border border-gray-200 bg-white shadow-xs",
+  "stage-label":
+    "border-b border-gray-200 text-sm font-normal leading-normal text-gray-600",
+  "stage-name": "font-medium text-ink",
+  // The live page inside a window: its address on top, then the page itself.
+  "page-edge": "border-l border-gray-200",
+  "page-strip": "border-b border-gray-200",
+  "page-top": "border-t border-gray-200",
+  "page-address": "bg-white",
+  "page-heading": "text-base font-semibold leading-snug text-ink",
+  "page-text": "text-base font-normal leading-normal text-gray-600",
+  "launch-step":
+    "text-base md:text-xl font-semibold leading-snug tracking-tight text-ink",
+  "launch-open": "rounded-full border-2 border-gray-300 bg-white",
+  "launch-done": "rounded-full bg-ink",
+  // The last step, the one that is not over.
+  "launch-now": "ring-4 ring-ink/10",
+  "launch-line": "bg-gray-200",
+  "launch-line-done": "bg-ink",
+  "chat-question":
+    "rounded-2xl rounded-br-md bg-gray-100 text-base font-normal leading-normal text-ink",
+  "chat-answer":
+    "text-xl md:text-2xl font-semibold leading-snug tracking-tight text-ink",
+  "chat-detail": "text-base font-normal leading-normal text-gray-600",
   "typing-dot": "rounded-full bg-gray-400",
   // Clears the browser's own yellow; marked in globals.css paints the grey.
-  "source-mark": "bg-transparent text-ink",
+  "source-mark": "rounded-sm bg-transparent text-inherit",
+  "note-name": "text-sm font-normal leading-normal text-gray-600",
+  "note-text": "text-base md:text-lg font-medium leading-snug text-ink",
+  "code-block":
+    "border-y border-gray-200 bg-gray-50 font-mono text-xs md:text-sm font-normal leading-loose text-gray-600",
+  "code-new": "font-medium text-ink",
+  "state-strip": "text-sm md:text-base font-medium leading-snug text-ink",
+  "tick-open": "rounded-full border-2 border-gray-300",
+  "tick-done": "rounded-full bg-ink text-white",
 } as const;
 
 /** The one collapse kept as a token, for the /tokens gallery. Every other grid,

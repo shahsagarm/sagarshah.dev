@@ -28,7 +28,7 @@ export const WORK = {
       featured: true,
       description:
         "Class booking platform for a boutique fitness studio in Lisbon. Browse the live schedule, book classes, buy packs or subscriptions, and pay online.",
-      role: "Full stack — the whole platform: booking app, admin console, a shared component library, and an Express API with Stripe payments and automated emails.",
+      role: "Full stack, in a small team. I started every part of it: booking app, admin console, a shared component library, and an Express API with Stripe payments and automated emails.",
       stack: ["Next.js", "Express", "PostgreSQL", "Supabase", "Stripe"],
       screenshot: {
         src: mokobokoShot,
@@ -44,7 +44,7 @@ export const WORK = {
       featured: false,
       description:
         "Consumer data sharing infrastructure for banks and energy providers. One API platform for secure, consumer-permissioned data access at scale.",
-      role: "Full stack — the customer console and auth flows, the Go services on Google Cloud behind them, and a docs platform with an AI assistant.",
+      role: "Full stack — the customer console, the screens where people connect their bank and give consent, and a docs platform with part of its Go service.",
       stack: ["React", "Go", "Google Cloud", "PostgreSQL", "MCP"],
       screenshot: {
         src: fiskilShot,
@@ -60,8 +60,8 @@ export const WORK = {
       featured: false,
       description:
         "An AI marketing platform. It builds a model of your target customers, then specialized agents research, personalize, and launch campaigns across channels.",
-      role: "Full stack — product UI and the services behind it, from the workflow builder to the APIs and the long-running jobs that run the AI agents.",
-      stack: ["React Flow", "Fastify", "Temporal", "Vercel AI SDK", "OpenAI"],
+      role: "Full stack — a meeting scheduler with its server, the workflow builder together with the team, and an AI step that writes and sums up text.",
+      stack: ["React Flow", "Next.js", "Supabase", "Vercel AI SDK", "OpenAI"],
       screenshot: {
         src: lanternShot,
         alt: "Dark starfield hero reading 'Agentic Based Marketing' above a product panel pairing an AI chat with a company research table.",

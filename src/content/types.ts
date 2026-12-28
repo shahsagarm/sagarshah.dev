@@ -138,88 +138,77 @@ export interface HeroContent {
   readonly portrait: Photo;
 }
 
-export type CapabilityId = "ai" | "product" | "design";
+export type CapabilityId = "product" | "ai" | "review";
 
 export interface Capability {
   readonly id: CapabilityId;
-  // The two halves of the title: where the reader is now, and what I build.
+  // The two halves of the title: where the reader is now, and what I do.
   readonly situation: string;
   readonly offer: string;
   readonly summary: string;
+  readonly proof: string;
+  readonly links?: readonly LinkItem[];
   // Only /llms.txt prints these two; its readers search for the trade's words.
   readonly title: string;
   readonly body: string;
 }
 
-export interface AskedQuestion {
-  readonly question: string;
-  readonly answer: string;
-  // The FAQ item the answer rests on, and the words both of them contain.
-  readonly found?: { readonly id: string; readonly words: string };
-  // For the question the FAQ does not answer: goes after the number of answers.
-  readonly notFound?: string;
-  readonly askInstead?: RichLink;
-}
-
-export interface BookingNews {
-  readonly title: string;
-  readonly detail: string;
-}
-
-export interface BookingResult {
-  readonly where: string;
-  readonly before: BookingNews;
-  readonly after: BookingNews;
-}
-
-export interface ProjectStep {
-  readonly title: string;
-  readonly detail: string;
-  // What the window's address line says while the project is at this step.
-  readonly address: string;
-}
-
 export interface CapabilityDemos {
-  readonly design: {
-    readonly note: RichParagraph;
-    readonly groupName: string;
-    readonly label: string;
-    readonly steps: readonly [
-      ProjectStep,
-      ProjectStep,
-      ProjectStep,
-      ProjectStep,
-    ];
-    readonly message: { readonly lead: string; readonly text: string };
-    readonly send: string;
-    readonly sendLabel: string;
-    readonly sign: string;
-    readonly pageAlt: string;
-  };
   readonly product: {
-    readonly note: RichParagraph;
-    readonly noteDone: RichParagraph;
-    readonly sign: string;
-    readonly action: string;
-    readonly actionDone: string;
-    readonly results: Readonly<
-      Record<"payment" | "email" | "list", BookingResult>
-    >;
+    readonly name: string;
+    readonly about: string;
+    readonly steps: readonly [string, string, string, string];
+    // The address line over the page, before and after the page goes online.
+    readonly offline: string;
+    readonly online: string;
+    readonly page: Photo;
   };
   readonly ai: {
-    readonly note: RichParagraph;
-    readonly sign: string;
-    readonly groupName: string;
     readonly name: string;
-    readonly sourceLead: string;
-    readonly sourceLink: RichLink;
-    readonly questions: readonly AskedQuestion[];
+    readonly logo: StaticImageData;
+    readonly about: string;
+    readonly questionLead: string;
+    readonly question: string;
+    readonly answerLead: string;
+    readonly answer: string;
+    readonly sourcesLead: string;
+    readonly sources: readonly RichLink[];
+    readonly page: {
+      readonly logo: StaticImageData;
+      readonly address: string;
+      readonly heading: string;
+      readonly text: string;
+    };
+    // Marked in the answer and on the page it rests on. The build stops if one
+    // of the two does not contain them.
+    readonly words: string;
+  };
+  readonly review: {
+    readonly lead: string;
+    readonly name: string;
+    readonly tool: string;
+    readonly claim: string;
+    readonly code: {
+      readonly before: string;
+      readonly wrong: string;
+      readonly repaired: string;
+      // The part of `repaired` that was missing.
+      readonly added: string;
+      readonly after: string;
+    };
+    readonly reviewer: string;
+    readonly photo: Photo;
+    readonly finding: string;
+    readonly repair: string;
+    readonly states: readonly [string, string, string];
   };
 }
 
 export interface CapabilitiesContent {
   readonly header: BandHeaderContent;
   readonly items: readonly Capability[];
+  // Under all three.
+  readonly closing: string;
   readonly demos: CapabilityDemos;
 }
 

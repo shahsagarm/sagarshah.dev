@@ -1,434 +1,201 @@
-import {
-  ArrowUp,
-  CalendarDays,
-  Check,
-  CreditCard,
-  Mail,
-  Pointer,
-  type LucideIcon,
-} from "lucide-react";
-import Image from "next/image";
-import type { ReactNode } from "react";
+import { Check, Sparkles } from "lucide-react";
+import Image, { type StaticImageData } from "next/image";
+import { Fragment, type ReactNode } from "react";
 
-import studioPage from "@/assets/images/services/studio-page.jpg";
-import studioDraft from "@/assets/images/services/studio-page-draft.jpg";
-import studioDraftPhone from "@/assets/images/services/studio-page-draft-phone.jpg";
-import studioPagePhone from "@/assets/images/services/studio-page-phone.jpg";
-import studioWeek from "@/assets/images/services/studio-page-week.jpg";
-import studioWeekPhone from "@/assets/images/services/studio-page-week-phone.jpg";
-import { Card } from "@/components/primitives/card";
+import { Avatar } from "@/components/primitives/avatar";
 import { Icon } from "@/components/primitives/icon";
 import { Link } from "@/components/primitives/link";
-import { Text } from "@/components/primitives/text";
+import { VisuallyHidden } from "@/components/primitives/visually-hidden";
 import { CAPABILITIES } from "@/content/capabilities";
-import { FAQ } from "@/content/faq";
-import type {
-  AskedQuestion,
-  BookingNews,
-  BookingResult,
-  CapabilityId,
-  RichLink,
-  RichParagraph,
-} from "@/content/types";
+import type { CapabilityId } from "@/content/types";
 import * as tokens from "@/design/tokens";
 import { cn } from "@/lib/cn";
 import { cutFirstSentence } from "@/lib/first-sentence";
 
-const { design, product, ai } = CAPABILITIES.demos;
+const { product, ai, review } = CAPABILITIES.demos;
 
-function TextLink({ text, href }: RichLink) {
+function Stage({
+  label,
+  children,
+}: {
+  readonly label: ReactNode;
+  readonly children: ReactNode;
+}) {
   return (
-    <Link
-      href={href}
-      variant="inline"
-      className={tokens.typographyResponsive["body-sm"]}
+    <figure
+      className={cn(
+        "flex flex-col overflow-clip scene-window",
+        tokens.overrides["stage"],
+      )}
     >
-      {text}
-    </Link>
-  );
-}
-
-const withLinks = (parts: RichParagraph) =>
-  parts.map((part) =>
-    typeof part === "string" ? part : <TextLink key={part.href} {...part} />,
-  );
-
-function Note({ children }: { readonly children: RichParagraph }) {
-  const [first, rest] = cutFirstSentence(children);
-  return (
-    <>
-      <span className={tokens.overrides["first-sentence"]}>
-        {withLinks(first)}
-      </span>
-      {withLinks(rest)}
-    </>
-  );
-}
-
-const SIGN = cn(
-  "sign-tail absolute inset-x-0 mx-auto flex w-fit items-center gap-1.5 px-3 py-2 whitespace-nowrap motion-safe:invited:tap-sign",
-  tokens.overrides["try-sign"],
-);
-
-const STAGE = ["stage-0", "stage-1", "stage-2", "stage-3"] as const;
-
-function Steps() {
-  return (
-    <div
-      role="radiogroup"
-      aria-label={design.label}
-      className="relative flex pb-16 md:gap-6 md:pb-0"
-    >
-      <input
-        type="radio"
-        name={design.groupName}
-        id={`${design.groupName}-sent`}
-        value="sent"
-        aria-label={design.sendLabel}
-        className="peer/sent sr-only"
-      />
-      {design.steps.map((step, index) => (
-        <label
-          key={step.title}
-          className={cn(
-            "group/step flex-1 cursor-pointer last:flex-none md:last:flex-1",
-            STAGE[index],
-            index === design.steps.length - 1 && tokens.overrides["sent-focus"],
-          )}
-        >
-          <span className="flex items-center">
-            <span
-              className={cn(
-                "relative flex size-11 shrink-0 items-center justify-center",
-                tokens.overrides["step-circle"],
-              )}
-            >
-              <input
-                type="radio"
-                name={design.groupName}
-                value={index}
-                defaultChecked={index === 0}
-                className="sr-only"
-              />
-              <span aria-hidden="true">{index + 1}</span>
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "absolute inset-0 flex items-center justify-center stage-from",
-                  tokens.overrides["step-done"],
-                )}
-              >
-                {index + 1}
-              </span>
-            </span>
-            {index < design.steps.length - 1 ? (
-              <span
-                className={cn(
-                  "h-0.5 flex-1 md:-mr-6",
-                  tokens.overrides["step-line"],
-                )}
-              >
-                <span
-                  className={cn(
-                    "block h-full stage-line",
-                    tokens.overrides["step-line-done"],
-                  )}
-                />
-              </span>
-            ) : null}
-          </span>
-          <span className="absolute inset-x-0 bottom-0 block max-md:stage-only md:static md:mt-3 md:pr-4">
-            <Text as="span" variant="title-sm" className="block">
-              {step.title}
-            </Text>
-            <Text as="span" variant="body-sm" className="block">
-              {step.detail}
-            </Text>
-          </span>
-        </label>
-      ))}
-    </div>
-  );
-}
-
-const PAGES = [
-  { stage: "stage-1", alt: "", wide: studioDraft, phone: studioDraftPhone },
-  { stage: "stage-2", alt: "", wide: studioWeek, phone: studioWeekPhone },
-  {
-    stage: "stage-3",
-    alt: design.pageAlt,
-    wide: studioPage,
-    phone: studioPagePhone,
-  },
-] as const;
-
-function ProjectDemo() {
-  const layer = "absolute inset-0 size-full object-cover object-top-left";
-  return (
-    <div className="stages">
-      <Steps />
-      <div
+      <figcaption
         className={cn(
-          "relative mx-auto mt-6 max-w-md overflow-clip md:mt-8 md:max-w-none",
-          tokens.overrides["stage-window"],
+          "flex items-center gap-2 px-5 py-3 md:px-8",
+          tokens.overrides["stage-label"],
         )}
       >
-        <div
-          aria-hidden="true"
-          className={cn(
-            "grid items-center *:col-start-1 *:row-start-1",
-            tokens.overrides["address-strip"],
-          )}
-        >
-          {design.steps.map((step, index) => (
-            <span
-              key={step.address}
-              className={cn(
-                "flex items-center gap-2.5 stage-only",
-                STAGE[index],
-                tokens.overrides["address-text"],
-              )}
-            >
-              <span
-                className={
-                  index === design.steps.length - 1
-                    ? tokens.overrides["availability-dot"]
-                    : tokens.overrides["availability-dot-muted"]
-                }
-              />
-              {step.address}
-            </span>
-          ))}
-        </div>
-        <div className="relative aspect-4/5 md:aspect-9/4">
-          {PAGES.map(({ stage, alt, wide, phone }, index) => (
-            <span
-              key={stage}
-              className={cn(
-                "absolute inset-0 shot-defer",
-                index > 0 && "stage-from",
-                stage,
-              )}
-            >
-              <Image
-                src={phone}
-                alt={alt}
-                sizes="100vw"
-                className={cn(layer, "md:hidden")}
-              />
-              <Image
-                src={wide}
-                alt={alt}
-                sizes="(min-width: 1280px) 70rem, 100vw"
-                className={cn(layer, "hidden md:block")}
-              />
-            </span>
-          ))}
-          <div
-            className={cn(
-              "stage-message absolute inset-0 flex invite items-center justify-center p-4",
-              tokens.overrides["stage-veil"],
-            )}
-          >
-            <div
-              className={cn(
-                "flex w-full max-w-xl flex-col gap-3 p-5 lg:p-8",
-                tokens.overrides["stage-message"],
-              )}
-            >
-              <Text variant="body-sm">{design.message.lead}</Text>
-              <p className="text-pretty">{design.message.text}</p>
-              <label
-                htmlFor={`${design.groupName}-sent`}
-                className={cn(
-                  "relative mt-2 inline-flex cursor-pointer items-center gap-2 self-end motion-safe:invited:tap-ring",
-                  tokens.components["button-primary"],
-                  tokens.overrides["button-primary-hover"],
-                  tokens.overrides["button-primary-press"],
-                )}
-              >
-                {design.send}
-                <Icon icon={ArrowUp} />
-                <span aria-hidden="true" className={cn(SIGN, "sign-below")}>
-                  <Icon icon={Pointer} />
-                  {design.sign}
-                </span>
-              </label>
-            </div>
-          </div>
-        </div>
-      </div>
-      <Text variant="body-sm" className="mt-6 text-pretty">
-        <Note>{design.note}</Note>
-      </Text>
-    </div>
+        {label}
+      </figcaption>
+      {children}
+    </figure>
   );
 }
 
-function News({
-  news,
+const inInk = (text: string) => (
+  <span className={tokens.overrides["stage-name"]}>{text}</span>
+);
+
+// The name stands right beside both logos, so the alt text is empty. shot-defer
+// needs a size of its own: the height, and the logo's shape from className.
+function Logo({
+  src,
   className,
 }: {
-  readonly news: BookingNews;
+  readonly src: StaticImageData;
   readonly className: string;
 }) {
   return (
-    <span
-      className={cn(
-        "flex flex-col items-center gap-1 transition-all",
-        className,
-      )}
-    >
-      <Text as="span" variant="title-lg" tone="inherit">
-        {news.title}
-      </Text>
-      <Text as="span" variant="body-sm">
-        {news.detail}
-      </Text>
+    <span className={cn("block h-4 shrink-0 shot-defer", className)}>
+      <Image src={src} alt="" className="size-full" />
     </span>
   );
 }
 
-function Result({
-  icon,
-  result: { where, before, after },
-  delay = "",
+function Address({
+  text,
+  live,
   className,
 }: {
-  readonly icon: LucideIcon;
-  readonly result: BookingResult;
-  readonly delay?: string;
-  readonly className: string;
+  readonly text: string;
+  readonly live: boolean;
+  readonly className?: string;
 }) {
   return (
-    <Card
-      surface="outlined"
+    <span
       className={cn(
-        "relative flex flex-col items-center gap-1 px-5 py-6 text-center motion-safe:group-has-checked/book:come-out md:py-8 lg:py-10",
+        "flex h-full items-center gap-2.5",
+        tokens.overrides["address-text"],
+        tokens.overrides["page-address"],
         className,
       )}
     >
-      <span className="flex items-center gap-2">
-        <span
-          aria-hidden="true"
-          className={cn(
-            "grid shrink-0 *:col-start-1 *:row-start-1 *:transition-opacity",
-            tokens.overrides["text-body"],
-          )}
-        >
-          <span className={cn("group-has-checked/book:opacity-0", delay)}>
-            <Icon icon={icon} size="md" />
-          </span>
-          <span
-            className={cn(
-              "flex size-5 items-center justify-center opacity-0 group-has-checked/book:opacity-100",
-              tokens.overrides["result-tick"],
-              delay,
-            )}
-          >
-            <Icon icon={Check} />
-          </span>
-        </span>
-        <Text as="span" variant="body-sm">
-          {where}
-        </Text>
-      </span>
-      <span className="grid *:col-start-1 *:row-start-1">
-        <News
-          news={before}
-          className={cn(
-            "group-has-checked/book:invisible group-has-checked/book:opacity-0",
-            tokens.overrides["text-muted"],
-            delay,
-          )}
-        />
-        <News
-          news={after}
-          className={cn(
-            "invisible opacity-0 group-has-checked/book:visible group-has-checked/book:opacity-100",
-            tokens.overrides["text-ink"],
-            delay,
-          )}
-        />
-      </span>
-    </Card>
+      <span
+        className={cn(
+          "shrink-0",
+          live
+            ? tokens.overrides["availability-dot"]
+            : tokens.overrides["availability-dot-muted"],
+        )}
+      />
+      <span className="truncate">{text}</span>
+    </span>
   );
 }
 
-function BookingDemo() {
-  const { payment, email, list } = product.results;
+const DOT_AT = ["", "at-9", "at-27", "at-39"] as const;
+const LINE_AT = ["at-4", "at-22", "at-34"] as const;
+
+function LaunchDemo() {
+  const last = product.steps.length - 1;
   return (
-    <div className="group/book mt-20 md:mt-0">
-      <div className="mx-auto grid max-w-sm invite md:max-w-none md:grid-cols-12 md:items-center">
-        <label
+    <Stage
+      label={
+        <span>
+          {inInk(product.name)} {product.about}
+        </span>
+      }
+    >
+      <div className="flex">
+        <ol
+          role="list"
+          className="flex flex-1 flex-col py-6 pr-2 pl-5 md:py-10 md:pr-6 md:pl-8"
+        >
+          {product.steps.map((step, index) => (
+            <li
+              key={step}
+              className={cn(
+                "relative min-h-19 flex-1 pl-6 text-balance last:min-h-0 last:flex-none md:pl-9",
+                tokens.overrides["launch-step"],
+              )}
+            >
+              {index < last ? (
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute top-3 -bottom-2 left-1.25 w-0.5",
+                    tokens.overrides["launch-line"],
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "block h-full beat-draw beat",
+                      LINE_AT[index],
+                      tokens.overrides["launch-line-done"],
+                    )}
+                  />
+                </span>
+              ) : null}
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "absolute top-1.5 left-0 size-3 md:top-2",
+                  tokens.overrides["launch-open"],
+                )}
+              >
+                <span
+                  className={cn(
+                    "absolute -inset-0.5",
+                    index > 0 && cn("beat beat-tick", DOT_AT[index]),
+                    tokens.overrides["launch-done"],
+                    index === last && tokens.overrides["launch-now"],
+                  )}
+                />
+              </span>
+              {step}
+            </li>
+          ))}
+        </ol>
+        <div
           className={cn(
-            "group/key relative z-10 row-start-1 w-full max-w-80 cursor-pointer justify-self-center select-none md:col-span-4 md:col-start-5 md:row-start-2",
-            tokens.overrides["book-focus"],
+            "flex w-32 shrink-0 flex-col xs:w-1/2 sm:w-80",
+            tokens.overrides["page-edge"],
           )}
         >
-          <input type="checkbox" className="sr-only" />
-          <span
-            className={cn(
-              "relative flex h-28 push-key items-center justify-center group-active/key:push-down group-has-checked/book:push-down motion-safe:group-hover/key:push-lift",
-              "motion-safe:invited:tap-ring motion-safe:invited:tap-key motion-safe:invited:group-has-checked/book:animate-none",
-              tokens.overrides["book-button"],
-            )}
-          >
-            <span className="group-has-checked/book:hidden">
-              {product.action}
-            </span>
-            <span className="hidden items-center gap-3 group-has-checked/book:inline-flex">
-              <Check aria-hidden="true" strokeWidth={2} className="size-9" />
-              {product.actionDone}
-            </span>
-          </span>
-          <span
+          <div
             aria-hidden="true"
             className={cn(
-              SIGN,
-              "sign-above group-has-checked/book:hidden md:sign-below",
+              "grid h-10 shrink-0 *:col-start-1 *:row-start-1",
+              tokens.overrides["page-strip"],
             )}
           >
-            <Icon icon={Pointer} />
-            {product.sign}
-          </span>
-        </label>
-        <Result
-          icon={CreditCard}
-          result={payment}
-          className="z-5 mx-3 -mt-4 pt-12 behind-above md:col-span-4 md:col-start-5 md:row-start-1 md:mx-0 md:mt-0 md:-mb-12 md:w-56 md:justify-self-center md:pt-6 md:pb-14 md:behind-below lg:pt-6 lg:pb-14"
-        />
-        <Result
-          icon={Mail}
-          result={email}
-          delay="motion-safe:group-has-checked/book:delay-250"
-          className="mx-3 mt-3 behind-above wait-1 md:col-span-5 md:col-start-1 md:row-start-2 md:mx-0 md:mt-0 md:pr-18 md:behind-right lg:pr-24"
-        />
-        <Result
-          icon={CalendarDays}
-          result={list}
-          delay="motion-safe:group-has-checked/book:delay-500"
-          className="mx-3 mt-3 behind-above wait-2 md:col-span-5 md:col-start-8 md:row-start-2 md:mx-0 md:mt-0 md:pl-18 md:behind-left lg:pl-24"
-        />
+            <Address
+              text={product.offline}
+              live={false}
+              className="px-2.5 xs:px-4"
+            />
+            <Address
+              text={product.online}
+              live
+              className="beat px-2.5 at-9 beat-fade xs:px-4"
+            />
+          </div>
+          {/* shot-defer needs this box to have a size of its own, so aspect-13/18
+              stays on it. */}
+          <div className="page-box relative aspect-13/18 grow shot-defer overflow-clip">
+            <div className="absolute inset-0 beat at-9 beat-fade beat-faint">
+              <Image
+                src={product.page.src}
+                alt={product.page.alt}
+                sizes="(min-width: 1280px) calc(240px + 6.25vw), (min-width: 640px) 320px, 50vw"
+                className="absolute inset-x-0 bottom-0 min-h-full beat object-cover at-15 beat-glide"
+              />
+            </div>
+          </div>
+        </div>
       </div>
-      <Text
-        variant="body-sm"
-        className="mt-6 text-pretty md:mt-14 md:text-center"
-      >
-        <span role="status">
-          <span className="group-has-checked/book:hidden">
-            <Note>{product.note}</Note>
-          </span>
-          <span className="hidden group-has-checked/book:inline">
-            <Note>{product.noteDone}</Note>
-          </span>
-        </span>
-      </Text>
-    </div>
+    </Stage>
   );
 }
-
-const SWEEP = "motion-safe:group-has-checked/ask:mark-sweep";
 
 function Marked({
   text,
@@ -436,171 +203,291 @@ function Marked({
   className,
 }: {
   readonly text: string;
-  readonly words?: string;
-  readonly className?: string;
+  readonly words: string;
+  readonly className: string;
 }) {
-  if (!words) return text;
-  const [before, after] = text.split(words);
-  // Also stops the build when the FAQ no longer says what an answer rests on.
-  if (after === undefined)
-    throw new Error(`Services quotes "${words}", but it is not in "${text}".`);
+  const start = text.toLowerCase().indexOf(words.toLowerCase());
+  if (start < 0)
+    throw new Error(`Services marks "${words}", but it is not in "${text}".`);
+  const end = start + words.length;
   return (
     <>
-      {before}
+      {text.slice(0, start)}
       <mark
         className={cn(
-          "-mx-1 marked px-1 py-0.5",
-          tokens.overrides["source-mark"],
+          "beat marked whitespace-nowrap beat-mark",
           className,
+          tokens.overrides["source-mark"],
         )}
       >
-        {words}
+        {text.slice(start, end)}
       </mark>
-      {after}
+      {text.slice(end)}
     </>
   );
 }
 
-function Source({ found, notFound, askInstead }: AskedQuestion) {
-  const item = FAQ.items.find(({ id }) => id === found?.id);
-  const answer =
-    typeof item?.answer === "string"
-      ? item.answer
-      : item?.answer.map((s) => (typeof s === "string" ? s : s.text)).join("");
+const TYPING_AT = ["at-2", "at-3", "at-4"] as const;
+
+function AskDemo() {
+  const [first, rest] = cutFirstSentence<never>([ai.answer]);
   return (
-    <>
-      <Text variant="body-sm">
-        {ai.sourceLead} <TextLink {...ai.sourceLink} />
-      </Text>
-      {item && answer ? (
+    <Stage
+      label={
         <>
-          <Text variant="title-md" as="p">
-            {item.question}
-          </Text>
-          <Text>
-            <Marked text={answer} words={found?.words} className={SWEEP} />
-          </Text>
+          <Logo src={ai.logo} className="aspect-square" />
+          <span>
+            {inInk(ai.name)} {ai.about}
+          </span>
         </>
-      ) : (
-        <Text>
-          {FAQ.items.length} {notFound}{" "}
-          {askInstead ? (
-            <Link href={askInstead.href} variant="inline">
-              {askInstead.text}
-            </Link>
-          ) : null}
-        </Text>
-      )}
-    </>
+      }
+    >
+      <div className="flex flex-col gap-6 px-5 py-6 md:gap-8 md:p-8">
+        <p
+          className={cn(
+            "ml-10 max-w-md self-end px-4 py-3 text-pretty",
+            tokens.overrides["chat-question"],
+          )}
+        >
+          <VisuallyHidden>{ai.questionLead} </VisuallyHidden>
+          {ai.question}
+        </p>
+        <div className="relative">
+          <span
+            aria-hidden="true"
+            className="beat-out absolute top-0 left-0 flex h-8 beat items-center gap-1.5 at-15"
+          >
+            {TYPING_AT.map((at) => (
+              <span
+                key={at}
+                className={cn(
+                  "size-2 beat beat-dot",
+                  at,
+                  tokens.overrides["typing-dot"],
+                )}
+              />
+            ))}
+          </span>
+          <VisuallyHidden>{ai.answerLead} </VisuallyHidden>
+          <p
+            className={cn(
+              "beat at-15 beat-in",
+              tokens.overrides["chat-answer"],
+            )}
+          >
+            <Marked
+              text={first.join("")}
+              words={ai.words}
+              className="-mx-1 px-1 py-0.5 at-20"
+            />
+          </p>
+          <div
+            className={cn(
+              "mt-2 flex beat flex-col gap-2 at-26 beat-in",
+              tokens.overrides["chat-detail"],
+            )}
+          >
+            <p className="text-pretty">{rest}</p>
+            <p>
+              {ai.sourcesLead}{" "}
+              {ai.sources.map(({ text, href }, index) => (
+                <Fragment key={href}>
+                  {index > 0 ? ", " : null}
+                  <Link href={href} variant="inline">
+                    {text}
+                  </Link>
+                </Fragment>
+              ))}
+            </p>
+          </div>
+        </div>
+      </div>
+      <div className={tokens.overrides["page-top"]}>
+        <div
+          className={cn(
+            "flex h-11 items-center justify-between px-5 md:px-8",
+            tokens.overrides["page-strip"],
+          )}
+        >
+          <Address text={ai.page.address} live />
+          <Logo src={ai.page.logo} className="aspect-13/4" />
+        </div>
+        <div className="flex flex-col gap-1.5 px-5 py-6 md:px-8">
+          <p className={tokens.overrides["page-heading"]}>{ai.page.heading}</p>
+          <p className={cn("text-pretty", tokens.overrides["page-text"])}>
+            <Marked
+              text={ai.page.text}
+              words={ai.words}
+              className="-mx-1 px-1 py-0.5 at-8"
+            />
+          </p>
+        </div>
+      </div>
+    </Stage>
   );
 }
 
-function Typing() {
+function Note({
+  name,
+  face,
+  children,
+}: {
+  readonly name: string;
+  readonly face: ReactNode;
+  readonly children: ReactNode;
+}) {
   return (
-    <span
-      aria-hidden="true"
-      className="absolute inset-0 flex items-center gap-1.5 px-6 opacity-0 motion-safe:group-has-checked/ask:typing md:px-9"
-    >
-      {["", "wait-1", "wait-2"].map((wait) => (
-        <span
-          key={wait}
-          className={cn(
-            "size-2.5 motion-safe:group-has-checked/ask:typing-dot",
-            wait,
-            tokens.overrides["typing-dot"],
-          )}
-        />
-      ))}
+    <div className="flex gap-3 px-5 py-6 md:gap-4 md:px-8">
+      <span className="mt-0.5 shrink-0">{face}</span>
+      <div className="flex flex-col gap-0.5">
+        <span className={tokens.overrides["note-name"]}>{name}</span>
+        <p className={cn("text-pretty", tokens.overrides["note-text"])}>
+          {children}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function CodeLine({
+  sign = " ",
+  className,
+  children,
+}: {
+  readonly sign?: ReactNode;
+  readonly className?: string;
+  readonly children: ReactNode;
+}) {
+  return (
+    <span className={cn("flex gap-3", className)}>
+      <span aria-hidden="true" className="w-2 shrink-0 select-none">
+        {sign}
+      </span>
+      <span>{children}</span>
     </span>
   );
 }
 
-function AskDemo() {
-  const last = ai.questions.length - 1;
-  const inputId = (index: number) => `${ai.groupName}-${index}`;
+const STATE_AT = ["at-8", "at-26", "at-38"] as const;
+
+function ReviewDemo() {
+  const { before, wrong, repaired, added, after } = review.code;
+  const last = review.states.length - 1;
   return (
-    <>
-      <div className="relative mt-20 grid invite gap-3 md:grid-cols-3">
-        {ai.questions.map((item: AskedQuestion, index) => (
-          <div key={item.question} className="group/ask contents">
-            <label
-              className={cn(
-                "relative flex min-h-14 cursor-pointer items-center justify-between gap-3 py-2.5 pr-2.5 pl-5",
-                index === 0 && "motion-safe:invited:tap-ring",
-                tokens.overrides["ask-question"],
-              )}
-            >
-              <input
-                type="radio"
-                name={ai.groupName}
-                id={inputId(index)}
-                defaultChecked={index === last}
-                className="sr-only"
+    <Stage
+      label={
+        <span>
+          {review.lead} {inInk(review.name)}
+        </span>
+      }
+    >
+      <Note
+        name={review.tool}
+        face={
+          <span
+            aria-hidden="true"
+            className={cn(
+              "flex items-center justify-center",
+              tokens.components["avatar-circle"],
+            )}
+          >
+            <Icon icon={Sparkles} />
+          </span>
+        }
+      >
+        {review.claim}
+      </Note>
+      <pre
+        className={cn(
+          "px-5 py-4 whitespace-pre-wrap md:px-8",
+          tokens.overrides["code-block"],
+        )}
+      >
+        <code>
+          <CodeLine>{before}</CodeLine>
+          <CodeLine sign={<span className="beat at-22 beat-fade">−</span>}>
+            <span className="beat py-1 beat-flag at-4">
+              <del className="beat no-underline at-22 beat-strike struck">
+                {wrong}
+              </del>
+            </span>
+          </CodeLine>
+          <CodeLine
+            sign="+"
+            className={cn("beat at-25 beat-in", tokens.overrides["code-new"])}
+          >
+            <ins className="no-underline">
+              <Marked
+                text={repaired}
+                words={added}
+                className="whitespace-normal at-28"
               />
-              {item.question}
+            </ins>
+          </CodeLine>
+          <CodeLine>{after}</CodeLine>
+        </code>
+      </pre>
+      <div className="beat at-8 beat-in">
+        <Note name={review.reviewer} face={<Avatar source={review.photo} />}>
+          <span className="block">{review.finding}</span>
+          <span className="block beat at-26 beat-in">{review.repair}</span>
+        </Note>
+      </div>
+      <ul
+        role="list"
+        className={cn(
+          "flex justify-between gap-2 px-5 py-4 sm:justify-start sm:gap-10 md:px-8",
+          tokens.overrides["page-top"],
+          tokens.overrides["state-strip"],
+        )}
+      >
+        {review.states.map((state, index) => (
+          <li key={state} className="flex items-center gap-2.5">
+            {index < last ? (
               <span
                 aria-hidden="true"
                 className={cn(
-                  "flex size-9 shrink-0 items-center justify-center",
-                  tokens.overrides["ask-send"],
+                  "relative size-5 shrink-0",
+                  tokens.overrides["tick-open"],
                 )}
               >
-                <Icon icon={ArrowUp} size="md" />
-              </span>
-            </label>
-            <div className="invisible relative col-span-full row-start-4 pt-5 group-has-checked/ask:visible md:row-start-2 md:pt-6 lg:grid lg:grid-cols-12 lg:content-start">
-              <div className="relative z-10 mr-6 lg:col-span-9 lg:row-start-1 lg:mr-0 lg:justify-self-start">
-                <Text variant="body-sm" className="mb-2 pl-1">
-                  {ai.name}
-                </Text>
-                <div
+                <span
                   className={cn(
-                    "relative px-5 py-4 md:px-8 md:py-6",
-                    tokens.overrides["ask-answer"],
+                    "absolute -inset-0.5 flex beat items-center justify-center beat-tick",
+                    STATE_AT[index],
+                    tokens.overrides["tick-done"],
                   )}
                 >
-                  <Typing />
-                  <p className="text-pretty motion-safe:group-has-checked/ask:typed">
-                    <Marked
-                      text={item.answer}
-                      words={item.found?.words}
-                      className={cn(SWEEP, "wait-2")}
-                    />
-                  </p>
-                </div>
-              </div>
-              <Card
-                surface="outlined"
-                className="-mt-5 ml-6 flex flex-col gap-2 p-5 pt-10 motion-safe:group-has-checked/ask:typed md:p-8 md:pt-12 lg:col-span-7 lg:col-start-6 lg:ml-0"
-              >
-                <Source {...item} />
-              </Card>
-            </div>
-            {index === last ? (
-              <label
-                htmlFor={inputId(0)}
-                aria-hidden="true"
-                className={cn(
-                  SIGN,
-                  "invisible sign-above col-start-1 col-end-2 row-start-1 cursor-pointer group-has-checked/ask:visible",
-                )}
-              >
-                <Icon icon={Pointer} />
-                {ai.sign}
-              </label>
-            ) : null}
-          </div>
+                  <Icon icon={Check} />
+                </span>
+              </span>
+            ) : (
+              <span aria-hidden="true" className="relative flex size-2">
+                <span
+                  className={cn(
+                    "absolute inset-0",
+                    tokens.overrides["availability-dot-muted"],
+                  )}
+                />
+                <span
+                  className={cn(
+                    "absolute inset-0 beat beat-tick",
+                    STATE_AT[index],
+                    tokens.overrides["availability-dot"],
+                  )}
+                />
+              </span>
+            )}
+            {state}
+          </li>
         ))}
-      </div>
-      <Text variant="body-sm" className="mt-6 text-pretty">
-        <Note>{ai.note}</Note>
-      </Text>
-    </>
+      </ul>
+    </Stage>
   );
 }
 
 export const SERVICE_DEMOS: Record<CapabilityId, ReactNode> = {
-  design: <ProjectDemo />,
-  product: <BookingDemo />,
+  product: <LaunchDemo />,
   ai: <AskDemo />,
+  review: <ReviewDemo />,
 };
