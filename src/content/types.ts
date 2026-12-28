@@ -228,16 +228,27 @@ export interface AboutContent {
   readonly closing: string;
 }
 
+export interface WorkPicture {
+  readonly address: string;
+  // Only a page that everybody can open has one. Its window is a link then.
+  readonly href?: `https://${string}`;
+  readonly image: Photo;
+}
+
 export interface Project {
   readonly id: string;
   readonly name: string;
-  readonly domain: string;
   readonly href: `https://${string}`;
-  readonly featured: boolean;
+  // On the page, right after the name. The description is for /llms.txt.
+  readonly headline: string;
   readonly description: string;
   readonly role: string;
   readonly stack: readonly string[];
-  readonly screenshot: Photo;
+  readonly pictures: readonly WorkPicture[];
+  // Says so when the pictures are not screenshots.
+  readonly pictureNote?: string;
+  // The two cities on the globe behind the pictures.
+  readonly route?: { readonly from: string; readonly to: string };
   readonly linkLabel: string;
 }
 

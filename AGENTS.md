@@ -33,7 +33,8 @@ Read [DESIGN.md](DESIGN.md) before you change how something looks.
 - A key added, renamed or removed in `typography` or `components` changes in `tokens.ts` and in DESIGN.md's front matter together.
 - Typefaces are in `src/app/fonts.ts`.
 - Sections take turns, grey and white, through `Section`'s `surface`, and neighbours never match. Don't trim their padding. Only Hero and Contact set their own.
-- White sections stay plain, apart from Work's product windows and About's prints. Never put a box inside a box.
+- White sections stay plain, apart from Work's stages and About's prints. Never put a box inside a box. Work is the one exception: its windows stand on a stage.
+- Work's stages and their movement are in `src/app/work.css`. Read the comment at its top before you change anything that moves there.
 - The page is light only, so no `dark:` classes. The footer is the one dark surface and has its own tokens.
 
 ## Words

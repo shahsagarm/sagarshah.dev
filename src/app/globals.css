@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./work.css";
 
 @theme inline {
   --font-display: var(--font-bricolage);
@@ -288,6 +289,15 @@
    because there is no pause button.
    Firefox 159 to 161 stay on the first frame: they do not check the style query
    again (https://bugzilla.mozilla.org/show_bug.cgi?id=2087005, fixed in 162). */
+/* Registered so that it does not inherit. Handed down, one start made the browser
+   restyle all of the 80 to 115 elements in a scene, a visible hitch on a weak
+   phone; now only the beats, which ask the scene by its name. */
+@property --playing {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: -1;
+}
+
 @keyframes scene {
   from {
     --playing: 0;
@@ -298,6 +308,7 @@
 }
 
 @utility scene {
+  container-name: scene;
   timeline-scope: --scene;
   @media (prefers-reduced-motion: no-preference) {
     @supports (timeline-scope: --scene) {
@@ -318,10 +329,10 @@
 }
 
 @utility beat {
-  @container style(--playing: 0) {
+  @container scene style(--playing: 0) {
     animation: var(--beat) var(--at, 0s) backwards paused;
   }
-  @container style(--playing: 1) {
+  @container scene style(--playing: 1) {
     animation: var(--beat) var(--at, 0s) backwards;
   }
 }
@@ -793,7 +804,7 @@
    inside it skipped for good, and the picture never loads. Seen in iOS 18.6 and
    Safari 26.6. WebKit fixed the cause in December 2026, after Safari 27.3:
    https://bugs.webkit.org/show_bug.cgi?id=332674
-   The box MUST get its size from elsewhere (aspect-ratio in project-card.tsx):
+   The box MUST get its size from elsewhere (aspect-ratio in project-window.tsx):
    skipped content has no size, and a box that grew when its picture arrived
    would move the page under the reader.
    The reduced-motion rule at the end of this file zeroes durations, not

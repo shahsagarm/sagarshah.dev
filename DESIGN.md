@@ -139,7 +139,7 @@ Hero (grey), Work (white), Services (grey), About (white), Testimonials (grey), 
 ## Elevation & Depth
 
 - Almost everything is flat. White cards have a thin line and a small shadow. Nothing dark has a border: there it looks like a seam.
-- The big shadow (`shadow-float`) says "press me". Only these have it: the email pill on the first screen, and a product's window while it is pointed at or focused.
+- The big shadow (`shadow-float`) lifts something off its ground. Only these have it: the email pill on the first screen, and the windows on Work's stages, where white on pale grey needs more than a line.
 - No frosted glass, no embossed look.
 
 ## Shapes
@@ -149,7 +149,7 @@ Hero (grey), Work (white), Services (grey), About (white), Testimonials (grey), 
 | `rounded-full` | Buttons, header links, faces, dots. A dark pill is always a button |
 | `rounded-2xl` | Cards, product windows, photo prints, the windows and the question in Services |
 | `rounded-xl` | The square under a tool's logo |
-| `rounded-4xl` | The email pill on phones, where it has two rows |
+| `rounded-4xl` | Work's stages, and the email pill on phones, where it has two rows |
 | `rounded-sm` | The keyboard outline around a text link, the grey marker in Services |
 | `rounded-lg` | The photo inside a print |
 
@@ -157,7 +157,7 @@ Hero (grey), Work (white), Services (grey), About (white), Testimonials (grey), 
 
 ### Boxes
 
-A box is only for a real thing: a product's window, an example in Services, a client's words, a photo, a logo. Everything else stands straight on the section, with thin lines between services, roles and questions. Never put a box inside a box.
+A box is only for a real thing: a product's window, an example in Services, a client's words, a photo, a logo. Everything else stands straight on the section, with thin lines between services, roles and questions. Never put a box inside a box. Work is the one exception: its windows stand on a stage.
 
 ### Header
 
@@ -174,15 +174,21 @@ It never repeats what the first screen still shows: the photo, the green dot, th
 
 - People must know the map at a glance: seen from high above India, fine even dots on pale land, India darkest, the same size on phones.
 - It stands under or beside the words, never behind them. No dot of any pattern touches a word, because it reads as punctuation. Never take space from the words to show more of it.
+- A second one stands in Work, behind Wingie's flights: the same Earth in the same dots, turned to the Atlantic (`atlantic.svg`). It is drawn as `globe.svg` is, seen from 12° south and 22.2° west. The land that always lies behind the window is left out, so change the two together.
 - When redrawing `globe.svg`, keep all of Jammu, Kashmir and Ladakh in India, and draw the dots as dashed lines, which keeps the file at 6.5 KB. The outlines come from Natural Earth (public domain).
 
 ### Work
 
-Each window shows the product's live address, not a fake browser frame. Under it: what it is, then the owner's part in normal text, then the tools in one line, never as pills. There is no band of client logos.
+- One product at a time, on a stage of its own. A stage stays in place while the next one slides over it. Each is a little wider than the one before, so the stack looks deep.
+- Words at the left, the product's real screens at the right. On phones the words come first, and the line with the tools is left out.
+- The ground is always the page's grey. Coloured stages were tried and turned down: colour comes from the products' own screens and from nothing else.
+- Each window shows its live address, not a fake browser frame. The tools stand in one line, never as pills. There is no band of client logos.
+- Every stage plays one small scene that explains its product, and rests on a finished picture, like the windows in Services.
+- No picture shows a real person or a year. Pictures from a design file say so on the stage, on phones too.
 
 ### Dark first sentences
 
-Every product, About paragraph, quick bit and proof in Services opens with a dark sentence that can stand alone. Read alone, they tell the whole story. A full stop before a space ends it, so "e.g." cuts it short.
+Every About paragraph, quick bit and proof in Services opens with a dark sentence that can stand alone. Read alone, they tell the whole story. A full stop before a space ends it, so "e.g." cuts it short.
 
 ### Services
 
@@ -221,7 +227,7 @@ Start every answer with the answer itself, because a closed row shows its first 
 
 - Everything people tap is at least 44 by 44px. Enlarge the link's box, not its text. Only a link inside a sentence may be smaller, and the 36px icon button is for places nobody taps.
 - A link inside a sentence is always underlined; one that stands alone needs no line. Hover never says something on its own: a touch screen has none.
-- Hover changes colour, softly. Two things also lift: dark buttons 1px, product windows 4px. A product's arrow slides 2px. Quotes and tools do not react.
+- Hover changes colour, softly. Two things also lift: dark buttons 1px, product windows that are links 4px. Quotes and tools do not react.
 - Hover rules written by hand in `globals.css` go behind `@media (hover: hover)`, or they stick after a tap.
 
 ### Keyboard
@@ -231,12 +237,13 @@ The page starts with "Skip to main content". Every control gets a 2px outline, n
 ### Motion
 
 - Subtle, over within 5 seconds, never in a loop. No pulse, no spinning globe. Longer motion needs a pause button.
-- The first screen has the one big moment, and it plays once. Work, Testimonials and Stack have none. Elsewhere move only what says something.
-- Only CSS, in `globals.css`. No animation library, no scroll script.
+- The first screen has the one big moment, and it plays once. Testimonials and Stack have none. Elsewhere move only what says something.
+- Only CSS, in `globals.css`, and Work's in `work.css`. No animation library, no scroll script.
+- **It must stay smooth on a weak phone and on a computer without a graphics chip.** In Work nothing follows the scroll but `position: sticky`, and only `translate`, `scale`, `rotate` and `opacity` move, on boxes as small as what they show. Test a new effect on a slowed-down processor before you keep it.
 - Everything that moves sits behind `motion-safe:`, and without motion the page looks finished at once. The general switch misses delays and motion tied to scrolling.
 - The headline, the sentence under it and Work never fade in: the browser counts the page as painted later (134ms, measured).
-- **Never put `overflow-hidden` around something that moves with the scroll.** Use `overflow-clip`. Otherwise the motion stops without an error. This is about About's prints, Experience's lines, the windows in Services, Contact's globe and the big name.
-- A window in Services starts when 60% of it is on screen (`scene`). Much earlier, two would play at once.
+- **Never put `overflow-hidden` around something that moves with the scroll.** Use `overflow-clip`. Otherwise the motion stops without an error. This is about Work's stages, About's prints, Experience's lines, the windows in Services, Contact's globe and the big name.
+- A window in Services starts when 60% of it is on screen (`scene`), a stage in Work too. On phones a stage waits for 85%, because its pictures are in the lower half. Much earlier, two would play at once.
 
 ### Pictures
 

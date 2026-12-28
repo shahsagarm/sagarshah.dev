@@ -1,19 +1,61 @@
-import { ProjectCard } from "@/components/data-display/project-card";
-import { BandHeader, headingId } from "@/components/primitives/band-header";
-import { Container } from "@/components/primitives/container";
-import { Section } from "@/components/primitives/section";
-import { WORK } from "@/content/work";
+import { ArrowUpRight } from "lucide-react";
+import type { CSSProperties } from "react";
 
-// Measured slots, not guesses: a size that is too big makes every visitor
-// download a wider file than the window can show. A picture is as wide as its
-// product's window minus 2px of borders.
-// From 1280px wide a window is 32.75rem and grows with the root font size in
-// globals.css, 12px + 0.3125vw there, so 393px + 10.23vw. The height limit and
-// the 24px cap only make it smaller. Below that the products share the page
-// minus its side padding (64px from 640px wide, 40px on phones): two to a row
-// from 768px, 40px apart and 64px from 1024px, and one to a row under it.
-const SIZES =
-  "(min-width: 1280px) calc(391px + 10.23vw), (min-width: 1024px) calc(50vw - 66px), (min-width: 768px) calc(50vw - 54px), (min-width: 640px) calc(100vw - 66px), calc(100vw - 42px)";
+import { WORK_SCENES } from "@/components/data-display/work-scenes";
+import { BandHeader, headingId } from "@/components/primitives/band-header";
+import { Button } from "@/components/primitives/button";
+import { Container } from "@/components/primitives/container";
+import { Icon } from "@/components/primitives/icon";
+import { Link } from "@/components/primitives/link";
+import { Section } from "@/components/primitives/section";
+import { Text } from "@/components/primitives/text";
+import type { Project } from "@/content/types";
+import { WORK } from "@/content/work";
+import * as tokens from "@/design/tokens";
+import { cn } from "@/lib/cn";
+
+function Words({ project }: { readonly project: Project }) {
+  return (
+    <div className="work-words">
+      <h3
+        className={cn("text-balance *:block", tokens.overrides["work-title"])}
+      >
+        <span className={tokens.overrides["text-ink"]}>{project.name}</span>{" "}
+        <span className={tokens.overrides["text-body"]}>
+          {project.headline}
+        </span>
+      </h3>
+      <Text className="work-role text-balance">{project.role}</Text>
+      <ul
+        role="list"
+        className={cn(
+          "work-tools flex flex-wrap gap-x-2",
+          tokens.overrides["tool-line"],
+        )}
+      >
+        {project.stack.map((item, index) => (
+          <li key={item} className="flex gap-2">
+            {item}
+            {index < project.stack.length - 1 ? (
+              <span aria-hidden="true">·</span>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+      <Button variant="secondary" asChild className="work-link self-start">
+        <Link href={project.href} variant="unstyled">
+          {project.linkLabel}
+          <Icon icon={ArrowUpRight} />
+        </Link>
+      </Button>
+      {project.pictureNote ? (
+        <Text variant="body-sm" className="work-note text-balance">
+          {project.pictureNote}
+        </Text>
+      ) : null}
+    </div>
+  );
+}
 
 export function Work() {
   return (
@@ -24,18 +66,26 @@ export function Work() {
           heading={WORK.header.heading}
           subhead={WORK.header.subhead}
         />
-
-        <ul
-          role="list"
-          className="grid gap-x-10 gap-y-16 md:grid-cols-2 lg:gap-x-16 lg:gap-y-24"
-        >
-          {WORK.projects.map((project) => (
-            <li key={project.id}>
-              <ProjectCard project={project} sizes={SIZES} />
-            </li>
-          ))}
-        </ul>
       </Container>
+      <ol role="list" className="work-deck">
+        {WORK.projects.map((project, index) => (
+          <li
+            key={project.id}
+            style={
+              {
+                "--i": index,
+                "--after": WORK.projects.length - 1 - index,
+              } as CSSProperties
+            }
+            className="work-stage scene"
+          >
+            <div className="work-stage-body scene-window">
+              <Words project={project} />
+              <div className="work-stage-scene">{WORK_SCENES[project.id]}</div>
+            </div>
+          </li>
+        ))}
+      </ol>
     </Section>
   );
 }

@@ -212,19 +212,25 @@ export const overrides = {
   // product is pointed at or holds keyboard focus.
   "address-text":
     "font-mono text-xs font-normal text-gray-700 transition-colors group-hover:text-ink group-has-focus-visible:text-ink",
+  // The product's name and what it is, on its stage in Work.
+  "work-title":
+    "font-display text-2xl md:text-3xl xl:text-4xl font-semibold leading-tight tracking-tight",
+  // White on the stage's pale grey needs more than a line to stand out.
+  "work-window": "shadow-float",
+  // A window that is a link answers the pointer and the keyboard the same way:
+  // it lifts 4px. has-focus-visible and not focus-within: a mouse click focuses
+  // the link too, and the window would still be lifted when the visitor came
+  // back from the new tab. Only for people who have not asked for reduced
+  // motion.
+  "work-window-hover":
+    "transition duration-300 ease-out-expo motion-safe:group-hover:-translate-y-1 motion-safe:group-has-focus-visible:-translate-y-1",
+  // A finger on the customer's phone in Fiskil's scene.
+  "work-tap": "rounded-full border-2 border-white bg-white/30",
+  // A city on Wingie's globe. A white pill, because no dot may lie under a word.
+  "work-city":
+    "rounded-full border border-gray-200 bg-white px-2.5 py-1 text-xs font-medium leading-none whitespace-nowrap text-ink",
   // Behind a screenshot until its file arrives.
   "shot-tint": "bg-gray-100",
-  // A product's window answers the pointer and the keyboard the same way: it
-  // lifts 4px and takes the email pill's shadow. has-focus-visible and not
-  // focus-within: a mouse click focuses the link too, and the window would
-  // still be lifted when the visitor came back from the new tab. The lift is
-  // for people who have not asked for reduced motion; the shadow is for
-  // everyone.
-  "project-card-hover":
-    "transition duration-300 ease-out-expo group-hover:shadow-float motion-safe:group-hover:-translate-y-1 group-has-focus-visible:shadow-float motion-safe:group-has-focus-visible:-translate-y-1",
-  // A product's link is clickable across the whole product, so link-hover's
-  // grey would dim its label whenever the pointer is anywhere on it.
-  "project-link-hover": "hover:text-ink",
   // The header's button on top of button-primary. While the hero still shows
   // its own dark button this one is only outlined, and up to xl not there at all
   // (site-header.tsx), so the first screen has one dark button, not two with the
