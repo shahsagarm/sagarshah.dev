@@ -19,9 +19,14 @@ import { cn } from "@/lib/cn";
 
 const [timitomi, fiskil, lantern, wingie] = WORK.projects;
 
-const LARGE = "(min-width: 1024px) 56vw, 90vw";
-const PART = "(min-width: 1024px) 28vw, 45vw";
-const SMALL = "(min-width: 1024px) 16vw, 40vw";
+// From 1280px a stage is as wide as the page's column, and the root size grows by
+// 0.3125vw: globals.css, on html.
+const LARGE =
+  "(min-width: 1280px) calc(480px + 12.5vw), (min-width: 1024px) 54vw, 90vw";
+const PART =
+  "(min-width: 1280px) calc(237px + 6.2vw), (min-width: 1024px) 27vw, 62vw";
+const SMALL =
+  "(min-width: 1280px) calc(174px + 4.6vw), (min-width: 1024px) 19vw, 43vw";
 
 const vars = (values: Record<`--${string}`, number | string>) =>
   values as CSSProperties;
@@ -29,7 +34,7 @@ const vars = (values: Record<`--${string}`, number | string>) =>
 // One phone, and the others slide out from behind it.
 function StudiosScene() {
   return (
-    <ul role="list">
+    <ul role="list" className="studios">
       {timitomi.pictures.map((picture, index) => (
         <li
           key={picture.address}
@@ -91,6 +96,7 @@ function ColourScene() {
       <ProjectWindow
         picture={customer}
         sizes={SMALL}
+        front
         className="piece piece-phone"
       >
         <EarlierPart
@@ -173,7 +179,7 @@ function SignalScene() {
         </div>
       </ProjectWindow>
       <div className="piece piece-chat beat at-23 beat-rise">
-        <ProjectWindow picture={chat} sizes={PART}>
+        <ProjectWindow picture={chat} sizes={PART} front>
           <span
             aria-hidden="true"
             className="chat-cover beat beat-hide at-33"
@@ -239,6 +245,7 @@ function FlightScene() {
       <ProjectWindow
         picture={wingie.pictures[0]}
         sizes={LARGE}
+        front
         className="piece piece-flights"
       />
     </>

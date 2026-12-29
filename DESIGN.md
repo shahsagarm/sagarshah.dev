@@ -139,7 +139,8 @@ Hero (grey), Work (white), Services (grey), About (white), Testimonials (grey), 
 ## Elevation & Depth
 
 - Almost everything is flat. White cards have a thin line and a small shadow. Nothing dark has a border: there it looks like a seam.
-- The big shadow (`shadow-float`) lifts something off its ground. Only these have it: the email pill on the first screen, and the windows on Work's stages, where white on pale grey needs more than a line.
+- The big shadow (`shadow-float`) lifts something off its ground. Only these have it: the email pill on the first screen, and in Work the window in front, the one that lies on another window or on the globe. All other windows lie flat, in Work as in Services.
+- Light comes from above: a shadow falls down, never up. Where two greys lie on each other, a white line parts them.
 - No frosted glass, no embossed look.
 
 ## Shapes
@@ -147,9 +148,9 @@ Hero (grey), Work (white), Services (grey), About (white), Testimonials (grey), 
 | Corner | For |
 |---|---|
 | `rounded-full` | Buttons, header links, faces, dots. A dark pill is always a button |
-| `rounded-2xl` | Cards, product windows, photo prints, the windows and the question in Services |
+| `rounded-2xl` | Cards, product windows, Work's stages, photo prints, the windows and the question in Services |
 | `rounded-xl` | The square under a tool's logo |
-| `rounded-4xl` | Work's stages, and the email pill on phones, where it has two rows |
+| `rounded-4xl` | The email pill on phones, where it has two rows |
 | `rounded-sm` | The keyboard outline around a text link, the grey marker in Services |
 | `rounded-lg` | The photo inside a print |
 
@@ -179,16 +180,18 @@ It never repeats what the first screen still shows: the photo, the green dot, th
 
 ### Work
 
-- One product at a time, on a stage of its own. A stage stays in place while the next one slides over it. Each is a little wider than the one before, so the stack looks deep.
-- Words at the left, the product's real screens at the right. On phones the words come first, and the line with the tools is left out.
+- One product at a time, on a stage of its own. A stage stays in place while the next one slides over it. All are the same size, without a line or a shadow: a white line parts them in the stack.
+- **A stage is the page's column and 4rem around it.** So its words start where every heading on the page starts, and its pictures end where the column ends. In windows under 1280px it goes from edge to edge, and the words still stand on the column.
+- Words in the first four of twelve columns, the product's real screens in the other eight. As in Services, what it is and my part stand at the top, the small facts and the link at the bottom. On phones the words come first, and the line with the tools is left out.
+- Windows side by side are the same size and stand in one line, so they can be compared. A window in front never cuts a word or a button of the one behind it.
 - The ground is always the page's grey. Coloured stages were tried and turned down: colour comes from the products' own screens and from nothing else.
-- Each window shows its live address, not a fake browser frame. The tools stand in one line, never as pills. There is no band of client logos.
+- Each window shows its live address, not a fake browser frame. A second window of the same address leaves it out. The tools stand in one line, never as pills. There is no band of client logos.
 - Every stage plays one small scene that explains its product, and rests on a finished picture, like the windows in Services.
-- No picture shows a real person or a year. Pictures from a design file say so on the stage, on phones too.
+- No picture shows a real person or a year.
 
 ### Dark first sentences
 
-Every About paragraph, quick bit and proof in Services opens with a dark sentence that can stand alone. Read alone, they tell the whole story. A full stop before a space ends it, so "e.g." cuts it short.
+Every About paragraph, quick bit, role in Work and proof in Services opens with a dark sentence that can stand alone. Read alone, they tell the whole story. A full stop before a space ends it, so "e.g." cuts it short.
 
 ### Services
 

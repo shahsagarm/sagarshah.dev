@@ -4,7 +4,6 @@ import lanternAutomation from "@/assets/images/work/lantern-automation.png";
 import lanternChat from "@/assets/images/work/lantern-chat.png";
 import timitomiMokoboko from "@/assets/images/work/timitomi-mokoboko.png";
 import timitomiOnda from "@/assets/images/work/timitomi-onda.png";
-import timitomiReset from "@/assets/images/work/timitomi-reset.png";
 import timitomiStrong from "@/assets/images/work/timitomi-strong.png";
 import wingieResults from "@/assets/images/work/wingie-results.png";
 
@@ -58,14 +57,6 @@ export const WORK = {
             alt: "The same booking page for a studio in Wales, in brown, with prices in pounds.",
           },
         },
-        {
-          address: "resetstudio.timitomi.com",
-          href: "https://resetstudio.timitomi.com",
-          image: {
-            src: timitomiReset,
-            alt: "Start page of a fourth studio, in cream and brown: classes, packs and memberships to choose from.",
-          },
-        },
       ],
       linkLabel: "Visit timitomi.com",
     },
@@ -114,15 +105,12 @@ export const WORK = {
           },
         },
         {
-          address: "withlantern.com",
           image: {
             src: lanternChat,
             alt: "A chat with an AI skill. The user names a company, Acme Corp, and the AI answers with three people to talk to, each with a job title.",
           },
         },
       ],
-      pictureNote:
-        "Pictures from the design files, made by Lantern's designers.",
       linkLabel: "Visit withlantern.com",
     },
     {
@@ -132,7 +120,7 @@ export const WORK = {
       headline: "A flight comparison and booking marketplace.",
       description:
         "A flight comparison and booking marketplace. Search fares across airlines, compare what's actually worth flying, and check out in a few clicks.",
-      role: "Full stack: a React and TypeScript interface on an Express and PostgreSQL API, with Redux holding the search and booking state together.",
+      role: "Full stack. A\u00A0React and TypeScript interface on an Express and PostgreSQL API, with Redux holding the search and booking state together.",
       stack: ["React", "Redux", "Express", "PostgreSQL"],
       pictures: [
         {

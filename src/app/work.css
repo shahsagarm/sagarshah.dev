@@ -2,9 +2,8 @@
    the next one slides over it.
    This has to stay smooth on a weak device, so two rules:
    - NOTHING moves with the scroll position but position: sticky, which the browser
-     does by itself. Each stage is a little wider than the one before it, so the
-     covered ones look further away. Shrinking them while scrolling was tried: on
-     a computer without a graphics chip every eighth frame came too late.
+     does by itself. Shrinking the covered stages while scrolling was tried: on a
+     computer without a graphics chip every eighth frame came too late.
    - Only translate, scale, rotate and opacity ever move: a graphics chip does
      those alone. No visibility, mask, colour, dash or offset-path in a keyframe,
      and never move an <svg> or a part of one, only a box around it. Each of those
@@ -12,14 +11,20 @@
      both ends, or some engines do not hand it to the chip. No will-change: it was
      tried, and the extra layers cost more than they saved. */
 .work-deck {
-  --height: 42rem;
-  /* Where a stage stops. It has to be seen down to its lower edge before the next
-     one covers it, so one that is taller than the window stops only when its lower
-     edge is there. */
-  --rest: min(4.75rem, 100svh - var(--height) - 2.75rem);
+  /* lvh and not svh: whoever gets here has scrolled down, so a phone's browser
+     has put its bars away. */
+  --height: clamp(38rem, 100lvh - 4.5rem, 42rem);
+  --pad: 2rem;
+  --step: 0.625rem;
+  --line: 0.25rem;
+  /* Where a stage stops: 1rem under the header, like everything the page jumps to.
+     It has to be seen down to its lower edge before the next one covers it, so one
+     that is taller than the window stops only when its lower edge is there. */
+  --rest: min(5rem, 100lvh - var(--height) - 3 * var(--step));
+  /* One product at a time: of the next one only the upper edge shows. */
+  --space: clamp(1.5rem, 100lvh - var(--rest) - var(--height) - 3rem, 12.5rem);
   display: grid;
-  gap: 1.5rem;
-  width: min(100% - 1.5rem, 96rem);
+  gap: var(--space);
   margin-inline: auto;
   view-timeline: --work-deck;
   view-timeline-inset: var(--rest) 0;
@@ -28,89 +33,105 @@
 .work-stage {
   position: relative;
   height: var(--height);
-  margin-inline: calc(var(--after) * 0.1875rem);
   /* On phones the pictures are in the lower half, so the scene waits for them. */
   animation-range: entry 85% entry 86%;
 }
 
 .work-stage-body {
   position: relative;
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
   height: 100%;
   overflow: clip;
-  border: 1px solid var(--color-gray-200);
-  border-radius: var(--radius-4xl);
-  background: var(--color-gray-100);
+  /* A line in the section's white, where two greys lie on each other. No blur:
+     one this wide is slow to draw without a graphics chip. */
+  box-shadow: 0 0 0 var(--line) var(--color-white);
   isolation: isolate;
 }
 
-/* The stage's shadow on the one it slides over. A gradient, because a blur this
-   wide is slow to draw without a graphics chip. */
-.work-stage::before {
-  position: absolute;
-  inset: -1.25rem 1.75rem auto;
-  height: 1.25rem;
-  background: radial-gradient(
-    50% 100% at 50% 100%,
-    rgb(16 24 40 / 0.07),
-    rgb(16 24 40 / 0)
-  );
-  content: "";
+.work-grid {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 /* The places and sizes of the windows below are hundredths of this box. */
 .work-stage-scene {
   position: relative;
+  flex: 1;
+  margin-top: 1.5rem;
   container-type: size;
+}
+
+@media (width >= 36rem) {
+  .work-deck {
+    --height: clamp(42rem, 100lvh - 9.5rem, 50rem);
+  }
+  .work-stage-scene {
+    margin-bottom: var(--pad);
+  }
 }
 
 @media (width >= 64rem) {
   .work-deck {
-    --height: clamp(32rem, 100svh - 7.5rem, 46rem);
-    width: min(100% - 3rem, 96rem);
+    --height: clamp(32rem, 100lvh - 9.5rem, 39.5rem);
+    --pad: 4rem;
+    --step: 0.875rem;
+    --line: 0.375rem;
   }
   .work-stage {
-    margin-inline: calc(var(--after) * 0.75rem);
     animation-range: entry 60% entry 61%;
   }
-  .work-stage-body {
-    display: block;
+  .work-grid {
+    display: grid;
+    grid-template: minmax(0, 1fr) / repeat(12, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+  .work-words {
+    grid-column: span 4;
   }
   .work-stage-scene {
-    position: absolute;
-    inset: 0;
+    grid-area: 1 / 5 / auto / -1;
+    margin-block: var(--pad);
+  }
+}
+
+/* The page's column and 4rem around it, so the words on a stage stand in one line
+   with every other word on the page. Narrower windows have no room for that:
+   there a stage goes from edge to edge. */
+@media (width >= 80rem) {
+  .work-deck {
+    width: 77.5rem;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .work-stage {
     position: sticky;
-    top: calc(var(--rest) + var(--i) * 0.625rem);
+    top: calc(var(--rest) + var(--i) * var(--step));
   }
   /* What lies on a covered stage is not drawn: on a phone that is half of the
      graphics work. The scroll position only sets --covered, once. Transparent and
      not hidden, because the keyboard still has to reach the links there. */
   @supports (animation-timeline: view()) {
     .work-stage:not(:last-child) .work-stage-body {
-      --gone: calc(100% * (var(--i) + 1) / (var(--i) + var(--after) + 1));
+      /* The way to go until the next stage lies on this one. */
+      --gone: calc(
+        (var(--i) + 1) * (var(--height) + var(--space) - var(--step))
+      );
       container-name: covered;
       animation: covered linear both;
       animation-timeline: --work-deck;
-      animation-range: exit-crossing calc(var(--gone) + 2%) exit-crossing
-        calc(var(--gone) + 2.1%);
+      animation-range: exit-crossing calc(var(--gone) + 0.5rem) exit-crossing
+        calc(var(--gone) + 0.625rem);
     }
     @container covered style(--covered: 1) {
-      .work-words,
-      .work-stage-scene {
+      .work-grid {
         opacity: 0;
       }
     }
   }
   .work-stage:has(:focus-visible) {
     z-index: 1;
-    .work-words,
-    .work-stage-scene {
+    .work-grid {
       opacity: 1;
     }
   }
@@ -135,98 +156,181 @@
   z-index: 3;
   display: flex;
   flex-direction: column;
-  padding: 1.5rem 1.25rem 0;
+  padding-top: var(--pad);
 }
 
 .work-role {
   margin-top: 0.75rem;
 }
 
+/* Every tool brings the dot in front of it, and the first one of each line has its
+   own in the part that is cut off: no line begins or ends with a dot. */
 .work-tools {
   display: none;
-}
-
-.work-note {
-  margin-top: 0.75rem;
+  margin-left: -1rem;
+  clip-path: inset(0 0 0 1rem);
 }
 
 .work-link {
-  margin-top: 1rem;
+  margin-top: 1.25rem;
 }
 
-.piece,
+/* Two studios on a phone, three from 36rem. */
+.studios {
+  --gap: 0.75rem;
+  display: grid;
+  grid-auto-columns: calc(50cqw - var(--gap) / 2);
+  grid-auto-flow: column;
+  gap: var(--gap);
+}
+
 .studio {
-  position: absolute;
+  position: relative;
+  z-index: calc(3 - var(--n));
 }
 
-/* Four addresses have to fit in windows as wide as a phone. */
-.studio figure > div:first-child,
-.piece-phone figure > div:first-child {
-  gap: 0.375rem;
-  padding-inline: 0.625rem;
-  font-size: 0.625rem;
+/* A window as narrow as a phone has to show its whole address: up to 24 letters in
+   a studio's. */
+.studio,
+.piece-phone {
+  --letters: 24;
+  container-type: inline-size;
+  & figure > div:first-child {
+    height: clamp(2rem, 17cqi, 2.5rem);
+    gap: min(0.625rem, 3cqi);
+    padding-inline: min(1rem, 5.5cqi);
+    font-size: clamp(0.5625rem, 127cqi / var(--letters), 0.75rem);
+  }
 }
 
 .studio figure > div:first-child > :last-child:not(a) {
   display: none;
 }
 
-.studio {
-  --w: 38cqw;
-  --step: 18.5cqw;
-  --rise: 5cqh;
-  top: calc(23cqh - var(--n) * var(--rise));
-  left: calc(4cqw + var(--n) * var(--step));
-  z-index: calc(4 - var(--n));
-  width: var(--w);
+.piece {
+  position: absolute;
+}
+
+.piece-console,
+.piece-automation {
+  top: 0;
+  left: 0;
+}
+
+.piece-phone,
+.piece-chat {
+  right: 0;
+  z-index: 2;
+}
+
+/* On a phone only the settings show, larger, beside the customer's phone. The rest
+   of the console is the same page once more, and lies behind it. The phone is always
+   whole, because the tap that opens the banks is at its lower end. */
+.piece-console,
+.piece-phone {
+  --phone: min(43cqw, (100cqh - 2.75rem) * 0.513);
 }
 
 .piece-console {
-  top: 7cqh;
-  left: 5cqw;
-  width: 92cqw;
+  top: 1.75rem;
+  width: 100cqw;
 }
 
 .piece-phone {
-  top: 16cqh;
-  right: 4cqw;
-  z-index: 2;
-  width: min(37cqw, 42cqh);
+  --letters: 15;
+  top: 0;
+  width: var(--phone);
 }
 
 .piece-automation {
-  top: 6cqh;
-  left: 5cqw;
-  width: 122cqw;
+  width: 130cqw;
 }
 
+/* Between two rows of the chart. */
 .piece-chat {
-  top: 45cqh;
-  right: 4cqw;
-  z-index: 2;
-  width: 62cqw;
-}
-
-.piece-flights,
-.earth {
-  --flights: 92cqw;
-}
-
-.piece-flights {
-  top: 40cqh;
-  left: 4cqw;
-  width: var(--flights);
+  top: calc(2.5rem + 22.8cqw);
+  width: 68cqw;
 }
 
 /* The globe of the first screen behind the flights, in the same dots. Both cities
-   lie 0.26 of its radius under its top. */
+   lie 0.26 of its radius under its top, and the window starts under their names. */
+.piece-flights,
 .earth {
+  --flights: 100cqw;
   --radius: calc(var(--flights) * 0.76);
+  --sky: 1.5rem;
+}
+
+.piece-flights {
+  top: calc(var(--sky) + var(--radius) * 0.2634 + 3.5rem);
+  right: 0;
+  width: var(--flights);
+}
+
+.earth {
   position: absolute;
-  top: 9cqh;
-  left: calc(50cqw - var(--radius));
+  top: var(--sky);
+  right: calc(var(--flights) / 2 - var(--radius));
   width: calc(var(--radius) * 2);
   aspect-ratio: 1;
+}
+
+@media (width < 36rem) {
+  .studio:nth-child(n + 3) {
+    display: none;
+  }
+  .piece-console figure {
+    height: calc(100cqh - 3.75rem);
+  }
+  .piece-console figure > :last-child {
+    width: calc((100cqw - var(--phone)) / 0.42);
+  }
+}
+
+/* Every group of windows ends where the page's column ends. In a low window it gets
+   smaller as a whole: --u is a hundredth of its width, and 2.5rem is the address on
+   top of a picture. */
+@media (width >= 36rem) {
+  .studios {
+    --gap: 1.25rem;
+    grid-auto-columns: minmax(0, 1fr);
+    width: min(100cqw, (100cqh - 2.5rem) * 1.5 + 2 * var(--gap));
+    margin-left: auto;
+  }
+  .piece-console,
+  .piece-phone {
+    --u: min(1cqw, (88cqh - 2.5rem) * 0.0189);
+  }
+  /* The phone lies on the console's grey edge and covers nothing of the page in it. */
+  .piece-console {
+    top: 0;
+    right: calc(22 * var(--u));
+    left: auto;
+    width: calc(78 * var(--u));
+  }
+  .piece-phone {
+    top: auto;
+    bottom: 0;
+    width: calc(25 * var(--u));
+  }
+  .piece-automation,
+  .piece-chat {
+    --u: min(1cqw, (80cqh - 2.5rem) * 0.0201);
+  }
+  .piece-automation {
+    right: calc(15 * var(--u));
+    left: auto;
+    width: calc(85 * var(--u));
+  }
+  .piece-chat {
+    top: auto;
+    bottom: 0;
+    width: calc(43 * var(--u));
+  }
+  .piece-flights,
+  .earth {
+    --flights: 87.1cqw;
+  }
 }
 
 .earth-land {
@@ -351,109 +455,39 @@
   right: -0.75rem;
 }
 
-@media (width < 64rem) {
-  /* Only its right edge shows, and half an address reads like a mistake. */
-  .studio:not(:first-child) figure > div:first-child > * {
-    opacity: 0;
-  }
-}
-
 @media (width >= 64rem) {
   .work-words {
-    position: absolute;
-    inset: 3.25rem auto 2.75rem clamp(2rem, 4%, 3.5rem);
-    width: 29%;
-    padding: 0;
+    padding-bottom: var(--pad);
   }
   .work-role {
-    margin-top: 1.25rem;
+    margin-top: 1rem;
   }
   .work-tools {
-    display: flex;
-    margin-top: 1.25rem;
-  }
-  .work-link {
-    margin-top: 1.75rem;
-  }
-  .work-note {
+    display: block;
     margin-top: auto;
-    padding-top: 0.75rem;
-  }
-  .studio figure > div:first-child,
-  .piece-phone figure > div:first-child {
-    padding-inline: 0.5rem;
-    font-size: clamp(0.5625rem, 0.72cqw, 0.6875rem);
-  }
-  .studio {
-    --w: min(14.2cqw, 34cqh);
-    --step: calc(var(--w) + 1.1cqw);
-    /* Half the free height above them: a window is twice as tall as it is wide,
-       plus 2.5rem for its address. */
-    top: calc(
-      50cqh + 1.5 * var(--rise) - var(--w) - 1.25rem - var(--n) * var(--rise)
-    );
-    left: calc(max(36.5cqw, 98cqw - 4 * var(--step)) + var(--n) * var(--step));
-  }
-  .piece-console {
-    top: 8cqh;
-    right: 11.2cqw;
-    left: auto;
-    width: min(54cqw, 114cqh);
-  }
-  .piece-phone {
-    top: 23cqh;
-    right: 3cqw;
-    width: min(15.5cqw, 34cqh);
-  }
-  .piece-automation {
-    top: 9cqh;
-    right: 8.7cqw;
-    left: auto;
-    width: min(55.5cqw, 122cqh);
-  }
-  .piece-chat {
-    top: 46cqh;
-    right: 3cqw;
-    width: min(28cqw, 56cqh);
-  }
-  .piece-flights,
-  .earth {
-    --flights: min(52cqw, 117cqh);
-  }
-  .piece-flights {
-    right: 6cqw;
-    left: auto;
-  }
-  .earth {
-    right: calc(6cqw + var(--flights) / 2 - var(--radius));
-    left: auto;
-  }
-}
-
-/* A small laptop's window, where a stage has only 32rem for its words. */
-@media (width >= 64rem) and (height < 40rem) {
-  .work-words {
-    inset-block: 2.25rem 1.5rem;
-  }
-  .work-role,
-  .work-tools {
-    margin-top: 0.75rem;
   }
   .work-link {
-    margin-top: 1.125rem;
+    margin-top: 1.5rem;
   }
 }
 
-/* No dot under a word: here the words are close to the globe. */
+/* Its line would touch the words here. */
 @media (64rem <= width < 80rem) {
   .earth {
-    --radius: calc(var(--flights) * 0.66);
+    --radius: calc(var(--flights) * 0.68);
+  }
+}
+
+/* A small laptop's window. */
+@media (width >= 64rem) and (height < 44rem) {
+  .work-deck {
+    --pad: 2.5rem;
   }
 }
 
 @keyframes beat-deal {
   from {
-    translate: calc(var(--n) * -1 * var(--step)) calc(var(--n) * var(--rise));
+    translate: calc(var(--n) * -1 * (100% + var(--gap))) 0;
   }
   to {
     translate: 0 0;

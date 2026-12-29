@@ -24,7 +24,7 @@ TimiTomi is booking software for class studios. I wrote its first line and still
 [TimiTomi](https://www.timitomi.com) gives class studios a booking page in their own colours. [Fiskil](https://docs.fiskil.com) lets people share their bank data with the apps they choose. [Lantern](https://withlantern.com) spots a signal and runs the next steps for sales teams. [Wingie](https://www.wingie.com) compares and books flights. All four are live, with real users.
 
 <p align="center">
-  <a href="https://sagarshah.dev/#work"><img src=".github/work.png" width="61.8%" alt="Two of the four products on my site: TimiTomi with the booking pages of four studios, each in its own colours, and Wingie with a plane on its way from New York to Istanbul over a dotted globe."></a>
+  <a href="https://sagarshah.dev/#work"><img src=".github/work.png" width="61.8%" alt="Two of the four products on my site: TimiTomi with the booking pages of three studios, each in its own colours, and Wingie with a plane on its way from New York to Istanbul over a dotted globe."></a>
   <a href="https://sagarshah.dev"><img src=".github/phone.png" width="35.2%" alt="The first screen on a phone."></a>
 </p>
 

@@ -52,6 +52,7 @@ type ProjectWindowProps = {
   // Required on purpose: sizes describes the slot the window sits in, and only
   // the scene placing it knows it.
   readonly sizes: string;
+  readonly front?: boolean;
   readonly className?: string;
   readonly children?: ReactNode;
 };
@@ -59,6 +60,7 @@ type ProjectWindowProps = {
 export function ProjectWindow({
   picture,
   sizes,
+  front = false,
   className,
   children,
 }: ProjectWindowProps) {
@@ -74,39 +76,41 @@ export function ProjectWindow({
         surface="outlined"
         className={cn(
           "overflow-clip p-0",
-          tokens.overrides["work-window"],
+          front && tokens.overrides["work-window-front"],
           href && tokens.overrides["work-window-hover"],
         )}
       >
-        <div
-          className={cn(
-            "flex items-center gap-2.5",
-            tokens.overrides["address-strip"],
-            tokens.overrides["address-text"],
-          )}
-        >
-          <span
-            aria-hidden="true"
-            className={cn("shrink-0", tokens.overrides["availability-dot"])}
-          />
-          {href ? (
-            <>
-              {/* The link's ::after covers the whole window. */}
-              <Link
-                href={href}
-                variant="unstyled"
-                className="truncate after:absolute after:inset-0"
-              >
-                {address}
-              </Link>
-              <span className="ml-auto hidden xl:block">
-                <Icon icon={ArrowUpRight} />
-              </span>
-            </>
-          ) : (
-            <span className="truncate">{address}</span>
-          )}
-        </div>
+        {address ? (
+          <div
+            className={cn(
+              "flex items-center gap-2.5",
+              tokens.overrides["address-strip"],
+              tokens.overrides["address-text"],
+            )}
+          >
+            <span
+              aria-hidden="true"
+              className={cn("shrink-0", tokens.overrides["availability-dot"])}
+            />
+            {href ? (
+              <>
+                {/* The link's ::after covers the whole window. */}
+                <Link
+                  href={href}
+                  variant="unstyled"
+                  className="truncate after:absolute after:inset-0"
+                >
+                  {address}
+                </Link>
+                <span className="ml-auto hidden xl:block">
+                  <Icon icon={ArrowUpRight} />
+                </span>
+              </>
+            ) : (
+              <span className="truncate">{address}</span>
+            )}
+          </div>
+        ) : null}
         {/* The box takes the picture's own shape: shot-defer (globals.css) needs
             a size that is there before the file is. No eager-load prop belongs
             on these pictures, they are below the first screen. */}

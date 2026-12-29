@@ -214,9 +214,12 @@ export const overrides = {
     "font-mono text-xs font-normal text-gray-700 transition-colors group-hover:text-ink group-has-focus-visible:text-ink",
   // The product's name and what it is, on its stage in Work.
   "work-title":
-    "font-display text-2xl md:text-3xl xl:text-4xl font-semibold leading-tight tracking-tight",
-  // White on the stage's pale grey needs more than a line to stand out.
-  "work-window": "shadow-float",
+    "font-display text-2xl xl:text-3xl font-semibold leading-tight tracking-tight",
+  "work-role": "text-base xl:text-lg font-normal leading-normal text-gray-600",
+  "work-ground": "rounded-2xl bg-gray-100",
+  // Only for a window that lies on another one or on the globe. The others lie
+  // flat, like the windows in Services.
+  "work-window-front": "shadow-float",
   // A window that is a link answers the pointer and the keyboard the same way:
   // it lifts 4px. has-focus-visible and not focus-within: a mouse click focuses
   // the link too, and the window would still be lifted when the visitor came

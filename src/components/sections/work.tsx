@@ -13,8 +13,10 @@ import type { Project } from "@/content/types";
 import { WORK } from "@/content/work";
 import * as tokens from "@/design/tokens";
 import { cn } from "@/lib/cn";
+import { cutFirstSentence } from "@/lib/first-sentence";
 
 function Words({ project }: { readonly project: Project }) {
+  const [first, rest] = cutFirstSentence<never>([project.role]);
   return (
     <div className="work-words">
       <h3
@@ -25,20 +27,22 @@ function Words({ project }: { readonly project: Project }) {
           {project.headline}
         </span>
       </h3>
-      <Text className="work-role text-balance">{project.role}</Text>
+      <Text
+        className={cn("work-role text-balance", tokens.overrides["work-role"])}
+      >
+        <span className={tokens.overrides["first-sentence"]}>{first}</span>
+        {rest}
+      </Text>
       <ul
         role="list"
-        className={cn(
-          "work-tools flex flex-wrap gap-x-2",
-          tokens.overrides["tool-line"],
-        )}
+        className={cn("work-tools text-balance", tokens.overrides["tool-line"])}
       >
-        {project.stack.map((item, index) => (
-          <li key={item} className="flex gap-2">
+        {project.stack.map((item) => (
+          <li key={item} className="inline-block">
+            <span aria-hidden="true" className="inline-block w-4 text-center">
+              ·
+            </span>
             {item}
-            {index < project.stack.length - 1 ? (
-              <span aria-hidden="true">·</span>
-            ) : null}
           </li>
         ))}
       </ul>
@@ -48,11 +52,6 @@ function Words({ project }: { readonly project: Project }) {
           <Icon icon={ArrowUpRight} />
         </Link>
       </Button>
-      {project.pictureNote ? (
-        <Text variant="body-sm" className="work-note text-balance">
-          {project.pictureNote}
-        </Text>
-      ) : null}
     </div>
   );
 }
@@ -71,17 +70,21 @@ export function Work() {
         {WORK.projects.map((project, index) => (
           <li
             key={project.id}
-            style={
-              {
-                "--i": index,
-                "--after": WORK.projects.length - 1 - index,
-              } as CSSProperties
-            }
+            style={{ "--i": index } as CSSProperties}
             className="work-stage scene"
           >
-            <div className="work-stage-body scene-window">
-              <Words project={project} />
-              <div className="work-stage-scene">{WORK_SCENES[project.id]}</div>
+            <div
+              className={cn(
+                "work-stage-body scene-window",
+                tokens.overrides["work-ground"],
+              )}
+            >
+              <Container className="work-grid">
+                <Words project={project} />
+                <div className="work-stage-scene">
+                  {WORK_SCENES[project.id]}
+                </div>
+              </Container>
             </div>
           </li>
         ))}

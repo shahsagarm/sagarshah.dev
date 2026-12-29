@@ -229,7 +229,7 @@ export interface AboutContent {
 }
 
 export interface WorkPicture {
-  readonly address: string;
+  readonly address?: string;
   // Only a page that everybody can open has one. Its window is a link then.
   readonly href?: `https://${string}`;
   readonly image: Photo;
@@ -245,8 +245,6 @@ export interface Project {
   readonly role: string;
   readonly stack: readonly string[];
   readonly pictures: readonly WorkPicture[];
-  // Says so when the pictures are not screenshots.
-  readonly pictureNote?: string;
   // The two cities on the globe behind the pictures.
   readonly route?: { readonly from: string; readonly to: string };
   readonly linkLabel: string;
